@@ -5,190 +5,303 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ระบบจัดการสำหรับอาจารย์ - WorkCheck</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-box { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans">
-  <div class="max-w-5xl mx-auto p-4 sm:p-6">
-    <div class="flex items-center justify-between mb-6">
+<body class="bg-slate-100 min-h-screen py-6 px-4">
+  <div class="max-w-6xl mx-auto space-y-6">
+    <div class="no-print bg-white rounded-2xl shadow p-5 flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold text-slate-800">ระบบตรวจสอบสำหรับอาจารย์ผู้สอน</h1>
-        <p class="text-sm text-slate-500">ตรวจสอบรายการเข้าเรียนรายวันและย้อนหลังตามปฏิทิน</p>
+        <h1 class="text-xl font-bold text-slate-800">ระบบตรวจสอบและจัดการการเข้าเรียน (สำหรับอาจารย์)</h1>
+        <p class="text-xs text-slate-500">จัดการวิชา อัปโหลดรายชื่อ แก้ไขสถานะ และดาวน์โหลด/ปริ้นใบเช็คชื่อ</p>
       </div>
-      <a href="/" class="text-sm bg-white border border-slate-200 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">หน้าหลัก</a>
+      <div class="flex gap-2">
+        <a href="/student.html" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">หน้านักเรียน</a>
+        <a href="/parent.html" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm">หน้าผู้ปกครอง</a>
+      </div>
     </div>
 
-    <div id="loginBox" class="max-w-md mx-auto bg-white p-6 rounded-2xl shadow-sm border border-slate-200 mt-10">
-      <h2 class="text-lg font-bold text-slate-800 mb-2">ยืนยันตัวตนอาจารย์ผู้สอน</h2>
-      <p class="text-sm text-slate-500 mb-4">กรุณากรอกรหัสผ่านเพื่อเข้าถึงข้อมูลการเช็คชื่อ</p>
-      <input type="password" id="teacherPassword" placeholder="รหัสผ่านอาจารย์"
-        onkeydown="if(event.key === 'Enter') loginTeacher()"
-        class="w-full px-3 py-2.5 border border-slate-300 rounded-xl mb-4 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      <button onclick="loginTeacher()"
-        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-xl transition">
+    <div id="loginCard" class="no-print max-w-md mx-auto bg-white rounded-2xl shadow p-6 space-y-4">
+      <h2 class="text-lg font-semibold text-slate-800">ยืนยันตัวตนอาจารย์ผู้สอน</h2>
+      <input id="passwordInput" type="password" placeholder="กรอกรหัสผ่านอาจารย์" class="w-full border rounded-xl px-3 py-2.5" />
+      <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl">
         เข้าสู่ระบบ
       </button>
     </div>
 
-    <div id="dashboardBox" class="hidden space-y-6">
-      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">📅 เลือกวันที่จากปฏิทิน</label>
-            <input type="date" id="calendarDate" onchange="fetchRecords()"
-              class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+    <div id="dashboard" class="hidden space-y-6">
+      <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl shadow p-5 space-y-3">
+          <h2 class="font-bold text-slate-800">1. สร้างรายวิชาและช่วงเวลาเรียน</h2>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="subCode" type="text" placeholder="รหัสวิชา เช่น 20204-2001" class="border rounded-xl px-3 py-2 text-sm" />
+            <input id="subClass" type="text" placeholder="ห้องเรียน เช่น ปวช.3/2" class="border rounded-xl px-3 py-2 text-sm" />
           </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-700 mb-1">🔍 ค้นหารหัสนักศึกษา</label>
-            <input type="text" id="searchStudentId" placeholder="เช่น 67219100051" oninput="fetchRecords()"
-              class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="subName" type="text" placeholder="ชื่อรายวิชา" class="w-full border rounded-xl px-3 py-2 text-sm" />
+          <div class="grid grid-cols-3 gap-2">
+            <input id="subDay" type="text" placeholder="วัน เช่น จันทร์" class="border rounded-xl px-3 py-2 text-sm" />
+            <input id="subStart" type="time" value="08:30" class="border rounded-xl px-3 py-2 text-sm" />
+            <input id="subEnd" type="time" value="10:30" class="border rounded-xl px-3 py-2 text-sm" />
           </div>
-          <div class="flex gap-2">
-            <button onclick="setToday()"
-              class="flex-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium py-2 px-3 rounded-xl text-sm transition">
-              วันนี้
-            </button>
-            <button onclick="showAllDates()"
-              class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2 px-3 rounded-xl text-sm transition">
-              ดูย้อนหลังทั้งหมด
-            </button>
-          </div>
+          <button id="createSubBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-xl text-sm">
+            บันทึกรายวิชา
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-5 space-y-3">
+          <h2 class="font-bold text-slate-800">2. อัปโหลดรายชื่อนักเรียนเฉพาะวิชานี้</h2>
+          <p class="text-xs text-slate-500">รูปแบบต่อบรรทัด: <span class="font-mono">รหัสนักเรียน,ชื่อ-นามสกุล,ห้องเรียน</span> หรืออัปโหลดไฟล์ .csv</p>
+          <input id="csvFileInput" type="file" accept=".csv,.txt" class="block w-full text-xs text-slate-600" />
+          <textarea id="rosterTextarea" rows="4" placeholder="67219100051,นายชยกร สวัสดี,ปวช.3/2" class="w-full border rounded-xl p-2.5 text-sm font-mono"></textarea>
+          <button id="uploadRosterBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 rounded-xl text-sm">
+            อัปโหลดรายชื่อเข้าวิชาที่เลือก
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between bg-indigo-600 text-white px-5 py-3.5 rounded-2xl shadow-sm">
-        <span id="statusTitle" class="font-medium text-sm sm:text-base">รายการเช็คชื่อ</span>
-        <span id="totalCount" class="text-lg font-bold">0 รายการ</span>
-      </div>
+      <div class="bg-white rounded-2xl shadow p-5 space-y-4 print-box">
+        <div class="no-print flex flex-wrap items-end justify-between gap-3 border-b pb-4">
+          <div class="flex flex-wrap gap-3">
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">รายวิชา</label>
+              <select id="filterSubject" class="border rounded-xl px-3 py-2 text-sm bg-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-600 mb-1">วันที่</label>
+              <input id="filterDate" type="date" class="border rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <button id="loadRecordsBtn" type="button" class="self-end bg-slate-800 text-white px-4 py-2 rounded-xl text-sm">
+              โหลดข้อมูล / สรุปคาบ
+            </button>
+          </div>
+          <div class="flex gap-2">
+            <button id="downloadCsvBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl text-sm font-medium">
+              ดาวน์โหลด CSV
+            </button>
+            <button id="printBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-medium">
+              ปริ้นใบเช็คชื่อ
+            </button>
+          </div>
+        </div>
 
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-sm">
-              <th class="p-4">ภาพถ่าย</th>
-              <th class="p-4">วันที่ / เวลา</th>
-              <th class="p-4">รหัสนักศึกษา</th>
-              <th class="p-4">ชื่อ-นามสกุล</th>
-              <th class="p-4">พิกัด GPS</th>
-              <th class="p-4 text-center">จัดการ</th>
-            </tr>
-          </thead>
-          <tbody id="recordsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-        </table>
+        <div id="printHeader" class="text-sm text-slate-700 space-y-1">
+          <div class="font-bold text-base">ใบรายงานการเข้าเรียน - WorkCheck</div>
+          <div id="printMeta" class="text-xs text-slate-600"></div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b text-left">
+                <th class="py-2.5 px-3">รหัสนักเรียน</th>
+                <th class="py-2.5 px-3">ชื่อ - นามสกุล</th>
+                <th class="py-2.5 px-3">ห้องเรียน</th>
+                <th class="py-2.5 px-3">เวลา</th>
+                <th class="py-2.5 px-3">ภาพ</th>
+                <th class="py-2.5 px-3">สถานะ</th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody" class="divide-y"></tbody>
+          </table>
+        </div>
+
+        <div class="hidden print:flex justify-end pt-8 pr-8 text-sm">
+          <div class="text-center">
+            <div>ลงชื่อ ....................................................... อาจารย์ผู้สอน</div>
+            <div class="mt-1">( ....................................................... )</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    let savedPassword = '';
+    let teacherPassword = '';
+    let subjects = [];
+    let currentRecords = [];
 
-    function getTodayThai() {
-      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-    }
+    const loginCard = document.getElementById('loginCard');
+    const dashboard = document.getElementById('dashboard');
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const filterSubject = document.getElementById('filterSubject');
+    const filterDate = document.getElementById('filterDate');
+    const recordsBody = document.getElementById('recordsBody');
+    const printMeta = document.getElementById('printMeta');
 
-    function setToday() {
-      document.getElementById('calendarDate').value = getTodayThai();
-      fetchRecords();
-    }
+    const todayStr = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' });
+    filterDate.value = todayStr;
 
-    function showAllDates() {
-      document.getElementById('calendarDate').value = '';
-      fetchRecords();
-    }
+    loginBtn.addEventListener('click', async () => {
+      teacherPassword = passwordInput.value.trim();
+      const res = await fetch('/api/subjects');
+      if (!res.ok) {
+        alert('ดึงข้อมูลการเช็คชื่อไม่สำเร็จ');
+        return;
+      }
+      loginCard.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      await loadSubjects();
+      await loadRecords();
+    });
 
-    async function loginTeacher() {
-      const password = document.getElementById('teacherPassword').value;
-      if (!password) return alert('กรุณากรอกรหัสผ่าน');
-
-      savedPassword = password;
-      document.getElementById('calendarDate').value = getTodayThai();
-      const ok = await fetchRecords();
-      if (ok) {
-        document.getElementById('loginBox').classList.add('hidden');
-        document.getElementById('dashboardBox').classList.remove('hidden');
+    async function loadSubjects() {
+      const res = await fetch('/api/subjects');
+      subjects = await res.json();
+      filterSubject.innerHTML = '<option value="">-- ทุกวิชา --</option>';
+      subjects.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.subject_code} ${s.subject_name} (${s.start_time}-${s.end_time})`;
+        filterSubject.appendChild(opt);
+      });
+      if (subjects.length > 0 && !filterSubject.value) {
+        filterSubject.value = subjects[0].id;
       }
     }
 
-    async function fetchRecords() {
-      const date = document.getElementById('calendarDate').value;
-      const studentId = document.getElementById('searchStudentId').value.trim();
+    document.getElementById('createSubBtn').addEventListener('click', async () => {
+      const payload = {
+        password: teacherPassword,
+        subject_code: document.getElementById('subCode').value.trim(),
+        subject_name: document.getElementById('subName').value.trim(),
+        class_name: document.getElementById('subClass').value.trim(),
+        day_of_week: document.getElementById('subDay').value.trim(),
+        start_time: document.getElementById('subStart').value,
+        end_time: document.getElementById('subEnd').value,
+      };
+      const res = await fetch('/api/subjects', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'สร้างรายวิชาไม่สำเร็จ');
+      alert('สร้างรายวิชาเรียบร้อยแล้ว');
+      await loadSubjects();
+      filterSubject.value = data.id;
+      await loadRecords();
+    });
 
-      try {
-        const res = await fetch('/api/teacher/records', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: savedPassword, date, studentId })
+    document.getElementById('csvFileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('rosterTextarea').value = reader.result;
+      };
+      reader.readAsText(file, 'UTF-8');
+    });
+
+    document.getElementById('uploadRosterBtn').addEventListener('click', async () => {
+      const subjectId = filterSubject.value;
+      if (!subjectId) return alert('กรุณาเลือกรายวิชาก่อน');
+
+      const lines = document
+        .getElementById('rosterTextarea')
+        .value.split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const students = lines.map((line) => {
+        const [student_id, full_name, class_name] = line.split(',').map((x) => (x || '').trim());
+        return { student_id, full_name, class_name };
+      });
+
+      const res = await fetch('/api/roster/upload', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: teacherPassword, subject_id: subjectId, students }),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'อัปโหลดรายชื่อไม่สำเร็จ');
+      alert(`อัปโหลดรายชื่อสำเร็จ ${data.count} คน`);
+      await loadRecords();
+    });
+
+    async function loadRecords() {
+      const params = new URLSearchParams();
+      if (filterSubject.value) params.set('subject_id', filterSubject.value);
+      if (filterDate.value) params.set('date', filterDate.value);
+
+      const res = await fetch(`/api/attendance?${params.toString()}`);
+      if (!res.ok) {
+        alert('ดึงข้อมูลการเช็คชื่อไม่สำเร็จ');
+        return;
+      }
+      currentRecords = await res.json();
+      const sub = subjects.find((s) => s.id === filterSubject.value);
+      printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name}` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
+
+      recordsBody.innerHTML = '';
+      currentRecords.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2 px-3 font-mono">${r.student_id}</td>
+          <td class="py-2 px-3">${r.full_name}</td>
+          <td class="py-2 px-3">${r.class_name || '-'}</td>
+          <td class="py-2 px-3">${r.time || '-'}</td>
+          <td class="py-2 px-3">${r.photo ? `<img src="${r.photo}" class="w-10 h-10 object-cover rounded" />` : '-'}</td>
+          <td class="py-2 px-3">
+            <select data-id="${r.id}" class="status-select border rounded-lg px-2 py-1 text-xs bg-white">
+              ${['มาเรียน', 'มาสาย', 'ลาป่วย', 'ลากิจ', 'ขาดเรียน']
+                .map((st) => `<option value="${st}" ${r.status === st ? 'selected' : ''}>${st}</option>`)
+                .join('')}
+            </select>
+          </td>
+        `;
+        recordsBody.appendChild(tr);
+      });
+
+      document.querySelectorAll('.status-select').forEach((sel) => {
+        sel.addEventListener('change', async () => {
+          const res = await fetch(`/api/attendance/${encodeURIComponent(sel.dataset.id)}/status`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: teacherPassword, status: sel.value }),
+          });
+          if (!res.ok) {
+            alert('อัปเดตสถานะไม่สำเร็จ');
+          }
         });
-
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-          alert(data.message || 'รหัสผ่านไม่ถูกต้องหรือเกิดข้อผิดพลาด');
-          return false;
-        }
-
-        document.getElementById('statusTitle').textContent = date
-          ? `รายการเช็คชื่อวันที่ ${date}`
-          : 'รายการเช็คชื่อย้อนหลังทั้งหมด';
-        document.getElementById('totalCount').textContent = `${data.records.length} รายการ`;
-
-        const tbody = document.getElementById('recordsTableBody');
-        if (data.records.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-400">ไม่พบข้อมูลการเช็คชื่อในช่วงเวลาที่เลือก</td></tr>`;
-          return true;
-        }
-
-        tbody.innerHTML = data.records.map(r => `
-          <tr class="hover:bg-slate-50">
-            <td class="p-3">
-              <img src="${r.photo}" alt="รูปถ่ายนักศึกษา" class="w-14 h-14 object-cover rounded-lg border border-slate-200 cursor-pointer"
-                onclick="window.open('${r.photo}', '_blank')" title="คลิกเพื่อดูภาพขนาดเต็ม" />
-            </td>
-            <td class="p-3">
-              <div class="font-medium text-slate-800">${r.date}</div>
-              <div class="text-xs text-slate-500">${r.time}</div>
-            </td>
-            <td class="p-3 font-medium text-slate-700">${r.studentId}</td>
-            <td class="p-3">
-              <div class="text-slate-800">${r.fullName}</div>
-              <div class="text-xs text-slate-500">${r.className || '-'}</div>
-            </td>
-            <td class="p-3">
-              ${typeof r.latitude === 'number' && typeof r.longitude === 'number' ? `
-                <a href="https://www.google.com/maps?q=${r.latitude},${r.longitude}" target="_blank" rel="noopener noreferrer"
-                  class="text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-lg hover:bg-blue-100 inline-block">
-                  📍 เปิดแผนที่
-                </a>
-              ` : '<span class="text-xs text-slate-400">ไม่ระบุ</span>'}
-            </td>
-            <td class="p-3 text-center">
-              <button onclick="deleteRecord('${r.id}')" class="text-xs text-red-500 hover:underline">ลบ</button>
-            </td>
-          </tr>
-        `).join('');
-
-        return true;
-      } catch (err) {
-        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
-        return false;
-      }
+      });
     }
 
-    async function deleteRecord(id) {
-      if (!confirm('ยืนยันการลบรายการเช็คชื่อนี้?')) return;
-      try {
-        const res = await fetch(`/api/teacher/records/${encodeURIComponent(id)}`, {
-          method: 'DELETE',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password: savedPassword })
-        });
-        const data = await res.json();
-        if (res.ok && data.success) {
-          fetchRecords();
-        } else {
-          alert(data.message || 'ลบข้อมูลไม่สำเร็จ');
-        }
-      } catch (err) {
-        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
-      }
-    }
+    document.getElementById('loadRecordsBtn').addEventListener('click', loadRecords);
+    filterSubject.addEventListener('change', loadRecords);
+    filterDate.addEventListener('change', loadRecords);
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'ห้องเรียน', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
+      const rows = currentRecords.map((r) => [
+        r.student_id,
+        r.full_name,
+        r.class_name || '',
+        r.subject_name || '',
+        r.date || '',
+        r.time || '',
+        r.status || '',
+      ]);
+      const csvContent =
+        '\uFEFF' +
+        [header, ...rows]
+          .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+          .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `attendance_${filterDate.value || 'all'}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
   </script>
 </body>
 </html>

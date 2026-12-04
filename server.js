@@ -1,204 +1,277 @@
 const express = require('express');
 const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
-require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
-const TEACHER_PASSWORD = process.env.TEACHER_PASSWORD || '67219100051';
+const PORT = process.env.PORT || 10000;
 
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_KEY = process.env.SUPABASE_KEY;
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim();
+const SUPABASE_KEY = (process.env.SUPABASE_KEY || '').trim();
+const TEACHER_PASSWORD = (process.env.TEACHER_PASSWORD || '1234').trim();
 
-const supabase =
-  SUPABASE_URL && SUPABASE_KEY
-    ? createClient(SUPABASE_URL, SUPABASE_KEY)
-    : null;
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function ensureDb(res) {
-  if (!supabase) {
-    res.status(500).json({
-      success: false,
-      message: 'ยังไม่ได้ตั้งค่า SUPABASE_URL หรือ SUPABASE_KEY ใน Environment Variables'
-    });
-    return false;
-  }
-  return true;
-}
-
-function getThaiDateString() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-}
-
-function getThaiTimeString() {
-  return new Date().toLocaleTimeString('th-TH', {
-    timeZone: 'Asia/Bangkok',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit'
-  });
-}
-
-function formatRecord(row) {
-  return {
-    id: row.id,
-    studentId: row.student_id,
-    fullName: row.full_name,
-    className: row.class_name || '',
-    date: row.date,
-    time: row.time,
-    photo: row.photo,
-    latitude: row.latitude,
-    longitude: row.longitude,
-    status: row.status || 'มาเรียน'
-  };
-}
-
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// ตรวจสอบสถานะระบบ
-app.get('/api/health', (req, res) => {
-  res.json({
-    success: true,
-    databaseConnected: Boolean(supabase),
-    serverDate: getThaiDateString()
-  });
+function getNowBangkok() {
+  const now = new Date();
+  const bkk = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Bangkok' }));
+  const yyyy = bkk.getFullYear();
+  const mm = String(bkk.getMonth() + 1).padStart(2, '0');
+  const dd = String(bkk.getDate()).padStart(2, '0');
+  const hh = String(bkk.getHours()).padStart(2, '0');
+  const min = String(bkk.getMinutes()).padStart(2, '0');
+  return {
+    date: `${yyyy}-${mm}-${dd}`,
+    time: `${hh}:${min}`,
+  };
+}
+
+function toMinutes(timeStr) {
+  if (!timeStr) return null;
+  const parts = String(timeStr).split(':');
+  if (parts.length < 2) return null;
+  return Number(parts[0]) * 60 + Number(parts[1]);
+}
+
+async function syncAbsentIfPastEndTime(subjectId, targetDate) {
+  if (!subjectId || !targetDate) return;
+
+  const { data: subject, error: subErr } = await supabase
+    .from('subjects')
+    .select('*')
+    .eq('id', subjectId)
+    .single();
+
+  if (subErr || !subject) return;
+
+  const nowBkk = getNowBangkok();
+  const nowMin = toMinutes(nowBkk.time);
+  const endMin = toMinutes(subject.end_time);
+
+  const isPastEnd =
+    targetDate < nowBkk.date ||
+    (targetDate === nowBkk.date && nowMin !== null && endMin !== null && nowMin > endMin);
+
+  if (!isPastEnd) return;
+
+  const { data: roster } = await supabase
+    .from('class_roster')
+    .select('*')
+    .eq('subject_id', subjectId);
+
+  if (!roster || roster.length === 0) return;
+
+  const { data: existing } = await supabase
+    .from('attendance_records')
+    .select('student_id')
+    .eq('subject_id', subjectId)
+    .eq('date', targetDate);
+
+  const existingSet = new Set((existing || []).map((r) => String(r.student_id)));
+
+  const missingRows = roster
+    .filter((s) => !existingSet.has(String(s.student_id)))
+    .map((s) => ({
+      id: `ABS_${subjectId}_${targetDate}_${s.student_id}`,
+      subject_id: subjectId,
+      subject_name: `${subject.subject_code} ${subject.subject_name}`.trim(),
+      student_id: String(s.student_id).trim(),
+      full_name: String(s.full_name).trim(),
+      class_name: String(s.class_name || subject.class_name || '').trim(),
+      date: targetDate,
+      time: subject.end_time,
+      photo: '',
+      latitude: null,
+      longitude: null,
+      status: 'ขาดเรียน',
+    }));
+
+  if (missingRows.length > 0) {
+    await supabase.from('attendance_records').upsert(missingRows, { onConflict: 'id' });
+  }
+}
+
+// รายวิชาทั้งหมด
+app.get('/api/subjects', async (req, res) => {
+  const { data, error } = await supabase
+    .from('subjects')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json(data || []);
 });
 
-// 1. นักศึกษาบันทึกการเช็คชื่อ (บังคับใช้วันที่ปัจจุบันจากเซิร์ฟเวอร์)
-app.post('/api/checkin', async (req, res) => {
-  if (!ensureDb(res)) return;
-
-  const { studentId, fullName, className, photo, latitude, longitude } = req.body || {};
-
-  if (!studentId || !String(studentId).trim() || !fullName || !String(fullName).trim()) {
-    return res.status(400).json({ success: false, message: 'กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุลให้ครบถ้วน' });
-  }
-  if (!photo || typeof photo !== 'string') {
-    return res.status(400).json({ success: false, message: 'กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก' });
+// สร้างรายวิชาใหม่
+app.post('/api/subjects', async (req, res) => {
+  const { password, subject_code, subject_name, class_name, day_of_week, start_time, end_time } = req.body;
+  if (String(password || '').trim() !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
   }
 
-  const newRow = {
-    id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-    student_id: String(studentId).trim(),
-    full_name: String(fullName).trim(),
-    class_name: className ? String(className).trim() : '',
-    date: getThaiDateString(),
-    time: getThaiTimeString(),
-    photo,
-    latitude: typeof latitude === 'number' ? latitude : null,
-    longitude: typeof longitude === 'number' ? longitude : null,
-    status: 'มาเรียน'
+  const row = {
+    id: `SUB_${Date.now()}`,
+    subject_code: String(subject_code || '').trim(),
+    subject_name: String(subject_name || '').trim(),
+    class_name: String(class_name || '').trim(),
+    day_of_week: String(day_of_week || '').trim(),
+    start_time: String(start_time || '08:30').trim(),
+    end_time: String(end_time || '10:30').trim(),
   };
+
+  const { data, error } = await supabase.from('subjects').insert([row]).select();
+  if (error) return res.status(500).json({ error: error.message });
+  res.json(data[0]);
+});
+
+// ดึงรายชื่อตามวิชา
+app.get('/api/roster/:subjectId', async (req, res) => {
+  const { data, error } = await supabase
+    .from('class_roster')
+    .select('*')
+    .eq('subject_id', req.params.subjectId)
+    .order('student_id', { ascending: true });
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json(data || []);
+});
+
+// อัปโหลดรายชื่อนักเรียนเฉพาะวิชา
+app.post('/api/roster/upload', async (req, res) => {
+  const { password, subject_id, students } = req.body;
+  if (String(password || '').trim() !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
+  if (!subject_id || !Array.isArray(students) || students.length === 0) {
+    return res.status(400).json({ error: 'กรุณาเลือกรายวิชาและระบุรายชื่ออย่างน้อย 1 คน' });
+  }
+
+  const rows = students
+    .filter((s) => s.student_id && s.full_name)
+    .map((s) => ({
+      id: `${subject_id}_${String(s.student_id).trim()}`,
+      subject_id,
+      student_id: String(s.student_id).trim(),
+      full_name: String(s.full_name).trim(),
+      class_name: String(s.class_name || '').trim(),
+    }));
+
+  const { error } = await supabase
+    .from('class_roster')
+    .upsert(rows, { onConflict: 'subject_id,student_id' });
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true, count: rows.length });
+});
+
+// นักเรียนบันทึกการเช็คชื่อ
+app.post('/api/attendance', async (req, res) => {
+  const body = req.body || {};
+  const nowBkk = getNowBangkok();
+
+  let subjectName = body.subject_name || '';
+  let status = body.status || 'มาเรียน';
+
+  if (body.subject_id) {
+    const { data: subject } = await supabase
+      .from('subjects')
+      .select('*')
+      .eq('id', body.subject_id)
+      .single();
+
+    if (subject) {
+      if (!subjectName) subjectName = `${subject.subject_code} ${subject.subject_name}`.trim();
+      const nowMin = toMinutes(body.time || nowBkk.time);
+      const startMin = toMinutes(subject.start_time);
+      const endMin = toMinutes(subject.end_time);
+
+      if (endMin !== null && nowMin !== null && nowMin > endMin) {
+        return res.status(400).json({ error: 'หมดเวลาเช็คชื่อสำหรับคาบเรียนนี้แล้ว' });
+      }
+      if (!body.status && startMin !== null && nowMin !== null && nowMin > startMin + 15) {
+        status = 'มาสาย';
+      }
+    }
+  }
+
+  const record = {
+    id: body.id || `ATT_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    subject_id: body.subject_id || null,
+    subject_name: subjectName,
+    student_id: String(body.student_id || '').trim(),
+    full_name: String(body.full_name || '').trim(),
+    class_name: String(body.class_name || '').trim(),
+    date: body.date || nowBkk.date,
+    time: body.time || nowBkk.time,
+    photo: body.photo || '',
+    latitude: body.latitude !== undefined ? Number(body.latitude) : null,
+    longitude: body.longitude !== undefined ? Number(body.longitude) : null,
+    status,
+  };
+
+  if (!record.student_id || !record.full_name || !record.photo) {
+    return res.status(400).json({ error: 'กรุณากรอกข้อมูลและถ่ายภาพยืนยันตัวตนให้ครบถ้วน' });
+  }
+
+  const { data, error } = await supabase.from('attendance_records').insert([record]).select();
+  if (error) {
+    console.error('Check-in insert error:', error);
+    return res.status(500).json({ error: error.message });
+  }
+
+  res.json({ success: true, data: data[0] });
+});
+
+// ดึงข้อมูลการเช็คชื่อ (พร้อมตัดขาดเรียนอัตโนมัติหากพ้นคาบ)
+app.get('/api/attendance', async (req, res) => {
+  const { subject_id, date, student_id } = req.query;
+  const checkDate = date || getNowBangkok().date;
+
+  if (subject_id) {
+    await syncAbsentIfPastEndTime(subject_id, checkDate);
+  } else if (!student_id) {
+    const { data: subjects } = await supabase.from('subjects').select('id');
+    for (const s of subjects || []) {
+      await syncAbsentIfPastEndTime(s.id, checkDate);
+    }
+  }
+
+  let query = supabase
+    .from('attendance_records')
+    .select('*')
+    .order('date', { ascending: false })
+    .order('time', { ascending: false });
+
+  if (subject_id) query = query.eq('subject_id', subject_id);
+  if (date) query = query.eq('date', date);
+  if (student_id) query = query.eq('student_id', String(student_id).trim());
+
+  const { data, error } = await query;
+  if (error) {
+    console.error('Attendance query error:', error);
+    return res.status(500).json({ error: error.message });
+  }
+
+  res.json(data || []);
+});
+
+// อาจารย์แก้ไขสถานะรายบุคคล
+app.patch('/api/attendance/:id/status', async (req, res) => {
+  const { password, status } = req.body;
+  if (String(password || '').trim() !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
 
   const { data, error } = await supabase
     .from('attendance_records')
-    .insert([newRow])
-    .select()
-    .single();
+    .update({ status })
+    .eq('id', req.params.id)
+    .select();
 
-  if (error) {
-    console.error('Check-in insert error:', error);
-    return res.status(500).json({ success: false, message: 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ' });
-  }
-
-  return res.json({
-    success: true,
-    message: 'เช็คชื่อสำเร็จ',
-    record: formatRecord(data)
-  });
-});
-
-// 2. ผู้ปกครองค้นหาประวัติย้อนหลัง (กรองตามรหัสนักศึกษา และวันที่จากปฏิทินถ้ามี)
-app.get('/api/parent/history', async (req, res) => {
-  if (!ensureDb(res)) return;
-
-  const studentId = req.query.studentId ? String(req.query.studentId).trim() : '';
-  const date = req.query.date ? String(req.query.date).trim() : '';
-
-  if (!studentId) {
-    return res.status(400).json({ success: false, message: 'กรุณาระบุรหัสนักศึกษา' });
-  }
-
-  let query = supabase
-    .from('attendance_records')
-    .select('*')
-    .eq('student_id', studentId)
-    .order('created_at', { ascending: false });
-
-  if (date) {
-    query = query.eq('date', date);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    console.error('Parent history query error:', error);
-    return res.status(500).json({ success: false, message: 'ดึงข้อมูลประวัติไม่สำเร็จ' });
-  }
-
-  return res.json({
-    success: true,
-    records: (data || []).map(formatRecord)
-  });
-});
-
-// 3. อาจารย์ตรวจสอบข้อมูลย้อนหลังตามรหัสผ่าน + ปฏิทิน + รหัสนักศึกษา
-app.post('/api/teacher/records', async (req, res) => {
-  if (!ensureDb(res)) return;
-
-  const { password, date, studentId } = req.body || {};
-
-  if (password !== TEACHER_PASSWORD) {
-    return res.status(401).json({ success: false, message: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
-  }
-
-  let query = supabase
-    .from('attendance_records')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  if (date && String(date).trim()) {
-    query = query.eq('date', String(date).trim());
-  }
-  if (studentId && String(studentId).trim()) {
-    query = query.ilike('student_id', `%${String(studentId).trim()}%`);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    console.error('Teacher records query error:', error);
-    return res.status(500).json({ success: false, message: 'ดึงข้อมูลการเช็คชื่อไม่สำเร็จ' });
-  }
-
-  return res.json({
-    success: true,
-    records: (data || []).map(formatRecord)
-  });
-});
-
-// 4. อาจารย์ลบรายการเช็คชื่อ
-app.delete('/api/teacher/records/:id', async (req, res) => {
-  if (!ensureDb(res)) return;
-
-  const { password } = req.body || {};
-  if (password !== TEACHER_PASSWORD) {
-    return res.status(401).json({ success: false, message: 'ไม่มีสิทธิ์ลบข้อมูล' });
-  }
-
-  const { error } = await supabase
-    .from('attendance_records')
-    .delete()
-    .eq('id', req.params.id);
-
-  if (error) {
-    console.error('Delete record error:', error);
-    return res.status(500).json({ success: false, message: 'ลบข้อมูลไม่สำเร็จ' });
-  }
-
-  return res.json({ success: true, message: 'ลบข้อมูลเรียบร้อยแล้ว' });
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true, data: data[0] });
 });
 
 app.listen(PORT, () => {

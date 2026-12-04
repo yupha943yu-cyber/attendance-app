@@ -6,213 +6,244 @@
   <title>เช็คชื่อเข้าเรียน - WorkCheck</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans">
-  <div class="max-w-lg mx-auto p-4 sm:p-6">
-    <div class="flex items-center justify-between mb-6">
+<body class="bg-slate-100 min-h-screen py-6 px-4">
+  <div class="max-w-xl mx-auto bg-white rounded-2xl shadow p-6 space-y-5">
+    <div class="flex items-center justify-between border-b pb-3">
       <div>
-        <h1 class="text-2xl font-bold text-slate-800">เช็คชื่อเข้าเรียนออนไลน์</h1>
-        <p class="text-sm text-slate-500">ระบบล็อควันที่ปัจจุบันอัตโนมัติ พร้อมบันทึกภาพและพิกัด</p>
+        <h1 class="text-xl font-bold text-slate-800">เช็คชื่อเข้าเรียน (WorkCheck)</h1>
+        <p class="text-xs text-slate-500">เลือกรายวิชา ถ่ายภาพยืนยันตัวตน และระบุพิกัด GPS</p>
       </div>
-      <a href="/" class="text-sm bg-white border border-slate-200 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">หน้าหลัก</a>
+      <div class="flex gap-2 text-xs">
+        <a href="/teacher.html" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 font-medium">อาจารย์</a>
+        <a href="/parent.html" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">ผู้ปกครอง</a>
+      </div>
     </div>
 
-    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-      <!-- วันที่แบบล็อคตามวันเวลาไทยปัจจุบัน -->
-      <div class="bg-indigo-50 border border-indigo-200 p-3.5 rounded-xl flex items-center justify-between gap-2">
-        <div>
-          <span class="text-xs font-medium text-indigo-600 block">📅 วันที่เช็คชื่อ (ล็อคตามวันปัจจุบัน)</span>
-          <span id="displayDate" class="text-sm sm:text-base font-bold text-indigo-950">กำลังโหลดวันที่...</span>
-        </div>
-        <span class="shrink-0 text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full font-medium">🔒 ล็อควัน</span>
-      </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">เลือกรายวิชา / คาบเรียน *</label>
+      <select id="subjectSelect" class="w-full border rounded-xl px-3 py-2.5 bg-white">
+        <option value="">-- กำลังโหลดรายวิชา --</option>
+      </select>
+      <p id="subjectMeta" class="text-xs text-indigo-600 mt-1"></p>
+    </div>
 
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">เลือกรายชื่อในวิชานี้ (ถ้ามี)</label>
+      <select id="rosterSelect" class="w-full border rounded-xl px-3 py-2.5 bg-white">
+        <option value="">-- กรอกข้อมูลด้านล่างด้วยตนเอง --</option>
+      </select>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">รหัสนักศึกษา *</label>
-        <input type="text" id="studentId" placeholder="เช่น 67219100051"
-          class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <label class="block text-sm font-medium text-slate-700 mb-1">รหัสนักเรียน *</label>
+        <input id="studentId" type="text" placeholder="เช่น 67219100051" class="w-full border rounded-xl px-3 py-2" />
       </div>
-
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ - นามสกุล *</label>
-        <input type="text" id="fullName" placeholder="กรอกชื่อและนามสกุล"
-          class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <label class="block text-sm font-medium text-slate-700 mb-1">ห้องเรียน</label>
+        <input id="className" type="text" value="ปวช.3/2 เทคโนโลยีธุรกิจดิจิทัล" class="w-full border rounded-xl px-3 py-2" />
       </div>
+    </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">ชั้นปี / ห้องเรียน</label>
-        <input type="text" id="className" placeholder="เช่น ปวส.1/1 เทคโนโลยีธุรกิจดิจิทัล"
-          class="w-full px-3 py-2.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-      </div>
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อ - นามสกุล *</label>
+      <input id="fullName" type="text" value="นายชยกร สวัสดี" class="w-full border rounded-xl px-3 py-2" />
+    </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">📸 ถ่ายภาพยืนยันตัวตน *</label>
-        <div class="relative bg-slate-900 rounded-xl overflow-hidden aspect-video flex items-center justify-center">
-          <video id="video" autoplay playsinline class="w-full h-full object-cover"></video>
-          <canvas id="canvas" class="hidden"></canvas>
-          <img id="photoPreview" alt="ภาพตัวอย่าง" class="hidden w-full h-full object-cover" />
-        </div>
-        <div class="flex gap-2 mt-2">
-          <button type="button" id="captureBtn" onclick="takePhoto()"
-            class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium py-2.5 rounded-xl transition">
-            📷 ถ่ายภาพ
-          </button>
-          <button type="button" id="retakeBtn" onclick="retakePhoto()"
-            class="hidden flex-1 bg-amber-500 hover:bg-amber-600 text-white text-sm font-medium py-2.5 rounded-xl transition">
-            🔄 ถ่ายใหม่
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl text-sm flex items-center justify-between gap-2">
-        <div>
-          <span class="font-medium text-slate-700 block">📍 พิกัดตำแหน่ง (GPS)</span>
-          <span id="gpsStatus" class="text-xs text-slate-500">กำลังค้นหาตำแหน่งปัจจุบัน...</span>
-        </div>
-        <button type="button" onclick="getLocation()" class="text-xs text-indigo-600 hover:underline font-medium shrink-0">
-          อัปเดตพิกัด
+    <div>
+      <label class="block text-sm font-medium text-slate-700 mb-1">ถ่ายภาพยืนยันตัวตน *</label>
+      <video id="video" autoplay playsinline class="w-full h-56 object-cover rounded-xl bg-black"></video>
+      <canvas id="canvas" class="hidden"></canvas>
+      <img id="preview" class="hidden w-full h-56 object-cover rounded-xl mt-2 border" alt="ภาพที่ถ่าย" />
+      <div class="flex gap-2 mt-2">
+        <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 rounded-xl">
+          ถ่ายภาพ
+        </button>
+        <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium py-2 rounded-xl">
+          ถ่ายใหม่
         </button>
       </div>
+    </div>
 
-      <button type="button" id="submitBtn" onclick="submitCheckin()"
-        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-sm transition">
-        ✅ ยืนยันการเช็คชื่อเข้าเรียน
+    <div class="flex items-center justify-between bg-slate-50 border rounded-xl px-3 py-2.5">
+      <div>
+        <div class="text-sm font-medium text-slate-700">พิกัดตำแหน่ง (GPS)</div>
+        <div id="gpsStatus" class="text-xs text-slate-500">กำลังระบุพิกัด...</div>
+      </div>
+      <button id="gpsBtn" type="button" class="text-xs bg-white border px-3 py-1.5 rounded-lg hover:bg-slate-50">
+        อัปเดตพิกัด
       </button>
     </div>
+
+    <button id="submitBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl">
+      บันทึกการเช็คชื่อ
+    </button>
   </div>
 
   <script>
+    let subjects = [];
+    let roster = [];
     let photoData = '';
-    let latitude = null;
-    let longitude = null;
+    let coords = { latitude: null, longitude: null };
 
-    function updateLockedDate() {
-      const now = new Date();
-      const dateText = now.toLocaleDateString('th-TH', {
-        timeZone: 'Asia/Bangkok',
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric'
-      });
-      const timeText = now.toLocaleTimeString('th-TH', {
-        timeZone: 'Asia/Bangkok',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-      document.getElementById('displayDate').textContent = `${dateText} (${timeText} น.)`;
-    }
-    updateLockedDate();
-    setInterval(updateLockedDate, 1000);
+    const subjectSelect = document.getElementById('subjectSelect');
+    const subjectMeta = document.getElementById('subjectMeta');
+    const rosterSelect = document.getElementById('rosterSelect');
+    const studentIdInput = document.getElementById('studentId');
+    const fullNameInput = document.getElementById('fullName');
+    const classNameInput = document.getElementById('className');
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const preview = document.getElementById('preview');
+    const captureBtn = document.getElementById('captureBtn');
+    const retakeBtn = document.getElementById('retakeBtn');
+    const gpsStatus = document.getElementById('gpsStatus');
+    const gpsBtn = document.getElementById('gpsBtn');
+    const submitBtn = document.getElementById('submitBtn');
 
-    async function startCamera() {
+    async function initCamera() {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'user' },
-          audio: false
-        });
-        document.getElementById('video').srcObject = stream;
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        video.srcObject = stream;
       } catch (err) {
-        alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการเข้าถึงกล้องในเบราว์เซอร์');
+        alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง');
       }
     }
 
-    function takePhoto() {
-      const video = document.getElementById('video');
-      const canvas = document.getElementById('canvas');
-      const preview = document.getElementById('photoPreview');
-
-      canvas.width = video.videoWidth || 640;
-      canvas.height = video.videoHeight || 480;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      photoData = canvas.toDataURL('image/jpeg', 0.7);
-      preview.src = photoData;
-
-      video.classList.add('hidden');
-      preview.classList.remove('hidden');
-      document.getElementById('captureBtn').classList.add('hidden');
-      document.getElementById('retakeBtn').classList.remove('hidden');
-    }
-
-    function retakePhoto() {
-      photoData = '';
-      document.getElementById('video').classList.remove('hidden');
-      document.getElementById('photoPreview').classList.add('hidden');
-      document.getElementById('captureBtn').classList.remove('hidden');
-      document.getElementById('retakeBtn').classList.add('hidden');
-    }
-
-    function getLocation() {
-      const statusEl = document.getElementById('gpsStatus');
+    function updateGPS() {
+      gpsStatus.textContent = 'กำลังระบุพิกัด...';
       if (!navigator.geolocation) {
-        statusEl.textContent = 'อุปกรณ์ไม่รองรับ GPS';
+        gpsStatus.textContent = 'เบราว์เซอร์ไม่รองรับ GPS';
         return;
       }
-      statusEl.textContent = 'กำลังดึงพิกัด GPS...';
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          latitude = pos.coords.latitude;
-          longitude = pos.coords.longitude;
-          statusEl.textContent = `ระบุตำแหน่งสำเร็จ (${latitude.toFixed(5)}, ${longitude.toFixed(5)})`;
-          statusEl.className = 'text-xs text-emerald-600 font-medium';
+          coords.latitude = pos.coords.latitude;
+          coords.longitude = pos.coords.longitude;
+          gpsStatus.textContent = `ระบุตำแหน่งสำเร็จ (${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)})`;
+          gpsStatus.className = 'text-xs text-emerald-600 font-medium';
         },
         () => {
-          statusEl.textContent = 'ไม่สามารถดึงพิกัดได้ (กรุณาเปิด Location)';
-          statusEl.className = 'text-xs text-amber-600';
-        },
-        { enableHighAccuracy: true }
+          gpsStatus.textContent = 'ไม่สามารถระบุพิกัดได้';
+          gpsStatus.className = 'text-xs text-rose-600';
+        }
       );
     }
 
-    async function submitCheckin() {
-      const studentId = document.getElementById('studentId').value.trim();
-      const fullName = document.getElementById('fullName').value.trim();
-      const className = document.getElementById('className').value.trim();
-      const btn = document.getElementById('submitBtn');
-
-      if (!studentId || !fullName) {
-        return alert('กรุณากรอกรหัสนักศึกษาและชื่อ-นามสกุล');
-      }
-      if (!photoData) {
-        return alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนกดเช็คชื่อ');
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'กำลังบันทึกข้อมูล...';
-
-      try {
-        const res = await fetch('/api/checkin', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            studentId,
-            fullName,
-            className,
-            photo: photoData,
-            latitude,
-            longitude
-          })
-        });
-
-        const data = await res.json();
-        if (res.ok && data.success) {
-          alert(`✅ เช็คชื่อสำเร็จ!\nวันที่: ${data.record.date}\nเวลา: ${data.record.time}`);
-          window.location.href = '/';
-        } else {
-          alert(data.message || 'เกิดข้อผิดพลาดในการเช็คชื่อ');
-        }
-      } catch (err) {
-        alert('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = '✅ ยืนยันการเช็คชื่อเข้าเรียน';
+    async function loadSubjects() {
+      const res = await fetch('/api/subjects');
+      subjects = await res.json();
+      subjectSelect.innerHTML = '<option value="">-- เลือกรายวิชา --</option>';
+      subjects.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.start_time} - ${s.end_time})`;
+        subjectSelect.appendChild(opt);
+      });
+      if (subjects.length > 0) {
+        subjectSelect.value = subjects[0].id;
+        onSubjectChange();
       }
     }
 
-    startCamera();
-    getLocation();
+    async function onSubjectChange() {
+      const sub = subjects.find((s) => s.id === subjectSelect.value);
+      subjectMeta.textContent = sub
+        ? `ห้อง: ${sub.class_name || '-'} | วัน: ${sub.day_of_week || '-'} | เวลาเรียน: ${sub.start_time} - ${sub.end_time}`
+        : '';
+
+      rosterSelect.innerHTML = '<option value="">-- กรอกข้อมูลด้านล่างด้วยตนเอง --</option>';
+      if (!subjectSelect.value) return;
+
+      const res = await fetch(`/api/roster/${encodeURIComponent(subjectSelect.value)}`);
+      roster = await res.json();
+      roster.forEach((r) => {
+        const opt = document.createElement('option');
+        opt.value = r.student_id;
+        opt.textContent = `${r.student_id} - ${r.full_name}`;
+        rosterSelect.appendChild(opt);
+      });
+    }
+
+    rosterSelect.addEventListener('change', () => {
+      const found = roster.find((r) => r.student_id === rosterSelect.value);
+      if (found) {
+        studentIdInput.value = found.student_id;
+        fullNameInput.value = found.full_name;
+        if (found.class_name) classNameInput.value = found.class_name;
+      }
+    });
+
+    captureBtn.addEventListener('click', () => {
+      canvas.width = video.videoWidth || 640;
+      canvas.height = video.videoHeight || 480;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      photoData = canvas.toDataURL('image/jpeg', 0.75);
+      preview.src = photoData;
+      preview.classList.remove('hidden');
+      video.classList.add('hidden');
+      captureBtn.classList.add('hidden');
+      retakeBtn.classList.remove('hidden');
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      photoData = '';
+      preview.classList.add('hidden');
+      video.classList.remove('hidden');
+      captureBtn.classList.remove('hidden');
+      retakeBtn.classList.add('hidden');
+    });
+
+    gpsBtn.addEventListener('click', updateGPS);
+    subjectSelect.addEventListener('change', onSubjectChange);
+
+    submitBtn.addEventListener('click', async () => {
+      const sub = subjects.find((s) => s.id === subjectSelect.value);
+      if (!studentIdInput.value.trim() || !fullNameInput.value.trim()) {
+        alert('กรุณากรอกรหัสนักเรียนและชื่อ-นามสกุล');
+        return;
+      }
+      if (!photoData) {
+        alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
+
+      try {
+        const res = await fetch('/api/attendance', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subject_id: sub ? sub.id : null,
+            subject_name: sub ? `${sub.subject_code} ${sub.subject_name}` : '',
+            student_id: studentIdInput.value.trim(),
+            full_name: fullNameInput.value.trim(),
+            class_name: classNameInput.value.trim(),
+            photo: photoData,
+            latitude: coords.latitude,
+            longitude: coords.longitude,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
+        } else {
+          alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status})`);
+          retakeBtn.click();
+        }
+      } catch (err) {
+        alert('บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'บันทึกการเช็คชื่อ';
+      }
+    });
+
+    initCamera();
+    updateGPS();
+    loadSubjects();
   </script>
 </body>
 </html>
