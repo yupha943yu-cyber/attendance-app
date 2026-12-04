@@ -3,121 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ผู้ปกครองตรวจสอบการเข้าเรียน - WorkCheck</title>
+  <title>ตรวจสอบการเข้าเรียนสำหรับผู้ปกครอง • WorkCheck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'sans-serif'] },
+          boxShadow: {
+            soft: '0 10px 35px -10px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans">
-  <div class="max-w-2xl mx-auto p-4 sm:p-6">
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h1 class="text-2xl font-bold text-slate-800">ระบบตรวจสอบสำหรับผู้ปกครอง</h1>
-        <p class="text-sm text-slate-500">ตรวจสอบประวัติการเข้าเรียนย้อนหลังและปฏิทินการมาเรียน</p>
-      </div>
-      <a href="/" class="text-sm bg-white border border-slate-200 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100">หน้าหลัก</a>
-    </div>
-
-    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 mb-6 space-y-4">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">รหัสนักศึกษา *</label>
-          <input type="text" id="studentId" placeholder="กรอกรหัสนักศึกษา"
-            class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+<body class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-100/70 via-slate-50 to-indigo-100/60 text-slate-800 py-6 px-4 sm:py-10">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <header class="bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          P
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">📅 เลือกวันที่ในปฏิทิน (ไม่บังคับ)</label>
-          <input type="date" id="filterDate" onchange="if(document.getElementById('studentId').value.trim()) searchHistory()"
-            class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • สำหรับผู้ปกครอง</h1>
+          <p class="text-xs text-slate-500">ตรวจสอบประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา และนักเรียน</p>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2">
-        <button onclick="searchHistory()"
-          class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2.5 px-4 rounded-xl transition">
-          ค้นหาข้อมูล
-        </button>
-        <button onclick="clearDateAndSearch()"
-          class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium py-2.5 px-4 rounded-xl transition">
-          ดูประวัติทั้งหมด
+      <nav class="flex items-center gap-2 text-xs font-semibold">
+        <a href="/student.html" class="px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
+          หน้านักเรียน
+        </a>
+        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 transition">
+          อาจารย์
+        </a>
+      </nav>
+    </header>
+
+    <!-- Filter Panel -->
+    <section class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">1. ห้องเรียน / ระดับชั้น</label>
+          <select id="classSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+            <option value="">-- ทุกห้องเรียน --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">2. รายวิชา</label>
+          <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+            <option value="">-- ทุกวิชา --</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">3. เลือกรายชื่อนักเรียน</label>
+          <select id="studentSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+            <option value="">-- เลือกนักเรียนจากรายชื่อ --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 items-center pt-1">
+        <input id="studentIdInput" type="text" placeholder="หรือพิมพ์รหัสนักเรียน เช่น 67219100051" class="flex-1 min-w-[220px] border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition" />
+        <button id="searchBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold px-7 py-3 rounded-2xl shadow-sm transition">
+          ค้นหาประวัติ
         </button>
       </div>
-    </div>
+    </section>
 
-    <div id="summaryBox" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-xl mb-4 text-sm font-medium"></div>
-    <div id="resultList" class="space-y-4"></div>
+    <!-- Summary Pills -->
+    <section id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white border border-slate-200/70 rounded-2xl p-4 shadow-2xs">
+        <div class="text-xs text-slate-500">ทั้งหมด</div>
+        <div id="statTotal" class="text-2xl font-bold text-slate-900 mt-0.5">0</div>
+      </div>
+      <div class="bg-white border border-emerald-200/70 rounded-2xl p-4 shadow-2xs">
+        <div class="text-xs text-emerald-700">มาเรียน</div>
+        <div id="statPresent" class="text-2xl font-bold text-emerald-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white border border-amber-200/70 rounded-2xl p-4 shadow-2xs">
+        <div class="text-xs text-amber-700">มาสาย / ลา</div>
+        <div id="statLateLeave" class="text-2xl font-bold text-amber-600 mt-0.5">0</div>
+      </div>
+      <div class="bg-white border border-rose-200/70 rounded-2xl p-4 shadow-2xs">
+        <div class="text-xs text-rose-700">ขาดเรียน</div>
+        <div id="statAbsent" class="text-2xl font-bold text-rose-600 mt-0.5">0</div>
+      </div>
+    </section>
+
+    <!-- History Cards -->
+    <section class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+        <h2 id="resultTitle" class="font-bold text-slate-900">ประวัติการเข้าเรียน</h2>
+        <span id="resultCount" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">0 รายการ</span>
+      </div>
+
+      <div id="historyList" class="space-y-3">
+        <p class="text-sm text-slate-400 text-center py-10">เลือกห้องเรียน รายวิชา และนักเรียน แล้วกด "ค้นหาประวัติ"</p>
+      </div>
+    </section>
   </div>
 
   <script>
-    function clearDateAndSearch() {
-      document.getElementById('filterDate').value = '';
-      searchHistory();
+    let subjects = [];
+    const classSelect = document.getElementById('classSelect');
+    const subjectSelect = document.getElementById('subjectSelect');
+    const studentSelect = document.getElementById('studentSelect');
+    const studentIdInput = document.getElementById('studentIdInput');
+    const historyList = document.getElementById('historyList');
+    const resultCount = document.getElementById('resultCount');
+
+    function statusBadge(st) {
+      const map = {
+        'มาเรียน': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        'มาสาย': 'bg-amber-100 text-amber-800 border-amber-200',
+        'ลาป่วย': 'bg-sky-100 text-sky-800 border-sky-200',
+        'ลากิจ': 'bg-purple-100 text-purple-800 border-purple-200',
+        'ขาดเรียน': 'bg-rose-100 text-rose-800 border-rose-200',
+      };
+      return map[st] || 'bg-slate-100 text-slate-700 border-slate-200';
     }
 
-    async function searchHistory() {
-      const studentId = document.getElementById('studentId').value.trim();
-      const date = document.getElementById('filterDate').value;
-      const resultList = document.getElementById('resultList');
-      const summaryBox = document.getElementById('summaryBox');
+    function updateStats(rows) {
+      document.getElementById('statTotal').textContent = rows.length;
+      document.getElementById('statPresent').textContent = rows.filter((r) => r.status === 'มาเรียน').length;
+      document.getElementById('statLateLeave').textContent = rows.filter((r) =>
+        ['มาสาย', 'ลาป่วย', 'ลากิจ'].includes(r.status)
+      ).length;
+      document.getElementById('statAbsent').textContent = rows.filter((r) => r.status === 'ขาดเรียน').length;
+    }
 
-      if (!studentId) {
-        alert('กรุณากรอกรหัสนักศึกษาก่อนค้นหา');
+    async function initFilters() {
+      const res = await fetch('/api/subjects');
+      subjects = await res.json();
+
+      const classes = [...new Set(subjects.map((s) => (s.class_name || '').trim()).filter(Boolean))];
+      classSelect.innerHTML = '<option value="">-- ทุกห้องเรียน --</option>';
+      classes.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        classSelect.appendChild(opt);
+      });
+
+      populateSubjects();
+    }
+
+    function populateSubjects() {
+      const selectedClass = classSelect.value;
+      const filtered = selectedClass
+        ? subjects.filter((s) => (s.class_name || '').trim() === selectedClass)
+        : subjects;
+
+      subjectSelect.innerHTML = '<option value="">-- ทุกวิชา --</option>';
+      filtered.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.class_name || '-'})`;
+        subjectSelect.appendChild(opt);
+      });
+
+      populateStudents();
+    }
+
+    async function populateStudents() {
+      studentSelect.innerHTML = '<option value="">-- เลือกนักเรียนจากรายชื่อ --</option>';
+      if (!subjectSelect.value) return;
+
+      const params = new URLSearchParams();
+      if (classSelect.value) params.set('class_name', classSelect.value);
+
+      const res = await fetch(`/api/roster/${encodeURIComponent(subjectSelect.value)}?${params.toString()}`);
+      const roster = await res.json();
+      roster.forEach((r) => {
+        const opt = document.createElement('option');
+        opt.value = r.student_id;
+        opt.textContent = `${r.student_id} - ${r.full_name}`;
+        studentSelect.appendChild(opt);
+      });
+    }
+
+    studentSelect.addEventListener('change', () => {
+      if (studentSelect.value) studentIdInput.value = studentSelect.value;
+    });
+
+    classSelect.addEventListener('change', populateSubjects);
+    subjectSelect.addEventListener('change', populateStudents);
+
+    async function searchHistory() {
+      const params = new URLSearchParams();
+      if (classSelect.value) params.set('class_name', classSelect.value);
+      if (subjectSelect.value) params.set('subject_id', subjectSelect.value);
+      if (studentIdInput.value.trim()) params.set('student_id', studentIdInput.value.trim());
+
+      const res = await fetch(`/api/attendance?${params.toString()}`);
+      if (!res.ok) {
+        alert('ดึงข้อมูลการเช็คชื่อไม่สำเร็จ');
         return;
       }
 
-      resultList.innerHTML = '<p class="text-center text-slate-500 py-6">กำลังค้นหาข้อมูล...</p>';
-      summaryBox.classList.add('hidden');
+      const rows = await res.json();
+      resultCount.textContent = `${rows.length} รายการ`;
+      updateStats(rows);
 
-      let url = `/api/parent/history?studentId=${encodeURIComponent(studentId)}`;
-      if (date) url += `&date=${encodeURIComponent(date)}`;
-
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-
-        if (!res.ok || !data.success) {
-          resultList.innerHTML = `
-            <div class="bg-red-50 p-6 rounded-2xl border border-red-200 text-center text-red-700 text-sm">
-              ${data.message || 'เกิดข้อผิดพลาดในการดึงข้อมูล'}
-            </div>`;
-          return;
-        }
-
-        if (data.records.length === 0) {
-          resultList.innerHTML = `
-            <div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">
-              ไม่พบประวัติการเช็คชื่อ${date ? ` ในวันที่ ${date}` : ''}
-            </div>`;
-          return;
-        }
-
-        summaryBox.textContent = `พบประวัติการเช็คชื่อทั้งหมด ${data.records.length} รายการ${date ? ` (วันที่ ${date})` : ''}`;
-        summaryBox.classList.remove('hidden');
-
-        resultList.innerHTML = data.records.map(item => `
-          <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-4">
-            <img src="${item.photo}" alt="รูปยืนยัน" class="w-full sm:w-32 h-32 object-cover rounded-xl border border-slate-100" />
-            <div class="flex-1 space-y-1">
-              <div class="flex items-center justify-between">
-                <span class="font-bold text-slate-800">${item.fullName}</span>
-                <span class="text-xs bg-emerald-100 text-emerald-700 px-2.5 py-1 rounded-full font-medium">${item.status}</span>
-              </div>
-              <p class="text-sm text-slate-600">รหัส: ${item.studentId} ${item.className ? `| ห้อง: ${item.className}` : ''}</p>
-              <p class="text-sm text-slate-600">📅 วันที่: <span class="font-medium">${item.date}</span> เวลา <span class="font-medium">${item.time}</span></p>
-              ${typeof item.latitude === 'number' && typeof item.longitude === 'number' ? `
-                <a href="https://www.google.com/maps?q=${item.latitude},${item.longitude}" target="_blank" rel="noopener noreferrer"
-                  class="inline-block text-xs text-blue-600 hover:underline mt-1">
-                  📍 ดูตำแหน่งพิกัด GPS บนแผนที่
-                </a>
-              ` : '<p class="text-xs text-slate-400">ไม่มีข้อมูลพิกัด GPS</p>'}
-            </div>
-          </div>
-        `).join('');
-      } catch (err) {
-        resultList.innerHTML = `
-          <div class="bg-red-50 p-6 rounded-2xl border border-red-200 text-center text-red-700 text-sm">
-            ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้
-          </div>`;
+      if (rows.length === 0) {
+        historyList.innerHTML = '<p class="text-sm text-slate-400 text-center py-10">ไม่พบข้อมูลการเข้าเรียนตามเงื่อนไขที่เลือก</p>';
+        return;
       }
+
+      historyList.innerHTML = rows
+        .map(
+          (r) => `
+          <div class="border border-slate-200/80 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+            <div class="flex items-center gap-4">
+              ${
+                r.photo
+                  ? `<img src="${r.photo}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shadow-2xs" alt="ภาพยืนยันตัวตน" />`
+                  : `<div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[11px] font-medium text-slate-400">ไม่มีภาพ</div>`
+              }
+              <div>
+                <div class="font-bold text-slate-900">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
+                <div class="text-xs text-slate-600 mt-0.5">ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
+                <div class="text-xs text-slate-400 mt-0.5">วันที่ ${r.date || '-'} • เวลา ${r.time || '-'}</div>
+              </div>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${statusBadge(r.status)}">${r.status || 'มาเรียน'}</span>
+          </div>
+        `
+        )
+        .join('');
     }
+
+    document.getElementById('searchBtn').addEventListener('click', searchHistory);
+    initFilters();
   </script>
 </body>
 </html>

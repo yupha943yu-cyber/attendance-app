@@ -93,13 +93,14 @@ async function syncAbsentIfPastEndTime(subjectId, targetDate) {
   }
 }
 
-// รายวิชาทั้งหมด
+// ดึงรายวิชา (รองรับกรองตามห้องเรียน/ระดับชั้น)
 app.get('/api/subjects', async (req, res) => {
-  const { data, error } = await supabase
-    .from('subjects')
-    .select('*')
-    .order('created_at', { ascending: false });
-
+  const { class_name } = req.query;
+  let query = supabase.from('subjects').select('*').order('created_at', { ascending: false });
+  if (class_name) {
+    query = query.eq('class_name', String(class_name).trim());
+  }
+  const { data, error } = await query;
   if (error) return res.status(500).json({ error: error.message });
   res.json(data || []);
 });
@@ -110,11 +111,14 @@ app.post('/api/subjects', async (req, res) => {
   if (String(password || '').trim() !== TEACHER_PASSWORD) {
     return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
   }
+  if (!subject_code || !subject_name) {
+    return res.status(400).json({ error: 'กรุณากรอกรหัสวิชาและชื่อรายวิชา' });
+  }
 
   const row = {
     id: `SUB_${Date.now()}`,
-    subject_code: String(subject_code || '').trim(),
-    subject_name: String(subject_name || '').trim(),
+    subject_code: String(subject_code).trim(),
+    subject_name: String(subject_name).trim(),
     class_name: String(class_name || '').trim(),
     day_of_week: String(day_of_week || '').trim(),
     start_time: String(start_time || '08:30').trim(),
@@ -126,21 +130,43 @@ app.post('/api/subjects', async (req, res) => {
   res.json(data[0]);
 });
 
-// ดึงรายชื่อตามวิชา
+// ลบรายวิชาออก
+app.delete('/api/subjects/:id', async (req, res) => {
+  const password = String(req.body?.password || req.headers['x-teacher-password'] || '').trim();
+  if (password !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
+
+  const subjectId = req.params.id;
+  await supabase.from('class_roster').delete().eq('subject_id', subjectId);
+  await supabase.from('attendance_records').delete().eq('subject_id', subjectId);
+  const { error } = await supabase.from('subjects').delete().eq('id', subjectId);
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true });
+});
+
+// ดึงรายชื่อตามวิชาและห้องเรียน
 app.get('/api/roster/:subjectId', async (req, res) => {
-  const { data, error } = await supabase
+  const { class_name } = req.query;
+  let query = supabase
     .from('class_roster')
     .select('*')
     .eq('subject_id', req.params.subjectId)
     .order('student_id', { ascending: true });
 
+  if (class_name) {
+    query = query.eq('class_name', String(class_name).trim());
+  }
+
+  const { data, error } = await query;
   if (error) return res.status(500).json({ error: error.message });
   res.json(data || []);
 });
 
-// อัปโหลดรายชื่อนักเรียนเฉพาะวิชา
+// อัปโหลดและตรวจสอบรายชื่อนักเรียนเฉพาะวิชา (กรองรหัสซ้ำและชื่อว่าง)
 app.post('/api/roster/upload', async (req, res) => {
-  const { password, subject_id, students } = req.body;
+  const { password, subject_id, students, default_class_name } = req.body;
   if (String(password || '').trim() !== TEACHER_PASSWORD) {
     return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
   }
@@ -148,22 +174,69 @@ app.post('/api/roster/upload', async (req, res) => {
     return res.status(400).json({ error: 'กรุณาเลือกรายวิชาและระบุรายชื่ออย่างน้อย 1 คน' });
   }
 
-  const rows = students
-    .filter((s) => s.student_id && s.full_name)
-    .map((s) => ({
-      id: `${subject_id}_${String(s.student_id).trim()}`,
-      subject_id,
-      student_id: String(s.student_id).trim(),
-      full_name: String(s.full_name).trim(),
-      class_name: String(s.class_name || '').trim(),
-    }));
+  const seenIds = new Set();
+  const validRows = [];
+  let skippedCount = 0;
 
-  const { error } = await supabase
+  for (const s of students) {
+    const sid = String(s.student_id || '').trim();
+    const fname = String(s.full_name || '').trim();
+    const cname = String(s.class_name || default_class_name || '').trim();
+
+    if (!sid || !fname || seenIds.has(sid)) {
+      skippedCount += 1;
+      continue;
+    }
+    seenIds.add(sid);
+    validRows.push({
+      id: `${subject_id}_${sid}`,
+      subject_id,
+      student_id: sid,
+      full_name: fname,
+      class_name: cname,
+    });
+  }
+
+  if (validRows.length === 0) {
+    return res.status(400).json({ error: 'ไม่พบรายชื่อที่ถูกต้อง กรุณาตรวจสอบรูปแบบ รหัสนักเรียน,ชื่อ-นามสกุล,ห้องเรียน' });
+  }
+
+  const { data, error } = await supabase
     .from('class_roster')
-    .upsert(rows, { onConflict: 'subject_id,student_id' });
+    .upsert(validRows, { onConflict: 'subject_id,student_id' })
+    .select();
 
   if (error) return res.status(500).json({ error: error.message });
-  res.json({ success: true, count: rows.length });
+  res.json({
+    success: true,
+    count: validRows.length,
+    skipped: skippedCount,
+    roster: data || validRows,
+  });
+});
+
+// ลบรายชื่อนักเรียนรายคน
+app.delete('/api/roster/:id', async (req, res) => {
+  const password = String(req.body?.password || req.headers['x-teacher-password'] || '').trim();
+  if (password !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
+
+  const { error } = await supabase.from('class_roster').delete().eq('id', req.params.id);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true });
+});
+
+// ล้างรายชื่อทั้งหมดของวิชานั้น
+app.delete('/api/roster/subject/:subjectId', async (req, res) => {
+  const password = String(req.body?.password || req.headers['x-teacher-password'] || '').trim();
+  if (password !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
+
+  const { error } = await supabase.from('class_roster').delete().eq('subject_id', req.params.subjectId);
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true });
 });
 
 // นักเรียนบันทึกการเช็คชื่อ
@@ -224,9 +297,9 @@ app.post('/api/attendance', async (req, res) => {
   res.json({ success: true, data: data[0] });
 });
 
-// ดึงข้อมูลการเช็คชื่อ (พร้อมตัดขาดเรียนอัตโนมัติหากพ้นคาบ)
+// ดึงข้อมูลการเช็คชื่อ (รองรับกรองตามวิชา ห้องเรียน วันที่ และรหัสนักเรียน + ตัดขาดเรียนอัตโนมัติเมื่อพ้นคาบ)
 app.get('/api/attendance', async (req, res) => {
-  const { subject_id, date, student_id } = req.query;
+  const { subject_id, class_name, date, student_id } = req.query;
   const checkDate = date || getNowBangkok().date;
 
   if (subject_id) {
@@ -245,6 +318,7 @@ app.get('/api/attendance', async (req, res) => {
     .order('time', { ascending: false });
 
   if (subject_id) query = query.eq('subject_id', subject_id);
+  if (class_name) query = query.eq('class_name', String(class_name).trim());
   if (date) query = query.eq('date', date);
   if (student_id) query = query.eq('student_id', String(student_id).trim());
 
