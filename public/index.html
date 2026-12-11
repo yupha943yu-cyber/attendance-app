@@ -35,12 +35,10 @@
   </style>
 </head>
 <body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/85 via-slate-50 to-emerald-100/75 text-slate-800 flex flex-col justify-between relative overflow-x-hidden bg-grid-pattern">
-  <!-- Ambient Decorative Orbs -->
   <div class="pointer-events-none fixed -top-36 -left-36 w-[28rem] h-[28rem] rounded-full bg-indigo-400/20 blur-3xl animate-pulse-slow"></div>
   <div class="pointer-events-none fixed top-1/3 -right-32 w-96 h-96 rounded-full bg-violet-400/15 blur-3xl"></div>
   <div class="pointer-events-none fixed -bottom-36 left-1/4 w-[26rem] h-[26rem] rounded-full bg-emerald-400/20 blur-3xl"></div>
 
-  <!-- Top Command Header -->
   <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
     <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-3xl shadow-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
@@ -61,20 +59,18 @@
       <div class="flex items-center gap-2 text-xs font-semibold">
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Geo-Fence Lock: 7m</span>
+          <span>Geo-Fence Active</span>
         </span>
         <span id="liveClock" class="hidden md:inline-block px-3.5 py-1.5 rounded-full bg-slate-900 text-slate-100 font-mono text-[11px]"></span>
       </div>
     </div>
   </header>
 
-  <!-- Main Command Hub -->
   <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
     <section class="bg-white/85 backdrop-blur-2xl border border-white rounded-[36px] shadow-command p-6 sm:p-10 md:p-12 space-y-10">
-      <!-- Hero Block -->
       <div class="text-center max-w-3xl mx-auto space-y-4">
         <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/70 text-indigo-700 text-xs font-bold">
-          <span>Strict 7m Geo-Fence</span>
+          <span>Geo-Fence Lock</span>
           <span>•</span>
           <span>AI Risk Telemetry</span>
           <span>•</span>
@@ -88,22 +84,19 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          ระบบเช็คชื่อเข้าเรียนและติดตามนักเรียนอัจฉริยะ ล็อกพิกัดเข้มงวดรัศมี <strong class="text-indigo-700">7 เมตร</strong>
+          ระบบเช็คชื่อเข้าเรียนและติดตามนักเรียนอัจฉริยะ ล็อกพิกัดตามพื้นที่ที่กำหนด
           ณ <strong class="text-slate-900">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</strong>
           พร้อมระบบสร้างรายชื่ออัตโนมัติตามแผนก/ห้องเรียน และวิเคราะห์ความเสี่ยงด้วย AI Telemetry
         </p>
 
-        <!-- Target Location Banner -->
         <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-3 bg-slate-900 text-slate-100 rounded-2xl px-4 py-2.5 text-xs font-mono">
           <span class="text-emerald-400 font-bold">● TARGET LOCK</span>
           <span>Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</span>
-          <span class="px-2 py-0.5 rounded-lg bg-indigo-500/30 text-indigo-200">RADIUS ≤ 7m</span>
+          <span class="px-2 py-0.5 rounded-lg bg-indigo-500/30 text-indigo-200">GEO-FENCE</span>
         </div>
       </div>
 
-      <!-- 3 Role Portals -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Student Portal -->
         <a href="/student.html" class="group relative rounded-3xl bg-gradient-to-b from-indigo-50/90 via-white to-white border border-indigo-200/80 hover:border-indigo-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -113,12 +106,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                 </svg>
               </div>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">≤ 7m Lock</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">Geo-Lock</span>
             </div>
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">นักศึกษา</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตรวจสอบระยะห่าง 7 เมตรก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง ดึงรายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
+                ตรวจสอบระยะจากจุดล็อกก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง ดึงรายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
               </p>
             </div>
           </div>
@@ -128,7 +121,6 @@
           </div>
         </a>
 
-        <!-- Parent Portal -->
         <a href="/parent.html" class="group relative rounded-3xl bg-gradient-to-b from-emerald-50/90 via-white to-white border border-emerald-200/80 hover:border-emerald-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -152,7 +144,6 @@
           </div>
         </a>
 
-        <!-- Teacher Portal -->
         <a href="/teacher.html" class="group relative rounded-3xl bg-gradient-to-b from-slate-100/90 via-white to-white border border-slate-200 hover:border-slate-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -177,11 +168,10 @@
         </a>
       </div>
 
-      <!-- Architecture Capabilities Bar -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
         <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
           <div class="text-[11px] font-bold text-indigo-600 uppercase">Geo-Fence Precision</div>
-          <div class="text-sm font-bold text-slate-900 mt-0.5">รัศมี 7 เมตร (Haversine)</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">Haversine Radius Lock</div>
           <div class="text-[11px] text-slate-500 mt-0.5">บล็อกทันทีหากออกนอกระยะ</div>
         </div>
         <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
