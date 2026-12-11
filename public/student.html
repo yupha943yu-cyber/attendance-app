@@ -32,9 +32,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">WorkCheck</h1>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Geo-Fence Student</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Smart Student</span>
           </div>
-          <p class="text-xs text-slate-500">ล็อกพิกัดก่อนล็อกอิน สร้างรายชื่ออัตโนมัติตามแผนก/ห้อง และเช็คชื่อเข้าเรียน</p>
+          <p class="text-xs text-slate-500">ล็อกพิกัด วิทยาลัยอาชีวศึกษาชลบุรี • สร้างรายชื่ออัตโนมัติ • ถ่ายภาพประทับลายน้ำ</p>
         </div>
       </div>
 
@@ -49,7 +49,7 @@
       <div class="flex items-center gap-3 min-w-0">
         <div id="geoIndicatorDot" class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></div>
         <div class="min-w-0">
-          <div class="text-xs font-bold text-slate-800" id="geoZoneTitle">กำลังตรวจสอบพื้นที่ล็อกพิกัด...</div>
+          <div class="text-xs font-bold text-slate-800" id="geoZoneTitle">วิทยาลัยอาชีวศึกษาชลบุรี • กำลังตรวจสอบพิกัด...</div>
           <div class="text-xs text-slate-500 truncate" id="geoDetailText">กรุณารอสักครู่หรือกดรีเฟรชพิกัด</div>
         </div>
       </div>
@@ -61,9 +61,9 @@
     <!-- Login & Auto Roster -->
     <section id="loginSection" class="bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Student Login &amp; Location Lock</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Student Login &amp; Geo-Fence</span>
         <h2 class="text-xl font-bold text-slate-900 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
-        <p class="text-xs text-slate-500 mt-1">ต้องอยู่ในระยะที่กำหนดของพื้นที่ล็อกพิกัดจึงจะล็อกอินได้ และระบบจะสร้างรายชื่อของคุณลงฐานข้อมูลอัตโนมัติ</p>
+        <p class="text-xs text-slate-500 mt-1">ต้องอยู่ในระยะที่กำหนดของ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong> จึงจะล็อกอินได้ และระบบจะสร้างรายชื่อของคุณลงฐานข้อมูลอัตโนมัติ</p>
       </div>
 
       <div id="loginGeoAlert" class="hidden rounded-2xl border px-4 py-3 text-xs font-semibold"></div>
@@ -122,7 +122,7 @@
 
         <div class="flex gap-3">
           <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
-            ถ่ายภาพยืนยันตัวตน
+            ถ่ายภาพประทับลายน้ำเวลา/ระยะ
           </button>
           <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 rounded-2xl transition">
             ถ่ายภาพใหม่
@@ -148,7 +148,14 @@
 
   <script>
     const STORAGE_KEY = 'workcheck_student_session';
-    let geoConfig = null;
+    let geoConfig = {
+      zone_name: 'วิทยาลัยอาชีวศึกษาชลบุรี',
+      latitude: 13.3611,
+      longitude: 100.9847,
+      radius_meters: 150,
+      enforce_login: true,
+      enforce_checkin: true,
+    };
     let currentStudent = null;
     let subjects = [];
     let photoData = '';
@@ -198,15 +205,18 @@
     async function fetchGeoConfig() {
       try {
         const res = await fetch('/api/geo-fence');
-        geoConfig = await res.json();
-      } catch (_) {
-        geoConfig = null;
-      }
+        if (res.ok) {
+          const cfg = await res.json();
+          if (cfg && Number.isFinite(Number(cfg.latitude))) {
+            geoConfig = cfg;
+          }
+        }
+      } catch (_) {}
     }
 
     function updateGPS() {
       gpsStatus.textContent = 'กำลังระบุพิกัด...';
-      geoZoneTitle.textContent = 'กำลังตรวจสอบตำแหน่งของคุณ...';
+      geoZoneTitle.textContent = `${geoConfig.zone_name} • กำลังตรวจสอบพิกัด...`;
       if (!navigator.geolocation) {
         gpsStatus.textContent = 'เบราว์เซอร์ไม่รองรับ GPS';
         geoDetailText.textContent = 'ไม่สามารถระบุตำแหน่งได้ จึงไม่สามารถล็อกอินได้';
@@ -220,42 +230,36 @@
           coords.longitude = pos.coords.longitude;
           coords.accuracy_m = Math.round(pos.coords.accuracy || 0);
 
-          if (geoConfig && Number.isFinite(Number(geoConfig.latitude)) && Number.isFinite(Number(geoConfig.longitude))) {
-            coords.distance_m = haversineMeters(
-              coords.latitude,
-              coords.longitude,
-              Number(geoConfig.latitude),
-              Number(geoConfig.longitude)
-            );
-            const radius = Number(geoConfig.radius_meters || 150);
-            coords.inFence = !geoConfig.enforce_login || coords.distance_m <= radius;
+          coords.distance_m = haversineMeters(
+            coords.latitude,
+            coords.longitude,
+            Number(geoConfig.latitude),
+            Number(geoConfig.longitude)
+          );
+          const radius = Number(geoConfig.radius_meters || 150);
+          coords.inFence = !geoConfig.enforce_login || coords.distance_m <= radius;
 
-            geoZoneTitle.textContent = `${geoConfig.zone_name} (รัศมีไม่เกิน ${radius} ม.)`;
-            if (coords.inFence) {
-              geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
-              geoDetailText.textContent = `อยู่ในพื้นที่กำหนด • ห่าง ${coords.distance_m} เมตร`;
-              gpsStatus.textContent = `อยู่ในพื้นที่ (${coords.distance_m} ม.) • ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;
-              gpsStatus.className = 'text-xs text-emerald-600 font-semibold truncate mt-0.5';
-              loginGeoAlert.classList.add('hidden');
-            } else {
-              geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
-              geoDetailText.textContent = `อยู่นอกระยะ! ห่าง ${coords.distance_m} เมตร (จำกัด ${radius} เมตร) — ล็อกอินไม่ได้`;
-              gpsStatus.textContent = `อยู่นอกระยะ (${coords.distance_m} / ${radius} ม.)`;
-              gpsStatus.className = 'text-xs text-rose-600 font-semibold truncate mt-0.5';
-              loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-semibold';
-              loginGeoAlert.textContent = `คุณอยู่นอกพื้นที่ล็อกพิกัด (${coords.distance_m} เมตร จากจุดศูนย์กลาง "${geoConfig.zone_name}" ที่กำหนดไว้ไม่เกิน ${radius} เมตร) จึงไม่สามารถล็อกอินได้`;
-              loginGeoAlert.classList.remove('hidden');
-            }
-          } else {
-            coords.inFence = true;
-            gpsStatus.textContent = `ระบุตำแหน่งสำเร็จ (${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)})`;
+          geoZoneTitle.textContent = `${geoConfig.zone_name} (รัศมีไม่เกิน ${radius} ม.)`;
+          if (coords.inFence) {
+            geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
+            geoDetailText.textContent = `อยู่ในพื้นที่กำหนด • ห่าง ${coords.distance_m} เมตร`;
+            gpsStatus.textContent = `อยู่ในพื้นที่ (${coords.distance_m} ม.) • ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;
             gpsStatus.className = 'text-xs text-emerald-600 font-semibold truncate mt-0.5';
+            loginGeoAlert.classList.add('hidden');
+          } else {
+            geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
+            geoDetailText.textContent = `อยู่นอกระยะ! ห่าง ${coords.distance_m} เมตร (จำกัด ${radius} เมตร) — ล็อกอินไม่ได้`;
+            gpsStatus.textContent = `อยู่นอกระยะ (${coords.distance_m} / ${radius} ม.)`;
+            gpsStatus.className = 'text-xs text-rose-600 font-semibold truncate mt-0.5';
+            loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-semibold';
+            loginGeoAlert.textContent = `อยู่นอกพื้นที่ล็อกพิกัดของ ${geoConfig.zone_name} (${coords.distance_m} เมตร จากจุดศูนย์กลางที่กำหนดไว้ไม่เกิน ${radius} เมตร) จึงไม่สามารถล็อกอินได้`;
+            loginGeoAlert.classList.remove('hidden');
           }
         },
         () => {
           coords.inFence = false;
           geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
-          geoZoneTitle.textContent = 'ไม่สามารถเข้าถึงพิกัด GPS ได้';
+          geoZoneTitle.textContent = `${geoConfig.zone_name} • ไม่สามารถเข้าถึงพิกัด GPS ได้`;
           geoDetailText.textContent = 'กรุณาอนุญาตการเข้าถึง Location บนเบราว์เซอร์เพื่อล็อกอิน';
           gpsStatus.textContent = 'ไม่สามารถระบุพิกัดได้';
           gpsStatus.className = 'text-xs text-rose-600 font-medium truncate mt-0.5';
@@ -346,6 +350,7 @@
         class_name: loginClassName.value.trim(),
         latitude: coords.latitude,
         longitude: coords.longitude,
+        accuracy_m: coords.accuracy_m,
       };
 
       if (!payload.student_id || !payload.full_name || !payload.class_name) {
@@ -402,11 +407,26 @@
     subjectSelect.addEventListener('change', onSubjectChange);
     gpsBtn.addEventListener('click', updateGPS);
 
+    // ถ่ายภาพพร้อมฝังลายน้ำเวลา + พิกัด + ระยะห่างลงบนภาพ
     captureBtn.addEventListener('click', () => {
-      canvas.width = video.videoWidth || 640;
-      canvas.height = video.videoHeight || 480;
-      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-      photoData = canvas.toDataURL('image/jpeg', 0.75);
+      const w = video.videoWidth || 640;
+      const h = video.videoHeight || 480;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, w, h);
+
+      const nowStr = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
+      const distText = coords.distance_m !== null && coords.distance_m !== undefined ? `${coords.distance_m}m` : 'GPS?';
+      const stampText = `${currentStudent?.student_id || ''} • ${nowStr} • ${geoConfig.zone_name} (${distText})`;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+      ctx.fillRect(0, h - 38, w, 38);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '600 13px Prompt, sans-serif';
+      ctx.fillText(stampText, 14, h - 14);
+
+      photoData = canvas.toDataURL('image/jpeg', 0.78);
       preview.src = photoData;
       preview.classList.remove('hidden');
       video.classList.add('hidden');
@@ -454,7 +474,7 @@
         if (!res.ok) {
           alert(data.error || 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
         } else {
-          alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status})`);
+          alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status} • AI Risk: ${data.data.ai_risk_label})`);
           retakeBtn.click();
         }
       } catch (err) {

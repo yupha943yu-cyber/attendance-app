@@ -38,8 +38,8 @@
           T
         </a>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • แดชบอร์ดอาจารย์ผู้สอน</h1>
-          <p class="text-xs text-slate-500">ตั้งค่า Geo-Fence ล็อกพิกัด สร้างวิชาดึงรายชื่อตามแผนก/ห้อง ตัดขาดเรียนอัตโนมัติ และออกรายงาน</p>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • แดชบอร์ดอาจารย์ &amp; AI Telemetry</h1>
+          <p class="text-xs text-slate-500">ล็อกพิกัด วิทยาลัยอาชีวศึกษาชลบุรี • ดึงรายชื่อตามแผนก/ห้อง • วิเคราะห์ความเสี่ยง AI • ปริ้น/CSV</p>
         </div>
       </div>
 
@@ -61,12 +61,34 @@
     </div>
 
     <div id="dashboard" class="hidden space-y-6">
+      <!-- AI Smart Summary Strip -->
+      <section class="no-print bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-[28px] shadow-soft p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+            AI Telemetry Insights
+          </div>
+          <p id="aiSummaryText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            กำลังประมวลผลข้อมูลการเข้าเรียน ระยะห่างพิกัด และความเสี่ยงจากฐานข้อมูล...
+          </p>
+        </div>
+        <div class="flex items-center gap-3 text-xs">
+          <div class="bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2 text-center">
+            <div class="text-slate-300">เสี่ยงสูง</div>
+            <div id="aiHighRiskCount" class="text-lg font-bold text-rose-300">0</div>
+          </div>
+          <div class="bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2 text-center">
+            <div class="text-slate-300">ควรติดตาม</div>
+            <div id="aiWatchCount" class="text-lg font-bold text-amber-300">0</div>
+          </div>
+        </div>
+      </section>
+
       <!-- Geo-Fence Control Panel -->
       <section class="no-print bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-bold text-slate-900">0. ตั้งค่าระบบล็อกพิกัด (Geo-Fence Lock)</h2>
-            <p class="text-xs text-slate-500">กำหนดจุดศูนย์กลางและรัศมี (เมตร) หากนักเรียนอยู่นอกระยะจะไม่สามารถล็อกอินหรือเช็คชื่อได้</p>
+            <p class="text-xs text-slate-500">ค่าเริ่มต้นตั้งไว้ที่ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong> (13.3611, 100.9847) — หากอยู่นอกระยะจะล็อกอินไม่ได้</p>
           </div>
           <button id="useCurrentLocBtn" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
             ใช้พิกัดปัจจุบันของฉันเป็นจุดศูนย์กลาง
@@ -183,7 +205,7 @@
         </div>
 
         <div id="printHeader" class="text-sm text-slate-700 space-y-1">
-          <div class="font-bold text-base text-slate-900">ใบรายงานการเข้าเรียน • WorkCheck</div>
+          <div class="font-bold text-base text-slate-900">ใบรายงานการเข้าเรียน • WorkCheck (วิทยาลัยอาชีวศึกษาชลบุรี)</div>
           <div id="printMeta" class="text-xs text-slate-600"></div>
         </div>
 
@@ -195,6 +217,7 @@
                 <th class="py-3 px-3.5">ชื่อ - นามสกุล</th>
                 <th class="py-3 px-3.5">แผนก / ห้อง</th>
                 <th class="py-3 px-3.5">ระยะ (ม.)</th>
+                <th class="py-3 px-3.5">AI Telemetry</th>
                 <th class="py-3 px-3.5">เวลา</th>
                 <th class="py-3 px-3.5">ภาพ</th>
                 <th class="py-3 px-3.5">สถานะ</th>
@@ -223,6 +246,10 @@
     const dashboard = document.getElementById('dashboard');
     const passwordInput = document.getElementById('passwordInput');
     const loginBtn = document.getElementById('loginBtn');
+
+    const aiSummaryText = document.getElementById('aiSummaryText');
+    const aiHighRiskCount = document.getElementById('aiHighRiskCount');
+    const aiWatchCount = document.getElementById('aiWatchCount');
 
     const geoZoneName = document.getElementById('geoZoneName');
     const geoLat = document.getElementById('geoLat');
@@ -263,9 +290,9 @@
       const res = await fetch('/api/geo-fence');
       if (!res.ok) return;
       const cfg = await res.json();
-      geoZoneName.value = cfg.zone_name || '';
-      geoLat.value = cfg.latitude ?? '';
-      geoLng.value = cfg.longitude ?? '';
+      geoZoneName.value = cfg.zone_name || 'วิทยาลัยอาชีวศึกษาชลบุรี';
+      geoLat.value = cfg.latitude ?? 13.3611;
+      geoLng.value = cfg.longitude ?? 100.9847;
       geoRadius.value = cfg.radius_meters ?? 150;
       enforceLoginChk.checked = Boolean(cfg.enforce_login);
       enforceCheckinChk.checked = Boolean(cfg.enforce_checkin);
@@ -486,6 +513,21 @@
       await loadRosterList();
     });
 
+    function updateAiInsights(rows) {
+      const high = rows.filter((r) => r.ai_risk_label === 'ความเสี่ยงสูง' || Number(r.ai_risk_score) >= 60).length;
+      const watch = rows.filter((r) => r.ai_risk_label === 'ควรติดตาม' || (Number(r.ai_risk_score) >= 30 && Number(r.ai_risk_score) < 60)).length;
+      aiHighRiskCount.textContent = high;
+      aiWatchCount.textContent = watch;
+
+      if (rows.length === 0) {
+        aiSummaryText.textContent = 'ยังไม่มีข้อมูลการเช็คชื่อในตัวกรองที่เลือก — ระบบพร้อมประเมินความเสี่ยง GPS, เวลา และประวัติการมาเรียนอัตโนมัติ';
+        return;
+      }
+      const present = rows.filter((r) => r.status === 'มาเรียน').length;
+      const rate = Math.round((present / rows.length) * 100);
+      aiSummaryText.textContent = `อัตราการมาเรียนตรงเวลา ${rate}% (${present}/${rows.length} รายการ) • พบรายการความเสี่ยงสูง ${high} รายการ และควรติดตาม ${watch} รายการ`;
+    }
+
     async function loadRecords() {
       const params = new URLSearchParams();
       if (filterSubject.value) params.set('subject_id', filterSubject.value);
@@ -497,11 +539,21 @@
         return;
       }
       currentRecords = await res.json();
+      updateAiInsights(currentRecords);
+
       const sub = subjects.find((s) => s.id === filterSubject.value);
       printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name} (${sub.department || '-'} • ${sub.class_name || 'ทุกห้อง'})` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
 
       recordsBody.innerHTML = '';
       currentRecords.forEach((r) => {
+        const riskScore = Number(r.ai_risk_score || 0);
+        const riskBadge =
+          riskScore >= 60
+            ? 'bg-rose-100 text-rose-800 border-rose-200'
+            : riskScore >= 30
+            ? 'bg-amber-100 text-amber-800 border-amber-200'
+            : 'bg-emerald-100 text-emerald-800 border-emerald-200';
+
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-50/70 transition';
         tr.innerHTML = `
@@ -509,6 +561,13 @@
           <td class="py-2.5 px-3.5 font-medium">${r.full_name}</td>
           <td class="py-2.5 px-3.5 text-slate-600 text-xs">${r.department ? `${r.department} • ` : ''}${r.class_name || '-'}</td>
           <td class="py-2.5 px-3.5 font-mono text-xs text-slate-600">${r.distance_m !== null && r.distance_m !== undefined ? `${r.distance_m} ม.` : '-'}</td>
+          <td class="py-2.5 px-3.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${riskBadge}" title="${r.ai_note || ''}">
+              <span>${r.ai_risk_label || 'ปกติ'}</span>
+              <span class="font-mono">(${riskScore})</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5 max-w-[200px] truncate">${r.ai_note || ''}</div>
+          </td>
           <td class="py-2.5 px-3.5 text-slate-600">${r.time || '-'}</td>
           <td class="py-2.5 px-3.5">${r.photo ? `<img src="${r.photo}" class="w-10 h-10 object-cover rounded-xl border border-slate-200" />` : '<span class="text-xs text-slate-400">-</span>'}</td>
           <td class="py-2.5 px-3.5">
@@ -531,6 +590,8 @@
           });
           if (!res.ok) {
             alert('อัปเดตสถานะไม่สำเร็จ');
+          } else {
+            await loadRecords();
           }
         });
       });
@@ -545,13 +606,15 @@
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'แผนก', 'ห้องเรียน', 'ระยะห่าง(เมตร)', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
+      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'แผนก', 'ห้องเรียน', 'ระยะห่าง(เมตร)', 'AI Risk Score', 'AI Status', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
       const rows = currentRecords.map((r) => [
         r.student_id,
         r.full_name,
         r.department || '',
         r.class_name || '',
         r.distance_m ?? '',
+        r.ai_risk_score ?? 0,
+        r.ai_risk_label || 'ปกติ',
         r.subject_name || '',
         r.date || '',
         r.time || '',

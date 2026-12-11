@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkCheck • ระบบเช็คชื่อเข้าเรียนและตรวจสอบประวัติย้อนหลัง</title>
+  <title>WorkCheck • Smart Vocational Campus Attendance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,14 +35,14 @@
         </div>
         <div>
           <span class="font-bold text-slate-900 tracking-tight">WorkCheck</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium text-slate-500">AI-Ready Smart Attendance &amp; Geo-Fence</span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium text-slate-500">วิทยาลัยอาชีวศึกษาชลบุรี • AI-Ready Smart Campus</span>
         </div>
       </div>
 
       <div class="flex items-center gap-2 text-xs font-medium">
         <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Geo-Fence Active
+          Geo-Fence: วิทยาลัยอาชีวศึกษาชลบุรี
         </span>
         <span id="liveClock" class="hidden md:inline-block px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-mono"></span>
       </div>
@@ -53,11 +53,13 @@
     <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-[36px] shadow-premium p-6 sm:p-10 md:p-12 space-y-10">
       <div class="text-center max-w-2xl mx-auto space-y-4">
         <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/70 text-indigo-700 text-xs font-semibold tracking-wide">
-          <span>Geo-Fence Login</span>
+          <span>Geo-Fence Lock</span>
           <span>•</span>
-          <span>Photo &amp; GPS</span>
+          <span>AI Risk Telemetry</span>
           <span>•</span>
-          <span>Auto Roster by Department</span>
+          <span>Auto Roster</span>
+          <span>•</span>
+          <span>Photo Stamp</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
@@ -65,9 +67,9 @@
         </h1>
 
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          ระบบเช็คชื่อเข้าเรียนอัจฉริยะ ล็อกพิกัดตั้งแต่ขั้นตอนเข้าสู่ระบบ
+          ระบบเช็คชื่อและติดตามการเข้าเรียนยุคใหม่ ล็อกพิกัดพื้นที่ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong>
           <br class="hidden sm:block" />
-          สร้างรายชื่ออัตโนมัติตามแผนกและระดับชั้น พร้อมโครงสร้างรองรับ AI ในอนาคต
+          สร้างรายชื่ออัตโนมัติตามแผนก/ห้องเรียน ฝังลายน้ำยืนยันตัวตนบนภาพ และวิเคราะห์ความเสี่ยงด้วย AI Telemetry
         </p>
       </div>
 
@@ -83,7 +85,7 @@
             <div>
               <h2 class="text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition">นักศึกษา</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตรวจสอบพิกัดก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง สร้างรายชื่ออัตโนมัติ พร้อมถ่ายภาพยืนยันตัวตน
+                ล็อกพิกัดก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง สร้างรายชื่ออัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
               </p>
             </div>
           </div>
@@ -103,7 +105,7 @@
             <div>
               <h2 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">ผู้ปกครอง</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตรวจสอบประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างพิกัด และสถานะย้อนหลัง
+                ตรวจสอบประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างพิกัด และสถานะการเข้าชั้นเรียน
               </p>
             </div>
           </div>
@@ -123,7 +125,7 @@
             <div>
               <h2 class="text-xl font-bold text-slate-900 group-hover:text-slate-700 transition">อาจารย์ผู้สอน</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตั้งค่าจุด/รัศมีล็อกพิกัด สร้างวิชาดึงรายชื่อตามแผนกอัตโนมัติ ตัดขาดเรียน และพิมพ์/CSV รายงาน
+                ตั้งค่าพิกัด/รัศมี สร้างวิชาดึงรายชื่อตามแผนกอัตโนมัติ ดู AI Risk Score ตัดขาดเรียน และพิมพ์/CSV รายงาน
               </p>
             </div>
           </div>
@@ -137,7 +139,7 @@
   </main>
 
   <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-400">
-    WorkCheck AI-Ready Attendance System • Smart Geo-Fence &amp; Digital Classroom
+    WorkCheck Smart Campus • วิทยาลัยอาชีวศึกษาชลบุรี • AI-Ready Attendance System
   </footer>
 
   <script>
