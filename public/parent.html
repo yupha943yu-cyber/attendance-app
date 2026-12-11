@@ -25,9 +25,9 @@
   <div class="max-w-5xl mx-auto space-y-6">
     <header class="bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
           P
-        </div>
+        </a>
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • สำหรับผู้ปกครอง</h1>
           <p class="text-xs text-slate-500">ตรวจสอบประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา และนักเรียน</p>
@@ -35,73 +35,65 @@
       </div>
 
       <nav class="flex items-center gap-2 text-xs font-semibold">
-        <a href="/student.html" class="px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">
-          หน้านักเรียน
-        </a>
-        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 transition">
-          อาจารย์
-        </a>
+        <a href="/student.html" class="px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">หน้านักเรียน</a>
+        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 transition">อาจารย์</a>
       </nav>
     </header>
 
-    <!-- Filter Panel -->
     <section class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">1. ห้องเรียน / ระดับชั้น</label>
-          <select id="classSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="classSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white outline-none">
             <option value="">-- ทุกห้องเรียน --</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">2. รายวิชา</label>
-          <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white outline-none">
             <option value="">-- ทุกวิชา --</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">3. เลือกรายชื่อนักเรียน</label>
-          <select id="studentSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="studentSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white outline-none">
             <option value="">-- เลือกนักเรียนจากรายชื่อ --</option>
           </select>
         </div>
       </div>
 
       <div class="flex flex-wrap gap-3 items-center pt-1">
-        <input id="studentIdInput" type="text" placeholder="หรือพิมพ์รหัสนักเรียน เช่น 67219100051" class="flex-1 min-w-[220px] border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none transition" />
-        <button id="searchBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold px-7 py-3 rounded-2xl shadow-sm transition">
+        <input id="studentIdInput" type="text" placeholder="หรือพิมพ์รหัสนักเรียน เช่น 67219100051" class="flex-1 min-w-[220px] border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-emerald-500/30 outline-none" />
+        <button id="searchBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-7 py-3 rounded-2xl shadow-sm transition">
           ค้นหาประวัติ
         </button>
       </div>
     </section>
 
-    <!-- Summary Pills -->
-    <section id="statsBar" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-      <div class="bg-white border border-slate-200/70 rounded-2xl p-4 shadow-2xs">
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="bg-white border border-slate-200/70 rounded-2xl p-4">
         <div class="text-xs text-slate-500">ทั้งหมด</div>
         <div id="statTotal" class="text-2xl font-bold text-slate-900 mt-0.5">0</div>
       </div>
-      <div class="bg-white border border-emerald-200/70 rounded-2xl p-4 shadow-2xs">
+      <div class="bg-white border border-emerald-200/70 rounded-2xl p-4">
         <div class="text-xs text-emerald-700">มาเรียน</div>
         <div id="statPresent" class="text-2xl font-bold text-emerald-600 mt-0.5">0</div>
       </div>
-      <div class="bg-white border border-amber-200/70 rounded-2xl p-4 shadow-2xs">
+      <div class="bg-white border border-amber-200/70 rounded-2xl p-4">
         <div class="text-xs text-amber-700">มาสาย / ลา</div>
         <div id="statLateLeave" class="text-2xl font-bold text-amber-600 mt-0.5">0</div>
       </div>
-      <div class="bg-white border border-rose-200/70 rounded-2xl p-4 shadow-2xs">
+      <div class="bg-white border border-rose-200/70 rounded-2xl p-4">
         <div class="text-xs text-rose-700">ขาดเรียน</div>
         <div id="statAbsent" class="text-2xl font-bold text-rose-600 mt-0.5">0</div>
       </div>
     </section>
 
-    <!-- History Cards -->
     <section class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
-        <h2 id="resultTitle" class="font-bold text-slate-900">ประวัติการเข้าเรียน</h2>
+        <h2 class="font-bold text-slate-900">ประวัติการเข้าเรียน</h2>
         <span id="resultCount" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">0 รายการ</span>
       </div>
-
       <div id="historyList" class="space-y-3">
         <p class="text-sm text-slate-400 text-center py-10">เลือกห้องเรียน รายวิชา และนักเรียน แล้วกด "ค้นหาประวัติ"</p>
       </div>
@@ -131,9 +123,7 @@
     function updateStats(rows) {
       document.getElementById('statTotal').textContent = rows.length;
       document.getElementById('statPresent').textContent = rows.filter((r) => r.status === 'มาเรียน').length;
-      document.getElementById('statLateLeave').textContent = rows.filter((r) =>
-        ['มาสาย', 'ลาป่วย', 'ลากิจ'].includes(r.status)
-      ).length;
+      document.getElementById('statLateLeave').textContent = rows.filter((r) => ['มาสาย', 'ลาป่วย', 'ลากิจ'].includes(r.status)).length;
       document.getElementById('statAbsent').textContent = rows.filter((r) => r.status === 'ขาดเรียน').length;
     }
 
@@ -222,12 +212,12 @@
             <div class="flex items-center gap-4">
               ${
                 r.photo
-                  ? `<img src="${r.photo}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shadow-2xs" alt="ภาพยืนยันตัวตน" />`
+                  ? `<img src="${r.photo}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200" alt="ภาพยืนยันตัวตน" />`
                   : `<div class="w-14 h-14 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[11px] font-medium text-slate-400">ไม่มีภาพ</div>`
               }
               <div>
                 <div class="font-bold text-slate-900">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
-                <div class="text-xs text-slate-600 mt-0.5">ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
+                <div class="text-xs text-slate-600 mt-0.5">${r.department ? `แผนก: <strong>${r.department}</strong> • ` : ''}ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
                 <div class="text-xs text-slate-400 mt-0.5">วันที่ ${r.date || '-'} • เวลา ${r.time || '-'}</div>
               </div>
             </div>

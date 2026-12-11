@@ -24,18 +24,17 @@
 </head>
 <body class="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-indigo-100/70 via-slate-50 to-emerald-100/60 text-slate-800 py-6 px-4 sm:py-10">
   <div class="max-w-3xl mx-auto space-y-6">
-    <!-- Top Bar -->
     <header class="bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center font-bold text-lg shadow-glow">
+        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center font-bold text-lg shadow-glow">
           WC
-        </div>
+        </a>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">WorkCheck</h1>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Student Check-in</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Student Portal</span>
           </div>
-          <p class="text-xs text-slate-500">เลือกรายวิชา เลือกรายชื่อ ถ่ายภาพยืนยันตัวตน และระบุพิกัด GPS</p>
+          <p class="text-xs text-slate-500">ล็อกอินรหัสนักเรียน ชื่อ แผนก ห้อง เพื่อสร้างรายชื่อและเช็คชื่อเข้าเรียน</p>
         </div>
       </div>
 
@@ -49,123 +48,112 @@
       </nav>
     </header>
 
-    <!-- Main Form Card -->
-    <main class="bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-6">
-      <!-- Step 1: Class & Subject -->
-      <div class="space-y-4">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
-          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px]">1</span>
-          <span>เลือกรายวิชาและห้องเรียน</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ระดับชั้น / ห้องเรียน</label>
-            <select id="classFilter" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 hover:bg-white focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition">
-              <option value="">-- ทุกห้องเรียน --</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">รายวิชา / คาบเรียน *</label>
-            <select id="subjectSelect" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 hover:bg-white focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition">
-              <option value="">-- กำลังโหลดรายวิชา --</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="subjectBanner" class="hidden rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50/70 to-sky-50 border border-indigo-100/90 px-4 py-3 text-xs text-indigo-950 flex flex-wrap items-center justify-between gap-2"></div>
+    <section id="loginSection" class="bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Student Login &amp; Auto Roster</span>
+        <h2 class="text-xl font-bold text-slate-900 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
+        <p class="text-xs text-slate-500 mt-1">เมื่อกรอกข้อมูลและเข้าสู่ระบบ ระบบจะสร้างรายชื่อของคุณลงฐานข้อมูลและผูกกับรายวิชาที่ตรงระดับ/ห้องให้อัตโนมัติ</p>
       </div>
 
-      <!-- Step 2: Student Info -->
-      <div class="space-y-4 pt-2 border-t border-slate-100">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
-            <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px]">2</span>
-            <span>ข้อมูลผู้เช็คชื่อ</span>
-          </div>
-          <span id="rosterCountBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">0 รายชื่อในระบบ</span>
-        </div>
-
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">เลือกรายชื่อจากระบบ (ที่อาจารย์อัปโหลดไว้)</label>
-          <select id="rosterSelect" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 hover:bg-white focus:bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition">
-            <option value="">-- เลือกจากรายชื่อ หรือกรอกด้านล่างด้วยตนเอง --</option>
-          </select>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">รหัสนักเรียน *</label>
+          <input id="loginStudentId" type="text" placeholder="เช่น 67219100051" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">รหัสนักเรียน *</label>
-            <input id="studentId" type="text" placeholder="เช่น 67219100051" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">ห้องเรียน</label>
-            <input id="className" type="text" placeholder="เช่น ปวช.3/2 เทคโนโลยีธุรกิจดิจิทัล" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-          </div>
-        </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1.5">ชื่อ - นามสกุล *</label>
-          <input id="fullName" type="text" placeholder="กรอกชื่อ-นามสกุล" class="w-full border border-slate-200/90 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
+          <input id="loginFullName" type="text" placeholder="เช่น นายชยกร สวัสดี" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">แผนกวิชา *</label>
+          <input id="loginDepartment" type="text" placeholder="เช่น เทคโนโลยีธุรกิจดิจิทัล" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ห้องเรียน / ระดับชั้น *</label>
+          <input id="loginClassName" type="text" placeholder="เช่น ปวช.3/2" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
       </div>
 
-      <!-- Step 3: Camera & GPS -->
-      <div class="space-y-4 pt-2 border-t border-slate-100">
-        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-600">
-          <span class="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[11px]">3</span>
-          <span>ถ่ายภาพยืนยันตัวตนและพิกัด GPS</span>
-        </div>
+      <button id="loginSubmitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-3.5 rounded-2xl shadow-glow transition">
+        ล็อกอินและสร้างรายชื่ออัตโนมัติ
+      </button>
+    </section>
 
-        <div class="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-inner">
+    <main id="checkInSection" class="hidden bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-6">
+      <div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-indigo-950">
+          <span class="font-bold" id="profileName">-</span>
+          <span class="font-mono text-indigo-700 ml-1" id="profileId"></span>
+          <div class="text-xs text-indigo-700/90 mt-0.5" id="profileMeta"></div>
+        </div>
+        <button id="switchAccountBtn" type="button" class="text-xs font-semibold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">
+          เปลี่ยนบัญชี / แก้ไขข้อมูล
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <label class="block text-xs font-semibold text-slate-600">เลือกรายวิชา / คาบเรียน *</label>
+        <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none">
+          <option value="">-- กำลังโหลดรายวิชา --</option>
+        </select>
+        <div id="subjectBanner" class="hidden rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+
+      <div class="space-y-4 pt-2 border-t border-slate-100">
+        <div class="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200">
           <video id="video" autoplay playsinline class="w-full h-64 sm:h-72 object-cover"></video>
           <img id="preview" class="hidden w-full h-64 sm:h-72 object-cover" alt="ภาพที่ถ่าย" />
-          <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur text-[11px] font-medium text-white">
-            Camera Verification
-          </div>
         </div>
         <canvas id="canvas" class="hidden"></canvas>
 
         <div class="flex gap-3">
-          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-white font-semibold py-3 rounded-2xl shadow-sm transition">
+          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
             ถ่ายภาพยืนยันตัวตน
           </button>
-          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 active:scale-[0.99] text-slate-800 font-semibold py-3 rounded-2xl transition">
+          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 rounded-2xl transition">
             ถ่ายภาพใหม่
           </button>
         </div>
 
-        <div class="flex items-center justify-between gap-3 bg-slate-50/90 border border-slate-200/80 rounded-2xl px-4 py-3.5">
+        <div class="flex items-center justify-between gap-3 bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3.5">
           <div class="min-w-0">
             <div class="text-xs font-bold text-slate-700">พิกัดตำแหน่งปัจจุบัน (GPS)</div>
             <div id="gpsStatus" class="text-xs text-slate-500 truncate mt-0.5">กำลังระบุพิกัด...</div>
           </div>
-          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-semibold bg-white border border-slate-200 hover:border-indigo-300 hover:text-indigo-600 px-3.5 py-2 rounded-xl shadow-2xs transition">
+          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-semibold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">
             อัปเดตพิกัด
           </button>
         </div>
       </div>
 
-      <button id="submitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-bold py-4 rounded-2xl shadow-glow transition text-base">
+      <button id="submitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-4 rounded-2xl shadow-glow transition text-base">
         ยืนยันและบันทึกการเช็คชื่อ
       </button>
     </main>
   </div>
 
   <script>
-    let allSubjects = [];
-    let roster = [];
+    const STORAGE_KEY = 'workcheck_student_session';
+    let currentStudent = null;
+    let subjects = [];
     let photoData = '';
     let coords = { latitude: null, longitude: null };
+    let cameraStarted = false;
 
-    const classFilter = document.getElementById('classFilter');
+    const loginSection = document.getElementById('loginSection');
+    const checkInSection = document.getElementById('checkInSection');
+    const loginStudentId = document.getElementById('loginStudentId');
+    const loginFullName = document.getElementById('loginFullName');
+    const loginDepartment = document.getElementById('loginDepartment');
+    const loginClassName = document.getElementById('loginClassName');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+    const switchAccountBtn = document.getElementById('switchAccountBtn');
+
+    const profileName = document.getElementById('profileName');
+    const profileId = document.getElementById('profileId');
+    const profileMeta = document.getElementById('profileMeta');
     const subjectSelect = document.getElementById('subjectSelect');
     const subjectBanner = document.getElementById('subjectBanner');
-    const rosterSelect = document.getElementById('rosterSelect');
-    const rosterCountBadge = document.getElementById('rosterCountBadge');
-    const studentIdInput = document.getElementById('studentId');
-    const fullNameInput = document.getElementById('fullName');
-    const classNameInput = document.getElementById('className');
     const video = document.getElementById('video');
     const canvas = document.getElementById('canvas');
     const preview = document.getElementById('preview');
@@ -176,9 +164,11 @@
     const submitBtn = document.getElementById('submitBtn');
 
     async function initCamera() {
+      if (cameraStarted) return;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
         video.srcObject = stream;
+        cameraStarted = true;
       } catch (err) {
         alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง');
       }
@@ -204,85 +194,111 @@
       );
     }
 
-    async function loadSubjects() {
-      const res = await fetch('/api/subjects');
-      allSubjects = await res.json();
+    async function enterPortal(student) {
+      currentStudent = student;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(student));
 
-      const classes = [...new Set(allSubjects.map((s) => (s.class_name || '').trim()).filter(Boolean))];
-      classFilter.innerHTML = '<option value="">-- ทุกห้องเรียน --</option>';
-      classes.forEach((c) => {
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c;
-        classFilter.appendChild(opt);
-      });
+      profileName.textContent = student.full_name;
+      profileId.textContent = `(${student.student_id})`;
+      profileMeta.textContent = `แผนก: ${student.department || '-'} • ห้องเรียน: ${student.class_name || '-'}`;
 
-      renderSubjectsByClass();
+      loginSection.classList.add('hidden');
+      checkInSection.classList.remove('hidden');
+
+      await initCamera();
+      updateGPS();
+      await loadSubjectsForStudent();
     }
 
-    function renderSubjectsByClass() {
-      const selectedClass = classFilter.value;
-      const filtered = selectedClass
-        ? allSubjects.filter((s) => (s.class_name || '').trim() === selectedClass)
-        : allSubjects;
+    async function loadSubjectsForStudent() {
+      const res = await fetch('/api/subjects');
+      const all = await res.json();
 
+      const stuClass = String(currentStudent?.class_name || '').trim().toLowerCase();
+      const matched = all.filter((s) => {
+        const sc = String(s.class_name || '').trim().toLowerCase();
+        return !sc || sc.includes(stuClass) || stuClass.includes(sc);
+      });
+
+      subjects = matched.length > 0 ? matched : all;
       subjectSelect.innerHTML = '<option value="">-- เลือกรายวิชา --</option>';
-      filtered.forEach((s) => {
+      subjects.forEach((s) => {
         const opt = document.createElement('option');
         opt.value = s.id;
-        opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.start_time} - ${s.end_time})`;
+        opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.class_name || 'ทุกระดับ'}) [${s.start_time}-${s.end_time}]`;
         subjectSelect.appendChild(opt);
       });
 
-      if (filtered.length > 0) {
-        subjectSelect.value = filtered[0].id;
+      if (subjects.length > 0) {
+        subjectSelect.value = subjects[0].id;
       }
       onSubjectChange();
     }
 
-    async function onSubjectChange() {
-      const sub = allSubjects.find((s) => s.id === subjectSelect.value);
-      if (sub) {
-        subjectBanner.classList.remove('hidden');
-        subjectBanner.innerHTML = `
-          <span><strong>วิชา:</strong> ${sub.subject_code} ${sub.subject_name}</span>
-          <span><strong>ห้อง:</strong> ${sub.class_name || '-'}</span>
-          <span><strong>คาบเวลา:</strong> ${sub.start_time} - ${sub.end_time}</span>
-        `;
-        if (sub.class_name && !classNameInput.value) {
-          classNameInput.value = sub.class_name;
-        }
-      } else {
+    function onSubjectChange() {
+      const sub = subjects.find((s) => s.id === subjectSelect.value);
+      if (!sub) {
         subjectBanner.classList.add('hidden');
+        return;
       }
-
-      rosterSelect.innerHTML = '<option value="">-- เลือกจากรายชื่อ หรือกรอกด้านล่างด้วยตนเอง --</option>';
-      rosterCountBadge.textContent = '0 รายชื่อในระบบ';
-      if (!subjectSelect.value) return;
-
-      const params = new URLSearchParams();
-      if (classFilter.value) params.set('class_name', classFilter.value);
-
-      const res = await fetch(`/api/roster/${encodeURIComponent(subjectSelect.value)}?${params.toString()}`);
-      roster = await res.json();
-      rosterCountBadge.textContent = `${roster.length} รายชื่อในระบบ`;
-
-      roster.forEach((r) => {
-        const opt = document.createElement('option');
-        opt.value = r.student_id;
-        opt.textContent = `${r.student_id} - ${r.full_name}${r.class_name ? ` (${r.class_name})` : ''}`;
-        rosterSelect.appendChild(opt);
-      });
+      subjectBanner.classList.remove('hidden');
+      subjectBanner.innerHTML = `
+        <span><strong>วิชา:</strong> ${sub.subject_code} ${sub.subject_name}</span>
+        <span><strong>แผนก:</strong> ${sub.department || '-'}</span>
+        <span><strong>ห้อง:</strong> ${sub.class_name || '-'}</span>
+        <span><strong>เวลา:</strong> ${sub.start_time} - ${sub.end_time}</span>
+      `;
     }
 
-    rosterSelect.addEventListener('change', () => {
-      const found = roster.find((r) => r.student_id === rosterSelect.value);
-      if (found) {
-        studentIdInput.value = found.student_id;
-        fullNameInput.value = found.full_name;
-        classNameInput.value = found.class_name || classNameInput.value;
+    loginSubmitBtn.addEventListener('click', async () => {
+      const payload = {
+        student_id: loginStudentId.value.trim(),
+        full_name: loginFullName.value.trim(),
+        department: loginDepartment.value.trim(),
+        class_name: loginClassName.value.trim(),
+      };
+
+      if (!payload.student_id || !payload.full_name || !payload.class_name) {
+        alert('กรุณากรอก รหัสนักเรียน ชื่อ-นามสกุล และห้องเรียน');
+        return;
+      }
+
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = 'กำลังสร้างรายชื่อและเข้าสู่ระบบ...';
+
+      try {
+        const res = await fetch('/api/student/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || 'ล็อกอินไม่สำเร็จ');
+          return;
+        }
+        await enterPortal(data.student);
+      } catch (err) {
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = 'ล็อกอินและสร้างรายชื่ออัตโนมัติ';
       }
     });
+
+    switchAccountBtn.addEventListener('click', () => {
+      if (currentStudent) {
+        loginStudentId.value = currentStudent.student_id || '';
+        loginFullName.value = currentStudent.full_name || '';
+        loginDepartment.value = currentStudent.department || '';
+        loginClassName.value = currentStudent.class_name || '';
+      }
+      checkInSection.classList.add('hidden');
+      loginSection.classList.remove('hidden');
+    });
+
+    subjectSelect.addEventListener('change', onSubjectChange);
+    gpsBtn.addEventListener('click', updateGPS);
 
     captureBtn.addEventListener('click', () => {
       canvas.width = video.videoWidth || 640;
@@ -304,16 +320,9 @@
       retakeBtn.classList.add('hidden');
     });
 
-    gpsBtn.addEventListener('click', updateGPS);
-    classFilter.addEventListener('change', renderSubjectsByClass);
-    subjectSelect.addEventListener('change', onSubjectChange);
-
     submitBtn.addEventListener('click', async () => {
-      const sub = allSubjects.find((s) => s.id === subjectSelect.value);
-      if (!studentIdInput.value.trim() || !fullNameInput.value.trim()) {
-        alert('กรุณากรอกรหัสนักเรียนและชื่อ-นามสกุล');
-        return;
-      }
+      if (!currentStudent) return;
+      const sub = subjects.find((s) => s.id === subjectSelect.value);
       if (!photoData) {
         alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก');
         return;
@@ -329,9 +338,10 @@
           body: JSON.stringify({
             subject_id: sub ? sub.id : null,
             subject_name: sub ? `${sub.subject_code} ${sub.subject_name}` : '',
-            student_id: studentIdInput.value.trim(),
-            full_name: fullNameInput.value.trim(),
-            class_name: classNameInput.value.trim(),
+            student_id: currentStudent.student_id,
+            full_name: currentStudent.full_name,
+            department: currentStudent.department,
+            class_name: currentStudent.class_name,
             photo: photoData,
             latitude: coords.latitude,
             longitude: coords.longitude,
@@ -352,9 +362,18 @@
       }
     });
 
-    initCamera();
-    updateGPS();
-    loadSubjects();
+    const savedSession = localStorage.getItem(STORAGE_KEY);
+    if (savedSession) {
+      try {
+        const parsed = JSON.parse(savedSession);
+        if (parsed?.student_id && parsed?.full_name) {
+          loginStudentId.value = parsed.student_id;
+          loginFullName.value = parsed.full_name;
+          loginDepartment.value = parsed.department || '';
+          loginClassName.value = parsed.class_name || '';
+        }
+      } catch (_) {}
+    }
   </script>
 </body>
 </html>

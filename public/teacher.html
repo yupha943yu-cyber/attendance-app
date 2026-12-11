@@ -32,15 +32,14 @@
 </head>
 <body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/60 via-slate-50 to-slate-100 text-slate-800 py-6 px-4 sm:py-10">
   <div class="max-w-6xl mx-auto space-y-6">
-    <!-- Top Header -->
     <header class="no-print bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
           T
-        </div>
+        </a>
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • แดชบอร์ดอาจารย์ผู้สอน</h1>
-          <p class="text-xs text-slate-500">จัดการรายวิชา อัปโหลดรายชื่อ แก้ไขสถานะ ตัดขาดเรียนอัตโนมัติ และดาวน์โหลด/ปริ้นรายงาน</p>
+          <p class="text-xs text-slate-500">สร้างรายวิชาตามระดับ/ห้องเรียน ระบบดึงรายชื่ออัตโนมัติ ตัดขาดเรียนเมื่อพ้นคาบ และปริ้น/ดาวน์โหลดรายงาน</p>
         </div>
       </div>
 
@@ -50,79 +49,75 @@
       </nav>
     </header>
 
-    <!-- Login Card -->
     <div id="loginCard" class="no-print max-w-md mx-auto bg-white border border-slate-200/80 rounded-[28px] shadow-soft p-7 space-y-4">
       <div>
         <h2 class="text-lg font-bold text-slate-900">เข้าสู่ระบบอาจารย์ผู้สอน</h2>
-        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการรายวิชาและรายชื่อนักเรียน</p>
+        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการรายวิชาและรายชื่อ</p>
       </div>
-      <input id="passwordInput" type="password" placeholder="กรอกรหัสผ่านอาจารย์" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none" />
-      <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold py-3 rounded-2xl shadow-sm transition">
+      <input id="passwordInput" type="password" placeholder="กรอกรหัสผ่านอาจารย์" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none" />
+      <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
         เข้าสู่ระบบ
       </button>
     </div>
 
-    <!-- Main Dashboard -->
     <div id="dashboard" class="hidden space-y-6">
       <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- 1. Subjects -->
         <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-slate-900">1. สร้างและจัดการรายวิชา</h2>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">Subjects</span>
+            <h2 class="font-bold text-slate-900">1. สร้างรายวิชา (ดึงรายชื่อตามระดับ/ห้องอัตโนมัติ)</h2>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">Auto Roster</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="subCode" type="text" placeholder="รหัสวิชา เช่น 20204-2001" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
-            <input id="subClass" type="text" placeholder="ห้องเรียน เช่น ปวช.3/2" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
-          </div>
-          <input id="subName" type="text" placeholder="ชื่อรายวิชา" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
-          <div class="grid grid-cols-3 gap-2.5">
-            <input id="subDay" type="text" placeholder="วัน เช่น จันทร์" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
-            <input id="subStart" type="time" value="08:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
-            <input id="subEnd" type="time" value="10:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500/20 outline-none" />
+            <input id="subCode" type="text" placeholder="รหัสวิชา เช่น 20204-2001" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input id="subName" type="text" placeholder="ชื่อรายวิชา" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
-          <button id="createSubBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl text-sm shadow-2xs transition">
-            + บันทึกรายวิชาใหม่
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="subDept" type="text" placeholder="แผนกวิชา เช่น เทคโนโลยีธุรกิจดิจิทัล" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input id="subClass" type="text" list="classSuggestions" placeholder="ระดับ/ห้องเรียน เช่น ปวช.3/2" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <datalist id="classSuggestions"></datalist>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <input id="subDay" type="text" placeholder="วัน เช่น จันทร์" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input id="subStart" type="time" value="08:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input id="subEnd" type="time" value="10:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+
+          <button id="createSubBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+            + บันทึกรายวิชาและดึงรายชื่ออัตโนมัติ
           </button>
 
           <div class="pt-3 border-t border-slate-100 space-y-2">
             <div class="text-xs font-semibold text-slate-600">รายวิชาทั้งหมดในระบบ</div>
-            <div id="subjectManageList" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
+            <div id="subjectManageList" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
           </div>
         </div>
 
-        <!-- 2. Roster -->
         <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-slate-900">2. อัปโหลดและจัดการรายชื่อนักเรียน</h2>
+            <h2 class="font-bold text-slate-900">2. รายชื่อนักเรียนในวิชาที่เลือก</h2>
             <span id="rosterTotalBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">0 คน</span>
           </div>
+          <p class="text-xs text-slate-500">ระบบดึงรายชื่อจากนักเรียนที่ล็อกอินในระดับ/ห้องเรียนนี้ให้อัตโนมัติ และสามารถลบรายคนหรือเพิ่มไฟล์ CSV เสริมได้</p>
 
-          <p class="text-xs text-slate-500">รูปแบบบรรทัดละ 1 คน: <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">รหัสนักเรียน,ชื่อ-นามสกุล,ห้องเรียน</span> หรืออัปโหลดไฟล์ .csv</p>
+          <div id="rosterManageList" class="max-h-52 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl px-3 bg-slate-50/40"></div>
 
-          <input id="csvFileInput" type="file" accept=".csv,.txt" class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold hover:file:bg-indigo-100" />
-
-          <textarea id="rosterTextarea" rows="3" placeholder="67219100051,นายชยกร สวัสดี,ปวช.3/2" class="w-full border border-slate-200 rounded-xl p-3 text-sm font-mono focus:ring-2 focus:ring-emerald-500/20 outline-none"></textarea>
-
-          <div class="flex gap-2">
-            <button id="uploadRosterBtn" type="button" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl text-sm transition">
-              ตรวจสอบและสร้างรายชื่อให้เลือก
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-600">เพิ่มรายชื่อเสริมผ่าน CSV / ข้อความ (ถ้าต้องการ)</span>
+              <button id="clearRosterBtn" type="button" class="text-xs text-rose-600 hover:underline font-semibold">ล้างรายชื่อวิชานี้</button>
+            </div>
+            <input id="csvFileInput" type="file" accept=".csv,.txt" class="block w-full text-xs text-slate-600" />
+            <textarea id="rosterTextarea" rows="2" placeholder="67219100051,นายชยกร สวัสดี,เทคโนโลยีธุรกิจดิจิทัล,ปวช.3/2" class="w-full border border-slate-200 rounded-xl p-2.5 text-xs font-mono"></textarea>
+            <button id="uploadRosterBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-xl text-xs transition">
+              นำเข้ารายชื่อเสริมเข้าวิชานี้
             </button>
-            <button id="clearRosterBtn" type="button" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
-              ล้างรายชื่อวิชานี้
-            </button>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 space-y-2">
-            <div class="text-xs font-semibold text-slate-600">รายชื่อในวิชาที่เลือก</div>
-            <div id="rosterManageList" class="max-h-40 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl px-3 bg-slate-50/40"></div>
           </div>
         </div>
       </div>
 
-      <!-- 3. Attendance & Print/CSV -->
       <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-5 print-box">
         <div class="no-print flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 pb-4">
           <div class="flex flex-wrap gap-3">
@@ -160,7 +155,7 @@
               <tr class="bg-slate-50/90 border-b border-slate-200/80 text-left text-slate-700">
                 <th class="py-3 px-3.5">รหัสนักเรียน</th>
                 <th class="py-3 px-3.5">ชื่อ - นามสกุล</th>
-                <th class="py-3 px-3.5">ห้องเรียน</th>
+                <th class="py-3 px-3.5">แผนก / ห้อง</th>
                 <th class="py-3 px-3.5">เวลา</th>
                 <th class="py-3 px-3.5">ภาพ</th>
                 <th class="py-3 px-3.5">สถานะ</th>
@@ -194,6 +189,7 @@
     const subjectManageList = document.getElementById('subjectManageList');
     const rosterManageList = document.getElementById('rosterManageList');
     const rosterTotalBadge = document.getElementById('rosterTotalBadge');
+    const classSuggestions = document.getElementById('classSuggestions');
     const recordsBody = document.getElementById('recordsBody');
     const printMeta = document.getElementById('printMeta');
 
@@ -208,10 +204,19 @@
       }
       loginCard.classList.add('hidden');
       dashboard.classList.remove('hidden');
+      await loadClassSuggestions();
       await loadSubjects();
       await loadRosterList();
       await loadRecords();
     });
+
+    async function loadClassSuggestions() {
+      const res = await fetch('/api/students');
+      if (!res.ok) return;
+      const students = await res.json();
+      const classes = [...new Set(students.map((s) => (s.class_name || '').trim()).filter(Boolean))];
+      classSuggestions.innerHTML = classes.map((c) => `<option value="${c}"></option>`).join('');
+    }
 
     async function loadSubjects() {
       const prevSelected = filterSubject.value;
@@ -230,7 +235,7 @@
         const item = document.createElement('div');
         item.className = 'flex items-center justify-between bg-slate-50 border border-slate-100 px-3 py-2 rounded-xl text-xs';
         item.innerHTML = `
-          <span class="truncate pr-2"><strong>${s.subject_code}</strong> ${s.subject_name} <span class="text-slate-500">(${s.class_name || '-'})</span></span>
+          <span class="truncate pr-2"><strong>${s.subject_code}</strong> ${s.subject_name} <span class="text-slate-500">(${s.department || ''} ${s.class_name || '-'})</span></span>
           <button data-delete-sub="${s.id}" class="text-rose-600 hover:underline font-semibold shrink-0">ลบวิชา</button>
         `;
         subjectManageList.appendChild(item);
@@ -244,7 +249,7 @@
 
       document.querySelectorAll('[data-delete-sub]').forEach((btn) => {
         btn.addEventListener('click', async () => {
-          if (!confirm('ยืนยันการลบรายวิชานี้ รวมถึงรายชื่อและประวัติการเช็คชื่อของวิชานี้?')) return;
+          if (!confirm('ยืนยันการลบรายวิชานี้?')) return;
           const res = await fetch(`/api/subjects/${encodeURIComponent(btn.dataset.deleteSub)}`, {
             method: 'DELETE',
             headers: { 'Content-Type': 'application/json' },
@@ -272,7 +277,7 @@
       rosterTotalBadge.textContent = `${roster.length} คน`;
 
       if (roster.length === 0) {
-        rosterManageList.innerHTML = '<div class="text-xs text-slate-400 py-3 text-center">ยังไม่มีรายชื่อในวิชานี้</div>';
+        rosterManageList.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">ยังไม่มีรายชื่อในวิชานี้ (เมื่อนักเรียนล็อกอินในระดับ/ห้องนี้ ระบบจะดึงเข้ามาให้อัตโนมัติ)</div>';
         return;
       }
 
@@ -280,7 +285,7 @@
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between py-2 text-xs';
         row.innerHTML = `
-          <span><span class="font-mono text-slate-500">${r.student_id}</span> • <strong>${r.full_name}</strong> <span class="text-slate-400">${r.class_name || ''}</span></span>
+          <span><span class="font-mono text-slate-500">${r.student_id}</span> • <strong>${r.full_name}</strong> <span class="text-slate-400">${r.department ? `${r.department} ` : ''}${r.class_name || ''}</span></span>
           <button data-del-roster="${r.id}" class="text-rose-600 hover:underline font-medium">ลบ</button>
         `;
         rosterManageList.appendChild(row);
@@ -305,6 +310,7 @@
         password: teacherPassword,
         subject_code: document.getElementById('subCode').value.trim(),
         subject_name: document.getElementById('subName').value.trim(),
+        department: document.getElementById('subDept').value.trim(),
         class_name: document.getElementById('subClass').value.trim(),
         day_of_week: document.getElementById('subDay').value.trim(),
         start_time: document.getElementById('subStart').value,
@@ -317,7 +323,7 @@
       });
       const data = await res.json();
       if (!res.ok) return alert(data.error || 'สร้างรายวิชาไม่สำเร็จ');
-      alert('สร้างรายวิชาเรียบร้อยแล้ว');
+      alert(`สร้างรายวิชาเรียบร้อยแล้ว และดึงรายชื่อนักเรียนที่ตรงระดับ/ห้องเข้ามาให้อัตโนมัติ ${data.autoRosterCount || 0} คน`);
       await loadSubjects();
       filterSubject.value = data.id;
       await loadRosterList();
@@ -346,8 +352,11 @@
         .filter(Boolean);
 
       const students = lines.map((line) => {
-        const [student_id, full_name, class_name] = line.split(',').map((x) => (x || '').trim());
-        return { student_id, full_name, class_name };
+        const parts = line.split(',').map((x) => (x || '').trim());
+        if (parts.length >= 4) {
+          return { student_id: parts[0], full_name: parts[1], department: parts[2], class_name: parts[3] };
+        }
+        return { student_id: parts[0], full_name: parts[1], class_name: parts[2] || '' };
       });
 
       const res = await fetch('/api/roster/upload', {
@@ -356,13 +365,14 @@
         body: JSON.stringify({
           password: teacherPassword,
           subject_id: subjectId,
+          default_department: sub ? sub.department : '',
           default_class_name: sub ? sub.class_name : '',
           students,
         }),
       });
       const data = await res.json();
-      if (!res.ok) return alert(data.error || 'อัปโหลดรายชื่อไม่สำเร็จ');
-      alert(`ตรวจสอบและสร้างรายชื่อสำเร็จ ${data.count} คน (ข้ามซ้ำ/ไม่ครบ ${data.skipped} รายการ)`);
+      if (!res.ok) return alert(data.error || 'นำเข้ารายชื่อไม่สำเร็จ');
+      alert(`นำเข้ารายชื่อสำเร็จ ${data.count} คน`);
       await loadRosterList();
       await loadRecords();
     });
@@ -394,7 +404,7 @@
       }
       currentRecords = await res.json();
       const sub = subjects.find((s) => s.id === filterSubject.value);
-      printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name} (${sub.class_name || '-'})` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
+      printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name} (${sub.department || ''} ${sub.class_name || '-'})` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
 
       recordsBody.innerHTML = '';
       currentRecords.forEach((r) => {
@@ -403,7 +413,7 @@
         tr.innerHTML = `
           <td class="py-2.5 px-3.5 font-mono text-xs">${r.student_id}</td>
           <td class="py-2.5 px-3.5 font-medium">${r.full_name}</td>
-          <td class="py-2.5 px-3.5 text-slate-600">${r.class_name || '-'}</td>
+          <td class="py-2.5 px-3.5 text-slate-600 text-xs">${r.department ? `${r.department} • ` : ''}${r.class_name || '-'}</td>
           <td class="py-2.5 px-3.5 text-slate-600">${r.time || '-'}</td>
           <td class="py-2.5 px-3.5">${r.photo ? `<img src="${r.photo}" class="w-10 h-10 object-cover rounded-xl border border-slate-200" />` : '<span class="text-xs text-slate-400">-</span>'}</td>
           <td class="py-2.5 px-3.5">
@@ -440,10 +450,11 @@
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'ห้องเรียน', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
+      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'แผนก', 'ห้องเรียน', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
       const rows = currentRecords.map((r) => [
         r.student_id,
         r.full_name,
+        r.department || '',
         r.class_name || '',
         r.subject_name || '',
         r.date || '',
