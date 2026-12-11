@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เช็คชื่อเข้าเรียน • WorkCheck</title>
+  <title>เช็คชื่อเข้าเรียน (ล็อกระยะ 7 เมตร) • WorkCheck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,99 +14,121 @@
         extend: {
           fontFamily: { sans: ['Prompt', 'sans-serif'] },
           boxShadow: {
-            soft: '0 10px 35px -10px rgba(15, 23, 42, 0.08)',
-            glow: '0 10px 25px -5px rgba(79, 70, 229, 0.35)',
+            soft: '0 14px 36px -12px rgba(15, 23, 42, 0.10)',
+            glow: '0 12px 28px -6px rgba(79, 70, 229, 0.38)',
           },
         },
       },
     };
   </script>
 </head>
-<body class="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-indigo-100/70 via-slate-50 to-emerald-100/60 text-slate-800 py-6 px-4 sm:py-10">
+<body class="min-h-screen bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-indigo-100/80 via-slate-50 to-emerald-100/70 text-slate-800 py-6 px-4 sm:py-10">
   <div class="max-w-3xl mx-auto space-y-6">
-    <header class="bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <!-- Header -->
+    <header class="bg-white/85 backdrop-blur-xl border border-white/90 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center font-bold text-lg shadow-glow">
+        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center font-extrabold text-lg shadow-glow">
           WC
         </a>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">WorkCheck</h1>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 border border-indigo-100">Smart Student</span>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">WorkCheck Student</h1>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">7m Geo-Fence</span>
           </div>
-          <p class="text-xs text-slate-500">ล็อกพิกัด วิทยาลัยอาชีวศึกษาชลบุรี • สร้างรายชื่ออัตโนมัติ • ถ่ายภาพประทับลายน้ำ</p>
+          <p class="text-xs text-slate-500">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</p>
         </div>
       </div>
 
-      <nav class="flex items-center gap-2 text-xs font-semibold">
+      <nav class="flex items-center gap-2 text-xs font-bold">
         <a href="/parent.html" class="px-4 py-2 rounded-2xl bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 border border-emerald-200/60 transition">ผู้ปกครอง</a>
         <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">อาจารย์</a>
       </nav>
     </header>
 
-    <!-- Geo-Fence Live Status Card -->
-    <section id="geoFenceCard" class="bg-white/95 border border-slate-200/80 rounded-3xl shadow-soft p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3 min-w-0">
-        <div id="geoIndicatorDot" class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></div>
-        <div class="min-w-0">
-          <div class="text-xs font-bold text-slate-800" id="geoZoneTitle">วิทยาลัยอาชีวศึกษาชลบุรี • กำลังตรวจสอบพิกัด...</div>
-          <div class="text-xs text-slate-500 truncate" id="geoDetailText">กรุณารอสักครู่หรือกดรีเฟรชพิกัด</div>
+    <!-- Live Geo-Fence Radar Card -->
+    <section id="geoFenceCard" class="bg-white/95 border border-slate-200/80 rounded-3xl shadow-soft p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="geoIndicatorDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 animate-pulse"></div>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-extrabold text-slate-900" id="geoZoneTitle">
+              กำลังตรวจสอบพิกัด (รัศมี 7 เมตร)...
+            </div>
+            <div class="text-xs text-slate-500 truncate" id="geoDetailText">
+              Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000
+            </div>
+          </div>
+        </div>
+
+        <button id="refreshGeoBtn" type="button" class="shrink-0 text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 px-3.5 py-2 rounded-xl transition">
+          รีเฟรชพิกัด
+        </button>
+      </div>
+
+      <!-- Distance Progress Bar -->
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+          <span id="distanceReadout">ระยะห่าง: กำลังคำนวณ...</span>
+          <span id="radiusReadout">เกณฑ์สูงสุด: 7.0 m</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/60">
+          <div id="distanceBar" class="h-full w-0 bg-emerald-500 transition-all duration-300 rounded-full"></div>
         </div>
       </div>
-      <button id="refreshGeoBtn" type="button" class="shrink-0 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
-        ตรวจสอบพิกัดใหม่
-      </button>
     </section>
 
-    <!-- Login & Auto Roster -->
-    <section id="loginSection" class="bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-5">
+    <!-- Login Card -->
+    <section id="loginSection" class="bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-5">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Student Login &amp; Geo-Fence</span>
-        <h2 class="text-xl font-bold text-slate-900 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
-        <p class="text-xs text-slate-500 mt-1">ต้องอยู่ในระยะที่กำหนดของ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong> จึงจะล็อกอินได้ และระบบจะสร้างรายชื่อของคุณลงฐานข้อมูลอัตโนมัติ</p>
+        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Step 1 • Geo-Locked Login &amp; Auto Roster</span>
+        <h2 class="text-xl font-extrabold text-slate-900 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          ต้องอยู่ห่างจากพิกัด <strong class="text-slate-700">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</strong>
+          ไม่เกิน <strong class="text-indigo-700" id="loginRadiusNote">7 เมตร</strong> จึงจะล็อกอินได้ และระบบจะสร้างรายชื่อเข้าคาบตามแผนก/ห้องเรียนให้อัตโนมัติ
+        </p>
       </div>
 
-      <div id="loginGeoAlert" class="hidden rounded-2xl border px-4 py-3 text-xs font-semibold"></div>
+      <div id="loginGeoAlert" class="hidden rounded-2xl border px-4 py-3 text-xs font-bold leading-relaxed"></div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">รหัสนักเรียน *</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">รหัสนักเรียน *</label>
           <input id="loginStudentId" type="text" placeholder="เช่น 67219100051" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ชื่อ - นามสกุล *</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">ชื่อ - นามสกุล *</label>
           <input id="loginFullName" type="text" placeholder="เช่น นายชยกร สวัสดี" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">แผนกวิชา *</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">แผนกวิชา *</label>
           <input id="loginDepartment" type="text" placeholder="เช่น เทคโนโลยีธุรกิจดิจิทัล" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">ห้องเรียน / ระดับชั้น *</label>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">ห้องเรียน / ระดับชั้น *</label>
           <input id="loginClassName" type="text" placeholder="เช่น ปวช.3/2" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none" />
         </div>
       </div>
 
-      <button id="loginSubmitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-2xl shadow-glow transition">
-        ล็อกอินและสร้างรายชื่ออัตโนมัติ
+      <button id="loginSubmitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold py-3.5 rounded-2xl shadow-glow transition">
+        ตรวจสอบระยะ 7 เมตร • ล็อกอินและสร้างรายชื่ออัตโนมัติ
       </button>
     </section>
 
-    <!-- Main Check-in Card -->
-    <main id="checkInSection" class="hidden bg-white/95 backdrop-blur-xl border border-slate-200/70 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-6">
-      <div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <!-- Check-In Section -->
+    <main id="checkInSection" class="hidden bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-[28px] shadow-soft p-6 sm:p-8 space-y-6">
+      <div class="rounded-2xl bg-indigo-50/90 border border-indigo-200/70 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="text-xs sm:text-sm text-indigo-950">
-          <span class="font-bold" id="profileName">-</span>
+          <span class="font-extrabold" id="profileName">-</span>
           <span class="font-mono text-indigo-700 ml-1" id="profileId"></span>
           <div class="text-xs text-indigo-700/90 mt-0.5" id="profileMeta"></div>
         </div>
-        <button id="switchAccountBtn" type="button" class="text-xs font-semibold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">
-          เปลี่ยนบัญชี / แก้ไขข้อมูล
+        <button id="switchAccountBtn" type="button" class="text-xs font-bold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">
+          เปลี่ยนบัญชี / ออกจากระบบ
         </button>
       </div>
 
       <div class="space-y-3">
-        <label class="block text-xs font-semibold text-slate-600">เลือกรายวิชา / คาบเรียน *</label>
+        <label class="block text-xs font-bold text-slate-600">Step 2 • เลือกรายวิชา / คาบเรียน *</label>
         <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none">
           <option value="">-- กำลังโหลดรายวิชา --</option>
         </select>
@@ -116,15 +138,15 @@
       <div class="space-y-4 pt-2 border-t border-slate-100">
         <div class="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200">
           <video id="video" autoplay playsinline class="w-full h-64 sm:h-72 object-cover"></video>
-          <img id="preview" class="hidden w-full h-64 sm:h-72 object-cover" alt="ภาพที่ถ่าย" />
+          <img id="preview" class="hidden w-full h-64 sm:h-72 object-cover" alt="ภาพยืนยันตัวตน" />
         </div>
         <canvas id="canvas" class="hidden"></canvas>
 
         <div class="flex gap-3">
-          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
+          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl shadow-sm transition">
             ถ่ายภาพประทับลายน้ำเวลา/ระยะ
           </button>
-          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 rounded-2xl transition">
+          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl transition">
             ถ่ายภาพใหม่
           </button>
         </div>
@@ -134,37 +156,48 @@
             <div class="text-xs font-bold text-slate-700">พิกัดตำแหน่งปัจจุบัน (GPS &amp; Geo-Fence)</div>
             <div id="gpsStatus" class="text-xs text-slate-500 truncate mt-0.5">กำลังระบุพิกัด...</div>
           </div>
-          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-semibold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">
+          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-bold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">
             อัปเดตพิกัด
           </button>
         </div>
       </div>
 
-      <button id="submitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold py-4 rounded-2xl shadow-glow transition text-base">
+      <button id="submitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold py-4 rounded-2xl shadow-glow transition text-base">
         ยืนยันและบันทึกการเช็คชื่อ
       </button>
     </main>
   </div>
 
   <script>
-    const STORAGE_KEY = 'workcheck_student_session';
+    const STORAGE_KEY = 'workcheck_student_session_v4';
     let geoConfig = {
-      zone_name: 'วิทยาลัยอาชีวศึกษาชลบุรี',
-      latitude: 13.3611,
-      longitude: 100.9847,
-      radius_meters: 150,
+      zone_name: 'Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000',
+      latitude: 13.3616,
+      longitude: 100.9852,
+      radius_meters: 7,
       enforce_login: true,
       enforce_checkin: true,
     };
+
     let currentStudent = null;
     let subjects = [];
     let photoData = '';
-    let coords = { latitude: null, longitude: null, accuracy_m: null, distance_m: null, inFence: false };
+    let coords = {
+      latitude: null,
+      longitude: null,
+      accuracy_m: null,
+      distance_m: null,
+      inFence: false,
+    };
     let cameraStarted = false;
 
     const geoZoneTitle = document.getElementById('geoZoneTitle');
     const geoDetailText = document.getElementById('geoDetailText');
     const geoIndicatorDot = document.getElementById('geoIndicatorDot');
+    const distanceReadout = document.getElementById('distanceReadout');
+    const radiusReadout = document.getElementById('radiusReadout');
+    const distanceBar = document.getElementById('distanceBar');
+    const loginRadiusNote = document.getElementById('loginRadiusNote');
     const loginGeoAlert = document.getElementById('loginGeoAlert');
     const refreshGeoBtn = document.getElementById('refreshGeoBtn');
 
@@ -199,7 +232,16 @@
       const a =
         Math.sin(dLat / 2) ** 2 +
         Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+    }
+
+    function getDeviceFingerprint() {
+      const raw = `${navigator.userAgent}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+      let hash = 0;
+      for (let i = 0; i < raw.length; i += 1) {
+        hash = (hash * 31 + raw.charCodeAt(i)) >>> 0;
+      }
+      return `DEV_${hash.toString(16).toUpperCase()}`;
     }
 
     async function fetchGeoConfig() {
@@ -212,15 +254,36 @@
           }
         }
       } catch (_) {}
+      const r = Number(geoConfig.radius_meters || 7);
+      radiusReadout.textContent = `เกณฑ์สูงสุด: ${r} m`;
+      loginRadiusNote.textContent = `${r} เมตร`;
+    }
+
+    function renderGeoBar(distMeters, radiusMeters, allowed) {
+      if (distMeters === null || distMeters === undefined) {
+        distanceReadout.textContent = 'ระยะห่าง: ไม่พบสัญญาณ GPS';
+        distanceBar.style.width = '0%';
+        distanceBar.className = 'h-full w-0 bg-slate-300 transition-all duration-300 rounded-full';
+        return;
+      }
+      distanceReadout.textContent = `ระยะห่างจริง: ${distMeters} m (เกณฑ์ ${radiusMeters} m)`;
+      const pct = Math.max(4, Math.min(100, Math.round((distMeters / Math.max(1, radiusMeters)) * 100)));
+      distanceBar.style.width = `${pct}%`;
+      distanceBar.className = allowed
+        ? 'h-full bg-emerald-500 transition-all duration-300 rounded-full'
+        : 'h-full bg-rose-500 transition-all duration-300 rounded-full';
     }
 
     function updateGPS() {
+      const radius = Number(geoConfig.radius_meters || 7);
       gpsStatus.textContent = 'กำลังระบุพิกัด...';
-      geoZoneTitle.textContent = `${geoConfig.zone_name} • กำลังตรวจสอบพิกัด...`;
+      geoZoneTitle.textContent = `${geoConfig.zone_name} • กำลังตรวจสอบระยะ ${radius}m...`;
+
       if (!navigator.geolocation) {
-        gpsStatus.textContent = 'เบราว์เซอร์ไม่รองรับ GPS';
-        geoDetailText.textContent = 'ไม่สามารถระบุตำแหน่งได้ จึงไม่สามารถล็อกอินได้';
-        geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
+        coords.inFence = false;
+        geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
+        geoDetailText.textContent = 'เบราว์เซอร์ไม่รองรับ GPS จึงไม่สามารถล็อกอินได้';
+        renderGeoBar(null, radius, false);
         return;
       }
 
@@ -228,46 +291,50 @@
         (pos) => {
           coords.latitude = pos.coords.latitude;
           coords.longitude = pos.coords.longitude;
-          coords.accuracy_m = Math.round(pos.coords.accuracy || 0);
-
+          coords.accuracy_m = Math.round((pos.coords.accuracy || 0) * 10) / 10;
           coords.distance_m = haversineMeters(
             coords.latitude,
             coords.longitude,
             Number(geoConfig.latitude),
             Number(geoConfig.longitude)
           );
-          const radius = Number(geoConfig.radius_meters || 150);
           coords.inFence = !geoConfig.enforce_login || coords.distance_m <= radius;
 
-          geoZoneTitle.textContent = `${geoConfig.zone_name} (รัศมีไม่เกิน ${radius} ม.)`;
+          renderGeoBar(coords.distance_m, radius, coords.inFence);
+
           if (coords.inFence) {
-            geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-emerald-500 shrink-0';
-            geoDetailText.textContent = `อยู่ในพื้นที่กำหนด • ห่าง ${coords.distance_m} เมตร`;
-            gpsStatus.textContent = `อยู่ในพื้นที่ (${coords.distance_m} ม.) • ${coords.latitude.toFixed(5)}, ${coords.longitude.toFixed(5)}`;
-            gpsStatus.className = 'text-xs text-emerald-600 font-semibold truncate mt-0.5';
+            geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0';
+            geoZoneTitle.textContent = `อยู่ในพื้นที่กำหนด (${coords.distance_m}m / ${radius}m)`;
+            geoDetailText.textContent = `${geoConfig.zone_name} • พร้อมเข้าสู่ระบบ`;
+            gpsStatus.textContent = `อยู่ในระยะ (${coords.distance_m}m / ${radius}m) • ±${coords.accuracy_m}m`;
+            gpsStatus.className = 'text-xs text-emerald-600 font-bold truncate mt-0.5';
             loginGeoAlert.classList.add('hidden');
+            loginSubmitBtn.disabled = false;
           } else {
-            geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
-            geoDetailText.textContent = `อยู่นอกระยะ! ห่าง ${coords.distance_m} เมตร (จำกัด ${radius} เมตร) — ล็อกอินไม่ได้`;
-            gpsStatus.textContent = `อยู่นอกระยะ (${coords.distance_m} / ${radius} ม.)`;
-            gpsStatus.className = 'text-xs text-rose-600 font-semibold truncate mt-0.5';
-            loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-semibold';
-            loginGeoAlert.textContent = `อยู่นอกพื้นที่ล็อกพิกัดของ ${geoConfig.zone_name} (${coords.distance_m} เมตร จากจุดศูนย์กลางที่กำหนดไว้ไม่เกิน ${radius} เมตร) จึงไม่สามารถล็อกอินได้`;
+            geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
+            geoZoneTitle.textContent = `อยู่นอกระยะ! ห่าง ${coords.distance_m}m (จำกัด ${radius}m)`;
+            geoDetailText.textContent = `เกินระยะที่กำหนด ${radius} เมตร ของ ${geoConfig.zone_name} — ล็อกอินไม่ได้`;
+            gpsStatus.textContent = `อยู่นอกระยะ (${coords.distance_m}m > ${radius}m)`;
+            gpsStatus.className = 'text-xs text-rose-600 font-bold truncate mt-0.5';
+            loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-bold leading-relaxed';
+            loginGeoAlert.textContent = `อยู่นอกพื้นที่ล็อกพิกัดของ ${geoConfig.zone_name} (ระยะห่างปัจจุบัน ${coords.distance_m} เมตร เกินรัศมีที่กำหนด ${radius} เมตร) จึงไม่สามารถล็อกอินได้`;
             loginGeoAlert.classList.remove('hidden');
+            loginSubmitBtn.disabled = true;
           }
         },
         () => {
           coords.inFence = false;
-          geoIndicatorDot.className = 'w-3 h-3 rounded-full bg-rose-500 shrink-0';
-          geoZoneTitle.textContent = `${geoConfig.zone_name} • ไม่สามารถเข้าถึงพิกัด GPS ได้`;
-          geoDetailText.textContent = 'กรุณาอนุญาตการเข้าถึง Location บนเบราว์เซอร์เพื่อล็อกอิน';
+          renderGeoBar(null, radius, false);
+          geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
+          geoZoneTitle.textContent = 'ไม่สามารถเข้าถึงพิกัด GPS ได้';
+          geoDetailText.textContent = 'กรุณาอนุญาต Location บนเบราว์เซอร์และกด "รีเฟรชพิกัด"';
           gpsStatus.textContent = 'ไม่สามารถระบุพิกัดได้';
-          gpsStatus.className = 'text-xs text-rose-600 font-medium truncate mt-0.5';
-          loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-semibold';
-          loginGeoAlert.textContent = 'ระบบล็อกพิกัดจำเป็นต้องใช้ตำแหน่ง GPS ของคุณ กรุณาเปิด Location และกด "ตรวจสอบพิกัดใหม่"';
+          gpsStatus.className = 'text-xs text-rose-600 font-semibold truncate mt-0.5';
+          loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-bold leading-relaxed';
+          loginGeoAlert.textContent = `ระบบล็อกพิกัดรัศมี ${radius} เมตร จำเป็นต้องใช้ตำแหน่ง GPS ของคุณ กรุณาเปิด Location และกด "รีเฟรชพิกัด"`;
           loginGeoAlert.classList.remove('hidden');
         },
-        { enableHighAccuracy: true, timeout: 10000 }
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
     }
 
@@ -277,7 +344,7 @@
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
         video.srcObject = stream;
         cameraStarted = true;
-      } catch (err) {
+      } catch (_) {
         alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง');
       }
     }
@@ -351,6 +418,7 @@
         latitude: coords.latitude,
         longitude: coords.longitude,
         accuracy_m: coords.accuracy_m,
+        device_fingerprint: getDeviceFingerprint(),
       };
 
       if (!payload.student_id || !payload.full_name || !payload.class_name) {
@@ -359,13 +427,13 @@
       }
 
       if (geoConfig?.enforce_login && (!Number.isFinite(Number(coords.latitude)) || !Number.isFinite(Number(coords.longitude)))) {
-        alert('กรุณาอนุญาต GPS และกด "ตรวจสอบพิกัดใหม่" ก่อนล็อกอิน');
+        alert('กรุณาอนุญาต GPS และกด "รีเฟรชพิกัด" ก่อนล็อกอิน');
         updateGPS();
         return;
       }
 
       loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = 'กำลังตรวจสอบพิกัดและสร้างรายชื่อ...';
+      loginSubmitBtn.textContent = 'กำลังตรวจสอบระยะและสร้างรายชื่อ...';
 
       try {
         const res = await fetch('/api/student/login', {
@@ -376,18 +444,20 @@
         const data = await res.json();
         if (!res.ok) {
           alert(data.error || 'ล็อกอินไม่สำเร็จ');
+          updateGPS();
           return;
         }
         await enterPortal(data.student);
-      } catch (err) {
+      } catch (_) {
         alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
       } finally {
         loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = 'ล็อกอินและสร้างรายชื่ออัตโนมัติ';
+        loginSubmitBtn.textContent = 'ตรวจสอบระยะ 7 เมตร • ล็อกอินและสร้างรายชื่ออัตโนมัติ';
       }
     });
 
     switchAccountBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
       if (currentStudent) {
         loginStudentId.value = currentStudent.student_id || '';
         loginFullName.value = currentStudent.full_name || '';
@@ -407,7 +477,6 @@
     subjectSelect.addEventListener('change', onSubjectChange);
     gpsBtn.addEventListener('click', updateGPS);
 
-    // ถ่ายภาพพร้อมฝังลายน้ำเวลา + พิกัด + ระยะห่างลงบนภาพ
     captureBtn.addEventListener('click', () => {
       const w = video.videoWidth || 640;
       const h = video.videoHeight || 480;
@@ -418,9 +487,9 @@
 
       const nowStr = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
       const distText = coords.distance_m !== null && coords.distance_m !== undefined ? `${coords.distance_m}m` : 'GPS?';
-      const stampText = `${currentStudent?.student_id || ''} • ${nowStr} • ${geoConfig.zone_name} (${distText})`;
+      const stampText = `${currentStudent?.student_id || ''} • ${nowStr} • Dist ${distText}/${geoConfig.radius_meters}m`;
 
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.68)';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
       ctx.fillRect(0, h - 38, w, 38);
       ctx.fillStyle = '#ffffff';
       ctx.font = '600 13px Prompt, sans-serif';
@@ -473,11 +542,12 @@
         const data = await res.json();
         if (!res.ok) {
           alert(data.error || 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
+          updateGPS();
         } else {
-          alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status} • AI Risk: ${data.data.ai_risk_label})`);
+          alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status} • ระยะ ${data.data.distance_m}m)`);
           retakeBtn.click();
         }
-      } catch (err) {
+      } catch (_) {
         alert('บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
       } finally {
         submitBtn.disabled = false;

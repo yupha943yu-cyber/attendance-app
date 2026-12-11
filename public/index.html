@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkCheck • Smart Vocational Campus Attendance</title>
+  <title>WorkCheck • Chonburi Vocational College Smart Attendance</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,132 +14,197 @@
         extend: {
           fontFamily: { sans: ['Prompt', 'sans-serif'] },
           boxShadow: {
-            premium: '0 25px 60px -15px rgba(15, 23, 42, 0.10)',
-            card: '0 10px 25px -8px rgba(15, 23, 42, 0.06)',
-            glow: '0 12px 30px -6px rgba(79, 70, 229, 0.35)',
+            command: '0 30px 70px -18px rgba(15, 23, 42, 0.14)',
+            card: '0 14px 32px -10px rgba(15, 23, 42, 0.08)',
+            neon: '0 14px 34px -6px rgba(79, 70, 229, 0.42)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
           },
         },
       },
     };
   </script>
+  <style>
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/80 via-slate-50 to-emerald-100/70 text-slate-800 flex flex-col justify-between relative overflow-x-hidden">
-  <div class="pointer-events-none fixed -top-32 -left-32 w-96 h-96 rounded-full bg-indigo-400/15 blur-3xl"></div>
-  <div class="pointer-events-none fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-emerald-400/15 blur-3xl"></div>
+<body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/85 via-slate-50 to-emerald-100/75 text-slate-800 flex flex-col justify-between relative overflow-x-hidden bg-grid-pattern">
+  <!-- Ambient Decorative Orbs -->
+  <div class="pointer-events-none fixed -top-36 -left-36 w-[28rem] h-[28rem] rounded-full bg-indigo-400/20 blur-3xl animate-pulse-slow"></div>
+  <div class="pointer-events-none fixed top-1/3 -right-32 w-96 h-96 rounded-full bg-violet-400/15 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-36 left-1/4 w-[26rem] h-[26rem] rounded-full bg-emerald-400/20 blur-3xl"></div>
 
+  <!-- Top Command Header -->
   <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
-    <div class="bg-white/80 backdrop-blur-xl border border-white/90 rounded-3xl shadow-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white font-bold flex items-center justify-center shadow-glow">
+    <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-3xl shadow-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white font-extrabold flex items-center justify-center shadow-neon tracking-tight">
           WC
         </div>
         <div>
-          <span class="font-bold text-slate-900 tracking-tight">WorkCheck</span>
-          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium text-slate-500">วิทยาลัยอาชีวศึกษาชลบุรี • AI-Ready Smart Campus</span>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-base">WorkCheck</span>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">v4.0 AI</span>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate max-w-[260px] sm:max-w-md">
+            Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000
+          </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-medium">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Geo-Fence: วิทยาลัยอาชีวศึกษาชลบุรี
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Geo-Fence Lock: 7m</span>
         </span>
-        <span id="liveClock" class="hidden md:inline-block px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 font-mono"></span>
+        <span id="liveClock" class="hidden md:inline-block px-3.5 py-1.5 rounded-full bg-slate-900 text-slate-100 font-mono text-[11px]"></span>
       </div>
     </div>
   </header>
 
-  <main class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
-    <div class="bg-white/85 backdrop-blur-2xl border border-white rounded-[36px] shadow-premium p-6 sm:p-10 md:p-12 space-y-10">
-      <div class="text-center max-w-2xl mx-auto space-y-4">
-        <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/70 text-indigo-700 text-xs font-semibold tracking-wide">
-          <span>Geo-Fence Lock</span>
+  <!-- Main Command Hub -->
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <section class="bg-white/85 backdrop-blur-2xl border border-white rounded-[36px] shadow-command p-6 sm:p-10 md:p-12 space-y-10">
+      <!-- Hero Block -->
+      <div class="text-center max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-200/70 text-indigo-700 text-xs font-bold">
+          <span>Strict 7m Geo-Fence</span>
           <span>•</span>
           <span>AI Risk Telemetry</span>
           <span>•</span>
-          <span>Auto Roster</span>
+          <span>Auto Roster by Department</span>
           <span>•</span>
-          <span>Photo Stamp</span>
+          <span>Photo Watermark</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 leading-tight">
-          WorkCheck
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          WorkCheck Smart Campus
         </h1>
 
         <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-          ระบบเช็คชื่อและติดตามการเข้าเรียนยุคใหม่ ล็อกพิกัดพื้นที่ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong>
-          <br class="hidden sm:block" />
-          สร้างรายชื่ออัตโนมัติตามแผนก/ห้องเรียน ฝังลายน้ำยืนยันตัวตนบนภาพ และวิเคราะห์ความเสี่ยงด้วย AI Telemetry
+          ระบบเช็คชื่อเข้าเรียนและติดตามนักเรียนอัจฉริยะ ล็อกพิกัดเข้มงวดรัศมี <strong class="text-indigo-700">7 เมตร</strong>
+          ณ <strong class="text-slate-900">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</strong>
+          พร้อมระบบสร้างรายชื่ออัตโนมัติตามแผนก/ห้องเรียน และวิเคราะห์ความเสี่ยงด้วย AI Telemetry
         </p>
+
+        <!-- Target Location Banner -->
+        <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-3 bg-slate-900 text-slate-100 rounded-2xl px-4 py-2.5 text-xs font-mono">
+          <span class="text-emerald-400 font-bold">● TARGET LOCK</span>
+          <span>Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</span>
+          <span class="px-2 py-0.5 rounded-lg bg-indigo-500/30 text-indigo-200">RADIUS ≤ 7m</span>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <a href="/student.html" class="group relative rounded-3xl bg-gradient-to-b from-indigo-50/80 to-white border border-indigo-200/70 hover:border-indigo-400 p-6 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6">
+      <!-- 3 Role Portals -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Student Portal -->
+        <a href="/student.html" class="group relative rounded-3xl bg-gradient-to-b from-indigo-50/90 via-white to-white border border-indigo-200/80 hover:border-indigo-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-              </svg>
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">≤ 7m Lock</span>
             </div>
             <div>
-              <h2 class="text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition">นักศึกษา</h2>
+              <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">นักศึกษา</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ล็อกพิกัดก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง สร้างรายชื่ออัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
+                ตรวจสอบระยะห่าง 7 เมตรก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง ดึงรายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
               </p>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-indigo-600 pt-2 border-t border-indigo-100/80">
-            <span>เข้าสู่หน้าเช็คชื่อ</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-600 pt-3 border-t border-indigo-100">
+            <span>เข้าสู่พอร์ทัลนักศึกษา</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
           </div>
         </a>
 
-        <a href="/parent.html" class="group relative rounded-3xl bg-gradient-to-b from-emerald-50/80 to-white border border-emerald-200/70 hover:border-emerald-400 p-6 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6">
+        <!-- Parent Portal -->
+        <a href="/parent.html" class="group relative rounded-3xl bg-gradient-to-b from-emerald-50/90 via-white to-white border border-emerald-200/80 hover:border-emerald-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">Live History</span>
             </div>
             <div>
-              <h2 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition">ผู้ปกครอง</h2>
+              <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">ผู้ปกครอง</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตรวจสอบประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างพิกัด และสถานะการเข้าชั้นเรียน
+                ติดตามประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างจากจุดศูนย์กลาง และสรุปสถิติมาเรียน/มาสาย/ลา/ขาดเรียน
               </p>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-emerald-600 pt-2 border-t border-emerald-100/80">
-            <span>ตรวจสอบประวัติ</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-600 pt-3 border-t border-emerald-100">
+            <span>เข้าสู่พอร์ทัลผู้ปกครอง</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
           </div>
         </a>
 
-        <a href="/teacher.html" class="group relative rounded-3xl bg-gradient-to-b from-slate-100/80 to-white border border-slate-200/90 hover:border-slate-400 p-6 shadow-card hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6">
+        <!-- Teacher Portal -->
+        <a href="/teacher.html" class="group relative rounded-3xl bg-gradient-to-b from-slate-100/90 via-white to-white border border-slate-200 hover:border-slate-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
           <div class="space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-800 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-800">AI Command</span>
             </div>
             <div>
-              <h2 class="text-xl font-bold text-slate-900 group-hover:text-slate-700 transition">อาจารย์ผู้สอน</h2>
+              <h2 class="text-xl font-extrabold text-slate-900 group-hover:text-slate-700 transition">อาจารย์ผู้สอน</h2>
               <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตั้งค่าพิกัด/รัศมี สร้างวิชาดึงรายชื่อตามแผนกอัตโนมัติ ดู AI Risk Score ตัดขาดเรียน และพิมพ์/CSV รายงาน
+                ตั้งค่าระยะล็อกพิกัด สร้างรายวิชาดึงรายชื่อตามแผนกอัตโนมัติ ตรวจ AI Risk &amp; Audit Log ตัดขาดเรียน และปริ้น/CSV รายงาน
               </p>
             </div>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-slate-800 pt-2 border-t border-slate-200/70">
-            <span>เข้าสู่ระบบจัดการ</span>
-            <span class="group-hover:translate-x-1 transition-transform">→</span>
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-900 pt-3 border-t border-slate-200">
+            <span>เข้าสู่แดชบอร์ดอาจารย์</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
           </div>
         </a>
       </div>
-    </div>
+
+      <!-- Architecture Capabilities Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 pt-2">
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
+          <div class="text-[11px] font-bold text-indigo-600 uppercase">Geo-Fence Precision</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">รัศมี 7 เมตร (Haversine)</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">บล็อกทันทีหากออกนอกระยะ</div>
+        </div>
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
+          <div class="text-[11px] font-bold text-emerald-600 uppercase">Department Auto-Roster</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">จับคู่แผนก &amp; ห้องอัตโนมัติ</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">ดึงรายชื่อเข้าวิชาทันที</div>
+        </div>
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
+          <div class="text-[11px] font-bold text-violet-600 uppercase">AI Telemetry Engine</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">คะแนนความเสี่ยง &amp; Audit Log</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">วิเคราะห์ระยะ เวลา และประวัติ</div>
+        </div>
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-200/70 p-4">
+          <div class="text-[11px] font-bold text-amber-600 uppercase">Smart Reporting</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">ปริ้นใบเช็คชื่อ &amp; Export CSV</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">ตัดขาดเรียนอัตโนมัติเมื่อพ้นคาบ</div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-400">
-    WorkCheck Smart Campus • วิทยาลัยอาชีวศึกษาชลบุรี • AI-Ready Attendance System
+  <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-500">
+    WorkCheck v4.0 • Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000
   </footer>
 
   <script>
@@ -149,11 +214,11 @@
       clockEl.textContent = now.toLocaleString('th-TH', {
         timeZone: 'Asia/Bangkok',
         dateStyle: 'medium',
-        timeStyle: 'short',
+        timeStyle: 'medium',
       });
     }
     updateClock();
-    setInterval(updateClock, 30000);
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>

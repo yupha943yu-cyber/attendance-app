@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ระบบจัดการสำหรับอาจารย์ • WorkCheck</title>
+  <title>แดชบอร์ดอาจารย์ &amp; AI Command • WorkCheck</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,7 +14,7 @@
         extend: {
           fontFamily: { sans: ['Prompt', 'sans-serif'] },
           boxShadow: {
-            soft: '0 10px 35px -10px rgba(15, 23, 42, 0.08)',
+            soft: '0 14px 36px -12px rgba(15, 23, 42, 0.10)',
           },
         },
       },
@@ -30,80 +30,85 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/60 via-slate-50 to-slate-100 text-slate-800 py-6 px-4 sm:py-10">
+<body class="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/70 via-slate-50 to-slate-100 text-slate-800 py-6 px-4 sm:py-10">
   <div class="max-w-6xl mx-auto space-y-6">
-    <header class="no-print bg-white/85 backdrop-blur-xl border border-white/80 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <!-- Header -->
+    <header class="no-print bg-white/85 backdrop-blur-xl border border-white/90 rounded-3xl shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-700 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+        <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-900 to-indigo-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
           T
         </a>
         <div>
-          <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • แดชบอร์ดอาจารย์ &amp; AI Telemetry</h1>
-          <p class="text-xs text-slate-500">ล็อกพิกัด วิทยาลัยอาชีวศึกษาชลบุรี • ดึงรายชื่อตามแผนก/ห้อง • วิเคราะห์ความเสี่ยง AI • ปริ้น/CSV</p>
+          <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">WorkCheck • Teacher &amp; AI Command Center</h1>
+          <p class="text-xs text-slate-500">Geo-Fence 7m • Auto Roster by Department • AI Telemetry • Audit Log • Print/CSV</p>
         </div>
       </div>
 
-      <nav class="flex items-center gap-2 text-xs font-semibold">
+      <nav class="flex items-center gap-2 text-xs font-bold">
         <a href="/student.html" class="px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">หน้านักเรียน</a>
         <a href="/parent.html" class="px-4 py-2 rounded-2xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">หน้าผู้ปกครอง</a>
       </nav>
     </header>
 
+    <!-- Teacher Login Card -->
     <div id="loginCard" class="no-print max-w-md mx-auto bg-white border border-slate-200/80 rounded-[28px] shadow-soft p-7 space-y-4">
       <div>
-        <h2 class="text-lg font-bold text-slate-900">เข้าสู่ระบบอาจารย์ผู้สอน</h2>
-        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการระบบล็อกพิกัด รายวิชา และรายชื่อ</p>
+        <h2 class="text-lg font-extrabold text-slate-900">เข้าสู่ระบบอาจารย์ผู้สอน</h2>
+        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการพิกัด 7 เมตร รายวิชา รายชื่อ และ AI Telemetry</p>
       </div>
       <input id="passwordInput" type="password" placeholder="กรอกรหัสผ่านอาจารย์" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none" />
-      <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
+      <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-2xl shadow-sm transition">
         เข้าสู่ระบบ
       </button>
     </div>
 
+    <!-- Main Dashboard -->
     <div id="dashboard" class="hidden space-y-6">
-      <!-- AI Smart Summary Strip -->
-      <section class="no-print bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-[28px] shadow-soft p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <!-- AI Telemetry Strip -->
+      <section class="no-print bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white rounded-[28px] shadow-soft p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div class="space-y-1 max-w-2xl">
           <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
-            AI Telemetry Insights
+            AI Telemetry &amp; Risk Engine
           </div>
           <p id="aiSummaryText" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            กำลังประมวลผลข้อมูลการเข้าเรียน ระยะห่างพิกัด และความเสี่ยงจากฐานข้อมูล...
+            กำลังประมวลผลข้อมูลการเข้าเรียน ระยะห่างพิกัด และคะแนนความเสี่ยงจากฐานข้อมูล...
           </p>
         </div>
         <div class="flex items-center gap-3 text-xs">
           <div class="bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2 text-center">
             <div class="text-slate-300">เสี่ยงสูง</div>
-            <div id="aiHighRiskCount" class="text-lg font-bold text-rose-300">0</div>
+            <div id="aiHighRiskCount" class="text-lg font-extrabold text-rose-300">0</div>
           </div>
           <div class="bg-white/10 border border-white/10 rounded-2xl px-3.5 py-2 text-center">
             <div class="text-slate-300">ควรติดตาม</div>
-            <div id="aiWatchCount" class="text-lg font-bold text-amber-300">0</div>
+            <div id="aiWatchCount" class="text-lg font-extrabold text-amber-300">0</div>
           </div>
         </div>
       </section>
 
-      <!-- Geo-Fence Control Panel -->
-      <section class="no-print bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+      <!-- Geo-Fence 7m Settings -->
+      <section class="no-print bg-white/95 border border-slate-200/80 rounded-[28px] shadow-soft p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-bold text-slate-900">0. ตั้งค่าระบบล็อกพิกัด (Geo-Fence Lock)</h2>
-            <p class="text-xs text-slate-500">ค่าเริ่มต้นตั้งไว้ที่ <strong>วิทยาลัยอาชีวศึกษาชลบุรี</strong> (13.3611, 100.9847) — หากอยู่นอกระยะจะล็อกอินไม่ได้</p>
+            <h2 class="font-extrabold text-slate-900">0. ตั้งค่าระบบล็อกพิกัด (Geo-Fence Lock • ค่าเริ่มต้น 7 เมตร)</h2>
+            <p class="text-xs text-slate-500">
+              พิกัดอ้างอิง: <strong>Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</strong> (13.3616, 100.9852)
+            </p>
           </div>
-          <button id="useCurrentLocBtn" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
-            ใช้พิกัดปัจจุบันของฉันเป็นจุดศูนย์กลาง
+          <button id="useCurrentLocBtn" type="button" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
+            ใช้พิกัดปัจจุบันของฉัน
           </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input id="geoZoneName" type="text" placeholder="ชื่อพื้นที่ เช่น วิทยาลัยอาชีวศึกษาชลบุรี" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
-          <input id="geoLat" type="number" step="any" placeholder="ละติจูด เช่น 13.3611" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
-          <input id="geoLng" type="number" step="any" placeholder="ลองจิจูด เช่น 100.9847" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
-          <input id="geoRadius" type="number" min="10" step="1" placeholder="รัศมี (เมตร) เช่น 150" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+          <input id="geoZoneName" type="text" placeholder="ชื่อสถานที่ล็อกพิกัด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="geoLat" type="number" step="any" placeholder="ละติจูด เช่น 13.3616" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+          <input id="geoLng" type="number" step="any" placeholder="ลองจิจูด เช่น 100.9852" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+          <input id="geoRadius" type="number" min="1" step="0.5" placeholder="รัศมี (เมตร) เช่น 7" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div class="flex flex-wrap gap-5 text-xs font-semibold text-slate-700">
+          <div class="flex flex-wrap gap-5 text-xs font-bold text-slate-700">
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input id="enforceLoginChk" type="checkbox" checked class="rounded text-indigo-600" />
               <span>ล็อกพิกัดตอนล็อกอิน (อยู่นอกระยะล็อกอินไม่ได้)</span>
@@ -114,17 +119,18 @@
             </label>
           </div>
 
-          <button id="saveGeoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+          <button id="saveGeoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
             บันทึกการล็อกพิกัด
           </button>
         </div>
       </section>
 
+      <!-- Subject Builder & Roster Manager -->
       <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+        <div class="bg-white/95 border border-slate-200/80 rounded-[28px] shadow-soft p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-slate-900">1. สร้างรายวิชา (ดึงรายชื่อตามแผนก/ห้องอัตโนมัติ)</h2>
-            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">Auto Roster</span>
+            <h2 class="font-extrabold text-slate-900">1. สร้างรายวิชา (ดึงรายชื่อตามแผนก/ห้องอัตโนมัติ)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Auto Roster</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -145,20 +151,20 @@
             <input id="subEnd" type="time" value="10:30" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
 
-          <button id="createSubBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          <button id="createSubBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
             + บันทึกรายวิชาและดึงรายชื่ออัตโนมัติ
           </button>
 
           <div class="pt-3 border-t border-slate-100 space-y-2">
-            <div class="text-xs font-semibold text-slate-600">รายวิชาทั้งหมดในระบบ</div>
+            <div class="text-xs font-bold text-slate-600">รายวิชาทั้งหมดในระบบ</div>
             <div id="subjectManageList" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
           </div>
         </div>
 
-        <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+        <div class="bg-white/95 border border-slate-200/80 rounded-[28px] shadow-soft p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-slate-900">2. รายชื่อนักเรียนในวิชาที่เลือก</h2>
-            <span id="rosterTotalBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">0 คน</span>
+            <h2 class="font-extrabold text-slate-900">2. รายชื่อนักเรียนในวิชาที่เลือก</h2>
+            <span id="rosterTotalBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">0 คน</span>
           </div>
           <p class="text-xs text-slate-500">ดึงรายชื่อจากนักเรียนที่ล็อกอินตามแผนกและระดับ/ห้องเรียนนี้ให้อัตโนมัติ พร้อมลบรายคนหรือเพิ่ม CSV เสริมได้</p>
 
@@ -166,46 +172,47 @@
 
           <div class="pt-2 border-t border-slate-100 space-y-2">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-semibold text-slate-600">เพิ่มรายชื่อเสริมผ่าน CSV / ข้อความ (ถ้าต้องการ)</span>
-              <button id="clearRosterBtn" type="button" class="text-xs text-rose-600 hover:underline font-semibold">ล้างรายชื่อวิชานี้</button>
+              <span class="text-xs font-bold text-slate-600">เพิ่มรายชื่อเสริมผ่าน CSV / ข้อความ (ถ้าต้องการ)</span>
+              <button id="clearRosterBtn" type="button" class="text-xs text-rose-600 hover:underline font-bold">ล้างรายชื่อวิชานี้</button>
             </div>
             <input id="csvFileInput" type="file" accept=".csv,.txt" class="block w-full text-xs text-slate-600" />
             <textarea id="rosterTextarea" rows="2" placeholder="67219100051,นายชยกร สวัสดี,เทคโนโลยีธุรกิจดิจิทัล,ปวช.3/2" class="w-full border border-slate-200 rounded-xl p-2.5 text-xs font-mono"></textarea>
-            <button id="uploadRosterBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2 rounded-xl text-xs transition">
+            <button id="uploadRosterBtn" type="button" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs transition">
               นำเข้ารายชื่อเสริมเข้าวิชานี้
             </button>
           </div>
         </div>
       </div>
 
-      <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-5 print-box">
+      <!-- Attendance Table & Print/CSV -->
+      <div class="bg-white/95 border border-slate-200/80 rounded-[28px] shadow-soft p-6 space-y-5 print-box">
         <div class="no-print flex flex-wrap items-end justify-between gap-3 border-b border-slate-100 pb-4">
           <div class="flex flex-wrap gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">รายวิชา</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1">รายวิชา</label>
               <select id="filterSubject" class="border border-slate-200 rounded-xl px-3.5 py-2 text-sm bg-slate-50"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">วันที่</label>
+              <label class="block text-xs font-bold text-slate-600 mb-1">วันที่</label>
               <input id="filterDate" type="date" class="border border-slate-200 rounded-xl px-3.5 py-2 text-sm bg-slate-50" />
             </div>
-            <button id="loadRecordsBtn" type="button" class="self-end bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-medium transition">
+            <button id="loadRecordsBtn" type="button" class="self-end bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
               โหลดข้อมูล / สรุปคาบ
             </button>
           </div>
 
           <div class="flex gap-2">
-            <button id="downloadCsvBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <button id="downloadCsvBtn" type="button" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl text-sm font-bold transition">
               ดาวน์โหลด CSV
             </button>
-            <button id="printBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition">
+            <button id="printBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition">
               ปริ้นใบเช็คชื่อ
             </button>
           </div>
         </div>
 
         <div id="printHeader" class="text-sm text-slate-700 space-y-1">
-          <div class="font-bold text-base text-slate-900">ใบรายงานการเข้าเรียน • WorkCheck (วิทยาลัยอาชีวศึกษาชลบุรี)</div>
+          <div class="font-extrabold text-base text-slate-900">ใบรายงานการเข้าเรียน • WorkCheck (Chonburi Vocational College)</div>
           <div id="printMeta" class="text-xs text-slate-600"></div>
         </div>
 
@@ -216,7 +223,7 @@
                 <th class="py-3 px-3.5">รหัสนักเรียน</th>
                 <th class="py-3 px-3.5">ชื่อ - นามสกุล</th>
                 <th class="py-3 px-3.5">แผนก / ห้อง</th>
-                <th class="py-3 px-3.5">ระยะ (ม.)</th>
+                <th class="py-3 px-3.5">ระยะ (m)</th>
                 <th class="py-3 px-3.5">AI Telemetry</th>
                 <th class="py-3 px-3.5">เวลา</th>
                 <th class="py-3 px-3.5">ภาพ</th>
@@ -234,6 +241,22 @@
           </div>
         </div>
       </div>
+
+      <!-- AI Audit Log Feed -->
+      <section class="no-print bg-white/95 border border-slate-200/80 rounded-[28px] shadow-soft p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="font-extrabold text-slate-900">3. AI Audit &amp; Geo-Fence Security Feed</h2>
+            <p class="text-xs text-slate-500">บันทึกเหตุการณ์ล็อกอิน การบล็อกนอกระยะ 7 เมตร และการเช็คชื่อล่าสุด</p>
+          </div>
+          <button id="refreshAuditBtn" type="button" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
+            รีเฟรช Audit Log
+          </button>
+        </div>
+        <div id="auditLogList" class="max-h-60 overflow-y-auto space-y-2 text-xs">
+          <div class="text-slate-400 text-center py-6">กำลังโหลดบันทึกความปลอดภัย...</div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -267,6 +290,7 @@
     const classSuggestions = document.getElementById('classSuggestions');
     const recordsBody = document.getElementById('recordsBody');
     const printMeta = document.getElementById('printMeta');
+    const auditLogList = document.getElementById('auditLogList');
 
     filterDate.value = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' });
 
@@ -284,16 +308,17 @@
       await loadSubjects();
       await loadRosterList();
       await loadRecords();
+      await loadAuditLogs();
     });
 
     async function loadGeoFence() {
       const res = await fetch('/api/geo-fence');
       if (!res.ok) return;
       const cfg = await res.json();
-      geoZoneName.value = cfg.zone_name || 'วิทยาลัยอาชีวศึกษาชลบุรี';
-      geoLat.value = cfg.latitude ?? 13.3611;
-      geoLng.value = cfg.longitude ?? 100.9847;
-      geoRadius.value = cfg.radius_meters ?? 150;
+      geoZoneName.value = cfg.zone_name || 'Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000';
+      geoLat.value = cfg.latitude ?? 13.3616;
+      geoLng.value = cfg.longitude ?? 100.9852;
+      geoRadius.value = cfg.radius_meters ?? 7;
       enforceLoginChk.checked = Boolean(cfg.enforce_login);
       enforceCheckinChk.checked = Boolean(cfg.enforce_checkin);
     }
@@ -326,6 +351,7 @@
       const data = await res.json();
       if (!res.ok) return alert(data.error || 'บันทึกการล็อกพิกัดไม่สำเร็จ');
       alert('บันทึกการตั้งค่าระบบล็อกพิกัดเรียบร้อยแล้ว');
+      await loadAuditLogs();
     });
 
     async function loadDirectorySuggestions() {
@@ -356,7 +382,7 @@
         item.className = 'flex items-center justify-between bg-slate-50 border border-slate-100 px-3 py-2 rounded-xl text-xs';
         item.innerHTML = `
           <span class="truncate pr-2"><strong>${s.subject_code}</strong> ${s.subject_name} <span class="text-slate-500">(${s.department || '-'} • ${s.class_name || 'ทุกห้อง'})</span></span>
-          <button data-delete-sub="${s.id}" class="text-rose-600 hover:underline font-semibold shrink-0">ลบวิชา</button>
+          <button data-delete-sub="${s.id}" class="text-rose-600 hover:underline font-bold shrink-0">ลบวิชา</button>
         `;
         subjectManageList.appendChild(item);
       });
@@ -406,7 +432,7 @@
         row.className = 'flex items-center justify-between py-2 text-xs';
         row.innerHTML = `
           <span><span class="font-mono text-slate-500">${r.student_id}</span> • <strong>${r.full_name}</strong> <span class="text-slate-400">${r.department ? `${r.department} • ` : ''}${r.class_name || ''}</span></span>
-          <button data-del-roster="${r.id}" class="text-rose-600 hover:underline font-medium">ลบ</button>
+          <button data-del-roster="${r.id}" class="text-rose-600 hover:underline font-semibold">ลบ</button>
         `;
         rosterManageList.appendChild(row);
       });
@@ -515,17 +541,17 @@
 
     function updateAiInsights(rows) {
       const high = rows.filter((r) => r.ai_risk_label === 'ความเสี่ยงสูง' || Number(r.ai_risk_score) >= 60).length;
-      const watch = rows.filter((r) => r.ai_risk_label === 'ควรติดตาม' || (Number(r.ai_risk_score) >= 30 && Number(r.ai_risk_score) < 60)).length;
+      const watch = rows.filter((r) => r.ai_risk_label === 'ควรติดตาม' || (Number(r.ai_risk_score) >= 28 && Number(r.ai_risk_score) < 60)).length;
       aiHighRiskCount.textContent = high;
       aiWatchCount.textContent = watch;
 
       if (rows.length === 0) {
-        aiSummaryText.textContent = 'ยังไม่มีข้อมูลการเช็คชื่อในตัวกรองที่เลือก — ระบบพร้อมประเมินความเสี่ยง GPS, เวลา และประวัติการมาเรียนอัตโนมัติ';
+        aiSummaryText.textContent = 'ยังไม่มีข้อมูลการเช็คชื่อในตัวกรองที่เลือก — ระบบพร้อมประเมินระยะ 7 เมตร เวลา และความเสี่ยง AI อัตโนมัติ';
         return;
       }
       const present = rows.filter((r) => r.status === 'มาเรียน').length;
       const rate = Math.round((present / rows.length) * 100);
-      aiSummaryText.textContent = `อัตราการมาเรียนตรงเวลา ${rate}% (${present}/${rows.length} รายการ) • พบรายการความเสี่ยงสูง ${high} รายการ และควรติดตาม ${watch} รายการ`;
+      aiSummaryText.textContent = `อัตราการมาเรียนตรงเวลา ${rate}% (${present}/${rows.length} รายการ) • ความเสี่ยงสูง ${high} รายการ • ควรติดตาม ${watch} รายการ`;
     }
 
     async function loadRecords() {
@@ -550,7 +576,7 @@
         const riskBadge =
           riskScore >= 60
             ? 'bg-rose-100 text-rose-800 border-rose-200'
-            : riskScore >= 30
+            : riskScore >= 28
             ? 'bg-amber-100 text-amber-800 border-amber-200'
             : 'bg-emerald-100 text-emerald-800 border-emerald-200';
 
@@ -560,13 +586,13 @@
           <td class="py-2.5 px-3.5 font-mono text-xs">${r.student_id}</td>
           <td class="py-2.5 px-3.5 font-medium">${r.full_name}</td>
           <td class="py-2.5 px-3.5 text-slate-600 text-xs">${r.department ? `${r.department} • ` : ''}${r.class_name || '-'}</td>
-          <td class="py-2.5 px-3.5 font-mono text-xs text-slate-600">${r.distance_m !== null && r.distance_m !== undefined ? `${r.distance_m} ม.` : '-'}</td>
+          <td class="py-2.5 px-3.5 font-mono text-xs text-slate-600">${r.distance_m !== null && r.distance_m !== undefined ? `${r.distance_m}m` : '-'}</td>
           <td class="py-2.5 px-3.5">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${riskBadge}" title="${r.ai_note || ''}">
               <span>${r.ai_risk_label || 'ปกติ'}</span>
               <span class="font-mono">(${riskScore})</span>
             </div>
-            <div class="text-[11px] text-slate-400 mt-0.5 max-w-[200px] truncate">${r.ai_note || ''}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 max-w-[210px] truncate">${r.ai_note || ''}</div>
           </td>
           <td class="py-2.5 px-3.5 text-slate-600">${r.time || '-'}</td>
           <td class="py-2.5 px-3.5">${r.photo ? `<img src="${r.photo}" class="w-10 h-10 object-cover rounded-xl border border-slate-200" />` : '<span class="text-xs text-slate-400">-</span>'}</td>
@@ -597,7 +623,37 @@
       });
     }
 
-    document.getElementById('loadRecordsBtn').addEventListener('click', loadRecords);
+    async function loadAuditLogs() {
+      try {
+        const res = await fetch(`/api/ai/telemetry?password=${encodeURIComponent(teacherPassword)}`);
+        if (!res.ok) return;
+        const logs = await res.json();
+        if (logs.length === 0) {
+          auditLogList.innerHTML = '<div class="text-slate-400 text-center py-6">ยังไม่มีบันทึกเหตุการณ์</div>';
+          return;
+        }
+        auditLogList.innerHTML = logs
+          .map((l) => {
+            const isBlocked = String(l.event_type || '').includes('BLOCKED');
+            return `
+              <div class="rounded-xl border ${isBlocked ? 'border-rose-200 bg-rose-50/70' : 'border-slate-200/80 bg-slate-50/60'} px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="font-mono font-bold ${isBlocked ? 'text-rose-700' : 'text-indigo-700'}">${l.event_type}</span>
+                  <span class="text-slate-700 ml-2">${l.detail || ''}</span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">${l.created_at ? new Date(l.created_at).toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }) : ''}</span>
+              </div>
+            `;
+          })
+          .join('');
+      } catch (_) {}
+    }
+
+    document.getElementById('loadRecordsBtn').addEventListener('click', async () => {
+      await loadRecords();
+      await loadAuditLogs();
+    });
+    document.getElementById('refreshAuditBtn').addEventListener('click', loadAuditLogs);
     filterSubject.addEventListener('change', async () => {
       await loadRosterList();
       await loadRecords();
