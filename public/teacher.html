@@ -39,7 +39,7 @@
         </a>
         <div>
           <h1 class="text-lg sm:text-xl font-bold text-slate-900">WorkCheck • แดชบอร์ดอาจารย์ผู้สอน</h1>
-          <p class="text-xs text-slate-500">สร้างรายวิชาตามระดับ/ห้องเรียน ระบบดึงรายชื่ออัตโนมัติ ตัดขาดเรียนเมื่อพ้นคาบ และปริ้น/ดาวน์โหลดรายงาน</p>
+          <p class="text-xs text-slate-500">ตั้งค่า Geo-Fence ล็อกพิกัด สร้างวิชาดึงรายชื่อตามแผนก/ห้อง ตัดขาดเรียนอัตโนมัติ และออกรายงาน</p>
         </div>
       </div>
 
@@ -52,7 +52,7 @@
     <div id="loginCard" class="no-print max-w-md mx-auto bg-white border border-slate-200/80 rounded-[28px] shadow-soft p-7 space-y-4">
       <div>
         <h2 class="text-lg font-bold text-slate-900">เข้าสู่ระบบอาจารย์ผู้สอน</h2>
-        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการรายวิชาและรายชื่อ</p>
+        <p class="text-xs text-slate-500 mt-0.5">กรอกรหัสผ่านอาจารย์เพื่อจัดการระบบล็อกพิกัด รายวิชา และรายชื่อ</p>
       </div>
       <input id="passwordInput" type="password" placeholder="กรอกรหัสผ่านอาจารย์" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:ring-2 focus:ring-indigo-500/30 outline-none" />
       <button id="loginBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-2xl shadow-sm transition">
@@ -61,10 +61,47 @@
     </div>
 
     <div id="dashboard" class="hidden space-y-6">
+      <!-- Geo-Fence Control Panel -->
+      <section class="no-print bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-slate-900">0. ตั้งค่าระบบล็อกพิกัด (Geo-Fence Lock)</h2>
+            <p class="text-xs text-slate-500">กำหนดจุดศูนย์กลางและรัศมี (เมตร) หากนักเรียนอยู่นอกระยะจะไม่สามารถล็อกอินหรือเช็คชื่อได้</p>
+          </div>
+          <button id="useCurrentLocBtn" type="button" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
+            ใช้พิกัดปัจจุบันของฉันเป็นจุดศูนย์กลาง
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="geoZoneName" type="text" placeholder="ชื่อพื้นที่ เช่น วิทยาลัยอาชีวศึกษาชลบุรี" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+          <input id="geoLat" type="number" step="any" placeholder="ละติจูด เช่น 13.3611" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+          <input id="geoLng" type="number" step="any" placeholder="ลองจิจูด เช่น 100.9847" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+          <input id="geoRadius" type="number" min="10" step="1" placeholder="รัศมี (เมตร) เช่น 150" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div class="flex flex-wrap gap-5 text-xs font-semibold text-slate-700">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="enforceLoginChk" type="checkbox" checked class="rounded text-indigo-600" />
+              <span>ล็อกพิกัดตอนล็อกอิน (อยู่นอกระยะล็อกอินไม่ได้)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="enforceCheckinChk" type="checkbox" checked class="rounded text-indigo-600" />
+              <span>ล็อกพิกัดตอนกดเช็คชื่อเข้าเรียน</span>
+            </label>
+          </div>
+
+          <button id="saveGeoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-5 py-2.5 rounded-xl text-sm transition">
+            บันทึกการล็อกพิกัด
+          </button>
+        </div>
+      </section>
+
       <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white/95 border border-slate-200/70 rounded-[28px] shadow-soft p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-bold text-slate-900">1. สร้างรายวิชา (ดึงรายชื่อตามระดับ/ห้องอัตโนมัติ)</h2>
+            <h2 class="font-bold text-slate-900">1. สร้างรายวิชา (ดึงรายชื่อตามแผนก/ห้องอัตโนมัติ)</h2>
             <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">Auto Roster</span>
           </div>
 
@@ -74,8 +111,9 @@
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <input id="subDept" type="text" placeholder="แผนกวิชา เช่น เทคโนโลยีธุรกิจดิจิทัล" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
-            <input id="subClass" type="text" list="classSuggestions" placeholder="ระดับ/ห้องเรียน เช่น ปวช.3/2" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input id="subDept" type="text" list="deptSuggestions" placeholder="แผนกวิชา เช่น เทคโนโลยีธุรกิจดิจิทัล" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <datalist id="deptSuggestions"></datalist>
+            <input id="subClass" type="text" list="classSuggestions" placeholder="ระดับ/ห้องเรียน เช่น ปวช.3/2 (เว้นว่างได้หากเอาทั้งแผนก)" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm" />
             <datalist id="classSuggestions"></datalist>
           </div>
 
@@ -100,7 +138,7 @@
             <h2 class="font-bold text-slate-900">2. รายชื่อนักเรียนในวิชาที่เลือก</h2>
             <span id="rosterTotalBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold">0 คน</span>
           </div>
-          <p class="text-xs text-slate-500">ระบบดึงรายชื่อจากนักเรียนที่ล็อกอินในระดับ/ห้องเรียนนี้ให้อัตโนมัติ และสามารถลบรายคนหรือเพิ่มไฟล์ CSV เสริมได้</p>
+          <p class="text-xs text-slate-500">ดึงรายชื่อจากนักเรียนที่ล็อกอินตามแผนกและระดับ/ห้องเรียนนี้ให้อัตโนมัติ พร้อมลบรายคนหรือเพิ่ม CSV เสริมได้</p>
 
           <div id="rosterManageList" class="max-h-52 overflow-y-auto divide-y divide-slate-100 border border-slate-100 rounded-xl px-3 bg-slate-50/40"></div>
 
@@ -156,6 +194,7 @@
                 <th class="py-3 px-3.5">รหัสนักเรียน</th>
                 <th class="py-3 px-3.5">ชื่อ - นามสกุล</th>
                 <th class="py-3 px-3.5">แผนก / ห้อง</th>
+                <th class="py-3 px-3.5">ระยะ (ม.)</th>
                 <th class="py-3 px-3.5">เวลา</th>
                 <th class="py-3 px-3.5">ภาพ</th>
                 <th class="py-3 px-3.5">สถานะ</th>
@@ -184,11 +223,20 @@
     const dashboard = document.getElementById('dashboard');
     const passwordInput = document.getElementById('passwordInput');
     const loginBtn = document.getElementById('loginBtn');
+
+    const geoZoneName = document.getElementById('geoZoneName');
+    const geoLat = document.getElementById('geoLat');
+    const geoLng = document.getElementById('geoLng');
+    const geoRadius = document.getElementById('geoRadius');
+    const enforceLoginChk = document.getElementById('enforceLoginChk');
+    const enforceCheckinChk = document.getElementById('enforceCheckinChk');
+
     const filterSubject = document.getElementById('filterSubject');
     const filterDate = document.getElementById('filterDate');
     const subjectManageList = document.getElementById('subjectManageList');
     const rosterManageList = document.getElementById('rosterManageList');
     const rosterTotalBadge = document.getElementById('rosterTotalBadge');
+    const deptSuggestions = document.getElementById('deptSuggestions');
     const classSuggestions = document.getElementById('classSuggestions');
     const recordsBody = document.getElementById('recordsBody');
     const printMeta = document.getElementById('printMeta');
@@ -204,17 +252,62 @@
       }
       loginCard.classList.add('hidden');
       dashboard.classList.remove('hidden');
-      await loadClassSuggestions();
+      await loadGeoFence();
+      await loadDirectorySuggestions();
       await loadSubjects();
       await loadRosterList();
       await loadRecords();
     });
 
-    async function loadClassSuggestions() {
+    async function loadGeoFence() {
+      const res = await fetch('/api/geo-fence');
+      if (!res.ok) return;
+      const cfg = await res.json();
+      geoZoneName.value = cfg.zone_name || '';
+      geoLat.value = cfg.latitude ?? '';
+      geoLng.value = cfg.longitude ?? '';
+      geoRadius.value = cfg.radius_meters ?? 150;
+      enforceLoginChk.checked = Boolean(cfg.enforce_login);
+      enforceCheckinChk.checked = Boolean(cfg.enforce_checkin);
+    }
+
+    document.getElementById('useCurrentLocBtn').addEventListener('click', () => {
+      if (!navigator.geolocation) return alert('เบราว์เซอร์ไม่รองรับ GPS');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          geoLat.value = pos.coords.latitude.toFixed(6);
+          geoLng.value = pos.coords.longitude.toFixed(6);
+        },
+        () => alert('ไม่สามารถดึงพิกัดปัจจุบันได้')
+      );
+    });
+
+    document.getElementById('saveGeoBtn').addEventListener('click', async () => {
+      const res = await fetch('/api/geo-fence', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          password: teacherPassword,
+          zone_name: geoZoneName.value.trim(),
+          latitude: Number(geoLat.value),
+          longitude: Number(geoLng.value),
+          radius_meters: Number(geoRadius.value),
+          enforce_login: enforceLoginChk.checked,
+          enforce_checkin: enforceCheckinChk.checked,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) return alert(data.error || 'บันทึกการล็อกพิกัดไม่สำเร็จ');
+      alert('บันทึกการตั้งค่าระบบล็อกพิกัดเรียบร้อยแล้ว');
+    });
+
+    async function loadDirectorySuggestions() {
       const res = await fetch('/api/students');
       if (!res.ok) return;
       const students = await res.json();
+      const depts = [...new Set(students.map((s) => (s.department || '').trim()).filter(Boolean))];
       const classes = [...new Set(students.map((s) => (s.class_name || '').trim()).filter(Boolean))];
+      deptSuggestions.innerHTML = depts.map((d) => `<option value="${d}"></option>`).join('');
       classSuggestions.innerHTML = classes.map((c) => `<option value="${c}"></option>`).join('');
     }
 
@@ -229,13 +322,13 @@
       subjects.forEach((s) => {
         const opt = document.createElement('option');
         opt.value = s.id;
-        opt.textContent = `${s.subject_code} ${s.subject_name} (${s.class_name || '-'}) [${s.start_time}-${s.end_time}]`;
+        opt.textContent = `${s.subject_code} ${s.subject_name} (${s.class_name || 'ทุกห้อง'}) [${s.start_time}-${s.end_time}]`;
         filterSubject.appendChild(opt);
 
         const item = document.createElement('div');
         item.className = 'flex items-center justify-between bg-slate-50 border border-slate-100 px-3 py-2 rounded-xl text-xs';
         item.innerHTML = `
-          <span class="truncate pr-2"><strong>${s.subject_code}</strong> ${s.subject_name} <span class="text-slate-500">(${s.department || ''} ${s.class_name || '-'})</span></span>
+          <span class="truncate pr-2"><strong>${s.subject_code}</strong> ${s.subject_name} <span class="text-slate-500">(${s.department || '-'} • ${s.class_name || 'ทุกห้อง'})</span></span>
           <button data-delete-sub="${s.id}" class="text-rose-600 hover:underline font-semibold shrink-0">ลบวิชา</button>
         `;
         subjectManageList.appendChild(item);
@@ -277,7 +370,7 @@
       rosterTotalBadge.textContent = `${roster.length} คน`;
 
       if (roster.length === 0) {
-        rosterManageList.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">ยังไม่มีรายชื่อในวิชานี้ (เมื่อนักเรียนล็อกอินในระดับ/ห้องนี้ ระบบจะดึงเข้ามาให้อัตโนมัติ)</div>';
+        rosterManageList.innerHTML = '<div class="text-xs text-slate-400 py-4 text-center">ยังไม่มีรายชื่อในวิชานี้ (เมื่อนักเรียนล็อกอินตามแผนก/ห้องนี้ ระบบจะดึงเข้ามาให้อัตโนมัติ)</div>';
         return;
       }
 
@@ -285,7 +378,7 @@
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between py-2 text-xs';
         row.innerHTML = `
-          <span><span class="font-mono text-slate-500">${r.student_id}</span> • <strong>${r.full_name}</strong> <span class="text-slate-400">${r.department ? `${r.department} ` : ''}${r.class_name || ''}</span></span>
+          <span><span class="font-mono text-slate-500">${r.student_id}</span> • <strong>${r.full_name}</strong> <span class="text-slate-400">${r.department ? `${r.department} • ` : ''}${r.class_name || ''}</span></span>
           <button data-del-roster="${r.id}" class="text-rose-600 hover:underline font-medium">ลบ</button>
         `;
         rosterManageList.appendChild(row);
@@ -323,7 +416,8 @@
       });
       const data = await res.json();
       if (!res.ok) return alert(data.error || 'สร้างรายวิชาไม่สำเร็จ');
-      alert(`สร้างรายวิชาเรียบร้อยแล้ว และดึงรายชื่อนักเรียนที่ตรงระดับ/ห้องเข้ามาให้อัตโนมัติ ${data.autoRosterCount || 0} คน`);
+      alert(`สร้างรายวิชาเรียบร้อยแล้ว ดึงรายชื่อตามแผนก/ห้องเข้ามาให้อัตโนมัติ ${data.autoRosterCount || 0} คน`);
+      await loadDirectorySuggestions();
       await loadSubjects();
       filterSubject.value = data.id;
       await loadRosterList();
@@ -404,7 +498,7 @@
       }
       currentRecords = await res.json();
       const sub = subjects.find((s) => s.id === filterSubject.value);
-      printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name} (${sub.department || ''} ${sub.class_name || '-'})` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
+      printMeta.textContent = `รายวิชา: ${sub ? `${sub.subject_code} ${sub.subject_name} (${sub.department || '-'} • ${sub.class_name || 'ทุกห้อง'})` : 'ทั้งหมด'} | วันที่: ${filterDate.value || 'ทั้งหมด'} | จำนวน: ${currentRecords.length} รายการ`;
 
       recordsBody.innerHTML = '';
       currentRecords.forEach((r) => {
@@ -414,6 +508,7 @@
           <td class="py-2.5 px-3.5 font-mono text-xs">${r.student_id}</td>
           <td class="py-2.5 px-3.5 font-medium">${r.full_name}</td>
           <td class="py-2.5 px-3.5 text-slate-600 text-xs">${r.department ? `${r.department} • ` : ''}${r.class_name || '-'}</td>
+          <td class="py-2.5 px-3.5 font-mono text-xs text-slate-600">${r.distance_m !== null && r.distance_m !== undefined ? `${r.distance_m} ม.` : '-'}</td>
           <td class="py-2.5 px-3.5 text-slate-600">${r.time || '-'}</td>
           <td class="py-2.5 px-3.5">${r.photo ? `<img src="${r.photo}" class="w-10 h-10 object-cover rounded-xl border border-slate-200" />` : '<span class="text-xs text-slate-400">-</span>'}</td>
           <td class="py-2.5 px-3.5">
@@ -450,12 +545,13 @@
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('downloadCsvBtn').addEventListener('click', () => {
-      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'แผนก', 'ห้องเรียน', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
+      const header = ['รหัสนักเรียน', 'ชื่อ-นามสกุล', 'แผนก', 'ห้องเรียน', 'ระยะห่าง(เมตร)', 'วิชา', 'วันที่', 'เวลา', 'สถานะ'];
       const rows = currentRecords.map((r) => [
         r.student_id,
         r.full_name,
         r.department || '',
         r.class_name || '',
+        r.distance_m ?? '',
         r.subject_name || '',
         r.date || '',
         r.time || '',

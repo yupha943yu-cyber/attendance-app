@@ -218,7 +218,7 @@
               <div>
                 <div class="font-bold text-slate-900">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
                 <div class="text-xs text-slate-600 mt-0.5">${r.department ? `แผนก: <strong>${r.department}</strong> • ` : ''}ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
-                <div class="text-xs text-slate-400 mt-0.5">วันที่ ${r.date || '-'} • เวลา ${r.time || '-'}</div>
+                <div class="text-xs text-slate-400 mt-0.5">วันที่ ${r.date || '-'} • เวลา ${r.time || '-'}${r.distance_m !== null && r.distance_m !== undefined ? ` • ห่างจุดศูนย์กลาง ${r.distance_m} ม.` : ''}</div>
               </div>
             </div>
             <span class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${statusBadge(r.status)}">${r.status || 'มาเรียน'}</span>

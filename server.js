@@ -15,6 +15,16 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim();
 const SUPABASE_KEY = (process.env.SUPABASE_KEY || '').trim();
 const TEACHER_PASSWORD = (process.env.TEACHER_PASSWORD || '1234').trim();
 
+const DEFAULT_GEO = {
+  id: 'default',
+  zone_name: (process.env.GEO_ZONE_NAME || 'พื้นที่สถานศึกษา / ห้องเรียน').trim(),
+  latitude: Number(process.env.GEO_LAT || 13.3611),
+  longitude: Number(process.env.GEO_LNG || 100.9847),
+  radius_meters: Number(process.env.GEO_RADIUS_METERS || 150),
+  enforce_login: process.env.GEO_ENFORCE_LOGIN !== 'false',
+  enforce_checkin: process.env.GEO_ENFORCE_CHECKIN !== 'false',
+};
+
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 app.use(express.json({ limit: '15mb' }));
@@ -41,22 +51,82 @@ function toMinutes(timeStr) {
   return Number(parts[0]) * 60 + Number(parts[1]);
 }
 
-function matchesSubjectLevel(student, subject) {
-  const subClass = String(subject.class_name || '').trim().toLowerCase();
-  const subDept = String(subject.department || '').trim().toLowerCase();
-  const stuClass = String(student.class_name || '').trim().toLowerCase();
-  const stuDept = String(student.department || '').trim().toLowerCase();
+function normalizeText(val) {
+  return String(val || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
-  if (subClass && subDept) {
-    return stuClass.includes(subClass) && stuDept.includes(subDept);
+function matchesSubjectLevel(student, subject) {
+  const subDept = normalizeText(subject.department);
+  const subClass = normalizeText(subject.class_name);
+  const stuDept = normalizeText(student.department);
+  const stuClass = normalizeText(student.class_name);
+
+  const deptMatch = !subDept || (stuDept && (stuDept.includes(subDept) || subDept.includes(stuDept)));
+  const classMatch = !subClass || (stuClass && (stuClass.includes(subClass) || subClass.includes(stuClass)));
+
+  if (!subDept && !subClass) return false;
+  return Boolean(deptMatch && classMatch);
+}
+
+// คำนวณระยะทางระหว่างพิกัด 2 จุด (เมตร) ด้วยสูตร Haversine
+function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371000;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c);
+}
+
+async function getGeoFenceConfig() {
+  try {
+    const { data, error } = await supabase
+      .from('geo_fence_settings')
+      .select('*')
+      .eq('id', 'default')
+      .single();
+    if (!error && data && Number.isFinite(Number(data.latitude)) && Number.isFinite(Number(data.longitude))) {
+      return {
+        id: 'default',
+        zone_name: data.zone_name || DEFAULT_GEO.zone_name,
+        latitude: Number(data.latitude),
+        longitude: Number(data.longitude),
+        radius_meters: Number(data.radius_meters || DEFAULT_GEO.radius_meters),
+        enforce_login: Boolean(data.enforce_login),
+        enforce_checkin: Boolean(data.enforce_checkin),
+      };
+    }
+  } catch (_) {}
+  return { ...DEFAULT_GEO };
+}
+
+function validateGeoFence(lat, lng, config, enforce) {
+  if (!enforce) {
+    return { allowed: true, distanceMeters: null, config };
   }
-  if (subClass) {
-    return stuClass.includes(subClass) || stuClass === subClass;
+  const numLat = Number(lat);
+  const numLng = Number(lng);
+  if (!Number.isFinite(numLat) || !Number.isFinite(numLng)) {
+    return {
+      allowed: false,
+      distanceMeters: null,
+      config,
+      error: 'ต้องเปิดใช้งาน GPS และอนุญาตตำแหน่งที่ตั้งเพื่อยืนยันตัวตนในพื้นที่ที่กำหนด',
+    };
   }
-  if (subDept) {
-    return stuDept.includes(subDept);
+  const distanceMeters = calculateDistanceMeters(numLat, numLng, config.latitude, config.longitude);
+  if (distanceMeters > config.radius_meters) {
+    return {
+      allowed: false,
+      distanceMeters,
+      config,
+      error: `อยู่นอกพื้นที่ล็อกพิกัด (${distanceMeters} เมตร จากจุดศูนย์กลาง "${config.zone_name}" ที่กำหนดไว้ไม่เกิน ${config.radius_meters} เมตร) จึงไม่สามารถเข้าใช้งานได้`,
+    };
   }
-  return false;
+  return { allowed: true, distanceMeters, config };
 }
 
 async function syncAbsentIfPastEndTime(subjectId, targetDate) {
@@ -110,6 +180,8 @@ async function syncAbsentIfPastEndTime(subjectId, targetDate) {
       photo: '',
       latitude: null,
       longitude: null,
+      distance_m: null,
+      accuracy_m: null,
       status: 'ขาดเรียน',
     }));
 
@@ -118,15 +190,71 @@ async function syncAbsentIfPastEndTime(subjectId, targetDate) {
   }
 }
 
-// นักเรียนล็อกอินด้วย รหัสนักเรียน ชื่อ แผนก ห้อง -> บันทึกรายชื่ออัตโนมัติ + ผูกเข้าวิชาที่ตรงระดับ/ห้อง
+// ดึงการตั้งค่า Geo-Fence
+app.get('/api/geo-fence', async (req, res) => {
+  const cfg = await getGeoFenceConfig();
+  res.json(cfg);
+});
+
+// อัปเดตการตั้งค่า Geo-Fence (อาจารย์)
+app.put('/api/geo-fence', async (req, res) => {
+  const password = String(req.body?.password || '').trim();
+  if (password !== TEACHER_PASSWORD) {
+    return res.status(401).json({ error: 'รหัสผ่านอาจารย์ไม่ถูกต้อง' });
+  }
+
+  const zoneName = String(req.body?.zone_name || DEFAULT_GEO.zone_name).trim();
+  const latitude = Number(req.body?.latitude);
+  const longitude = Number(req.body?.longitude);
+  const radiusMeters = Number(req.body?.radius_meters);
+  const enforceLogin = Boolean(req.body?.enforce_login);
+  const enforceCheckin = Boolean(req.body?.enforce_checkin);
+
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || !Number.isFinite(radiusMeters) || radiusMeters < 10) {
+    return res.status(400).json({ error: 'กรุณาระบุละติจูด ลองจิจูด และรัศมี (อย่างน้อย 10 เมตร) ให้ถูกต้อง' });
+  }
+
+  const row = {
+    id: 'default',
+    zone_name: zoneName,
+    latitude,
+    longitude,
+    radius_meters: radiusMeters,
+    enforce_login: enforceLogin,
+    enforce_checkin: enforceCheckin,
+    updated_at: new Date().toISOString(),
+  };
+
+  const { data, error } = await supabase
+    .from('geo_fence_settings')
+    .upsert([row], { onConflict: 'id' })
+    .select();
+
+  if (error) return res.status(500).json({ error: error.message });
+  res.json({ success: true, config: data?.[0] || row });
+});
+
+// นักเรียนล็อกอินด้วย รหัสนักเรียน ชื่อ แผนก ห้อง + ตรวจสอบล็อกพิกัด
 app.post('/api/student/login', async (req, res) => {
   const studentId = String(req.body?.student_id || '').trim();
   const fullName = String(req.body?.full_name || '').trim();
   const department = String(req.body?.department || '').trim();
   const className = String(req.body?.class_name || '').trim();
+  const lat = req.body?.latitude;
+  const lng = req.body?.longitude;
 
   if (!studentId || !fullName || !className) {
     return res.status(400).json({ error: 'กรุณากรอก รหัสนักเรียน ชื่อ-นามสกุล และห้องเรียน/ระดับชั้น' });
+  }
+
+  const geoCfg = await getGeoFenceConfig();
+  const geoCheck = validateGeoFence(lat, lng, geoCfg, geoCfg.enforce_login);
+  if (!geoCheck.allowed) {
+    return res.status(403).json({
+      error: geoCheck.error,
+      distance_m: geoCheck.distanceMeters,
+      radius_m: geoCfg.radius_meters,
+    });
   }
 
   const studentRow = {
@@ -135,6 +263,9 @@ app.post('/api/student/login', async (req, res) => {
     department,
     class_name: className,
     last_login_at: new Date().toISOString(),
+    last_latitude: Number.isFinite(Number(lat)) ? Number(lat) : null,
+    last_longitude: Number.isFinite(Number(lng)) ? Number(lng) : null,
+    last_distance_m: geoCheck.distanceMeters,
   };
 
   const { data: savedStudent, error } = await supabase
@@ -163,6 +294,7 @@ app.post('/api/student/login', async (req, res) => {
     success: true,
     student: savedStudent?.[0] || studentRow,
     matchedSubjectsCount: matchedSubjects.length,
+    distance_m: geoCheck.distanceMeters,
   });
 });
 
@@ -190,7 +322,7 @@ app.get('/api/subjects', async (req, res) => {
   res.json(data || []);
 });
 
-// สร้างรายวิชาใหม่ และดึงรายชื่อนักเรียนตามระดับ/ห้องเรียนที่อาจารย์เลือกเข้ามาให้ทันที
+// สร้างรายวิชาใหม่ และดึงรายชื่อนักเรียนตามแผนก/ระดับ/ห้องเรียนที่อาจารย์เลือกเข้ามาให้ทันที
 app.post('/api/subjects', async (req, res) => {
   const { password, subject_code, subject_name, department, class_name, day_of_week, start_time, end_time } = req.body;
   if (String(password || '').trim() !== TEACHER_PASSWORD) {
@@ -342,10 +474,20 @@ app.delete('/api/roster/subject/:subjectId', async (req, res) => {
   res.json({ success: true });
 });
 
-// นักเรียนบันทึกการเช็คชื่อ
+// นักเรียนบันทึกการเช็คชื่อ + ตรวจสอบล็อกพิกัด
 app.post('/api/attendance', async (req, res) => {
   const body = req.body || {};
   const nowBkk = getNowBangkok();
+
+  const geoCfg = await getGeoFenceConfig();
+  const geoCheck = validateGeoFence(body.latitude, body.longitude, geoCfg, geoCfg.enforce_checkin);
+  if (!geoCheck.allowed) {
+    return res.status(403).json({
+      error: geoCheck.error,
+      distance_m: geoCheck.distanceMeters,
+      radius_m: geoCfg.radius_meters,
+    });
+  }
 
   let subjectName = body.subject_name || '';
   let status = body.status || 'มาเรียน';
@@ -383,8 +525,10 @@ app.post('/api/attendance', async (req, res) => {
     date: body.date || nowBkk.date,
     time: body.time || nowBkk.time,
     photo: body.photo || '',
-    latitude: body.latitude !== undefined ? Number(body.latitude) : null,
-    longitude: body.longitude !== undefined ? Number(body.longitude) : null,
+    latitude: Number.isFinite(Number(body.latitude)) ? Number(body.latitude) : null,
+    longitude: Number.isFinite(Number(body.longitude)) ? Number(body.longitude) : null,
+    distance_m: geoCheck.distanceMeters,
+    accuracy_m: Number.isFinite(Number(body.accuracy_m)) ? Number(body.accuracy_m) : null,
     status,
   };
 
