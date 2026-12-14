@@ -72,13 +72,12 @@
     <header class="no-print glass-card border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-glass px-5 sm:px-7 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <a href="/" class="w-12 h-12 rounded-full ring-2 ring-amber-400/70 shadow-cta hover:scale-105 transition-transform shrink-0 bg-white overflow-hidden">
-          <svg viewBox="0 0 200 200" class="w-full h-full" role="img" aria-label="ตราวิทยาลัยอาชีวศึกษาชลบุรี">
-            <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#7f1d1d" stroke-width="4" />
-            <circle cx="100" cy="100" r="65" fill="#991b1b" stroke="#facc15" stroke-width="3" />
-            <circle cx="100" cy="82" r="18" fill="none" stroke="#facc15" stroke-width="4" />
-            <text x="100" y="25" text-anchor="middle" fill="#1e1b18" font-size="11.5" font-weight="800" font-family="Prompt, sans-serif">วิทยาลัยอาชีวศึกษาชลบุรี</text>
-            <text x="100" y="146" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700" font-family="Prompt, sans-serif">ทุ. ส. นิ. ม.</text>
-          </svg>
+          <img
+            src="/assets/college-emblem.png"
+            alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
+            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
+            class="w-full h-full object-cover"
+          />
         </a>
         <div>
           <div class="flex items-center gap-2.5">
@@ -103,13 +102,12 @@
       <div class="md:col-span-2 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white p-7 sm:p-8 flex flex-col justify-between space-y-6 dot-matrix">
         <div class="space-y-3">
           <div class="flex items-center gap-3">
-            <svg viewBox="0 0 200 200" class="w-12 h-12 rounded-full ring-2 ring-amber-400/80 bg-white shrink-0" role="img" aria-label="ตราวิทยาลัยอาชีวศึกษาชลบุรี">
-              <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#7f1d1d" stroke-width="4" />
-              <circle cx="100" cy="100" r="65" fill="#991b1b" stroke="#facc15" stroke-width="3" />
-              <circle cx="100" cy="82" r="18" fill="none" stroke="#facc15" stroke-width="4" />
-              <text x="100" y="25" text-anchor="middle" fill="#1e1b18" font-size="11.5" font-weight="800" font-family="Prompt, sans-serif">วิทยาลัยอาชีวศึกษาชลบุรี</text>
-              <text x="100" y="146" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700" font-family="Prompt, sans-serif">ทุ. ส. นิ. ม.</text>
-            </svg>
+            <img
+              src="/assets/college-emblem.png"
+              alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
+              class="w-12 h-12 rounded-full ring-2 ring-amber-400/80 bg-white object-cover shrink-0"
+            />
             <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-white/10 text-indigo-200 border border-white/15">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
               Faculty Auth Gate
@@ -151,7 +149,6 @@
 
     <!-- Main Faculty Multi-Page Workspace -->
     <div id="dashboard" class="hidden space-y-6">
-      <!-- Dedicated Single-View Switcher (แสดงเฉพาะหน้าทีเลือก) -->
       <div class="no-print glass-card border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-glass p-2.5 grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-extrabold">
         <button type="button" data-page-key="create-subject" class="page-nav-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-cta transition">
           <span>สร้างวิชา</span>
@@ -167,7 +164,6 @@
         </button>
       </div>
 
-      <!-- AI Telemetry Summary Bar -->
       <section class="no-print bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white rounded-[28px] shadow-aurora px-6 py-4 flex flex-wrap items-center justify-between gap-4 border border-white/10 dot-matrix">
         <div class="space-y-0.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
@@ -189,9 +185,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 1: สร้างวิชา & รายชื่อ                                          -->
-      <!-- =================================================================== -->
+      <!-- VIEW 1: สร้างวิชา -->
       <section id="view-create-subject" class="teacher-page-view page-panel space-y-6">
         <details class="no-print glass-card border border-indigo-200/80 rounded-3xl shadow-glass p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold text-indigo-950">
@@ -268,9 +262,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 2: กำหนดระยะวิทยาลัย                                             -->
-      <!-- =================================================================== -->
+      <!-- VIEW 2: กำหนดระยะวิทยาลัย -->
       <section id="view-college-range" class="teacher-page-view page-panel hidden space-y-6">
         <details class="no-print glass-card border border-emerald-200/80 rounded-3xl shadow-glass p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold text-emerald-950">
@@ -285,13 +277,12 @@
         <div class="glass-card border border-white/95 ring-1 ring-slate-900/5 rounded-[32px] shadow-glass p-6 sm:p-8 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div class="flex items-center gap-3.5">
-              <svg viewBox="0 0 200 200" class="w-12 h-12 rounded-full ring-2 ring-amber-400/70 bg-white shrink-0" role="img" aria-label="ตราวิทยาลัยอาชีวศึกษาชลบุรี">
-                <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#7f1d1d" stroke-width="4" />
-                <circle cx="100" cy="100" r="65" fill="#991b1b" stroke="#facc15" stroke-width="3" />
-                <circle cx="100" cy="82" r="18" fill="none" stroke="#facc15" stroke-width="4" />
-                <text x="100" y="25" text-anchor="middle" fill="#1e1b18" font-size="11.5" font-weight="800" font-family="Prompt, sans-serif">วิทยาลัยอาชีวศึกษาชลบุรี</text>
-                <text x="100" y="146" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700" font-family="Prompt, sans-serif">ทุ. ส. นิ. ม.</text>
-              </svg>
+              <img
+                src="/assets/college-emblem.png"
+                alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
+                class="w-12 h-12 rounded-full ring-2 ring-amber-400/70 bg-white object-cover shrink-0"
+              />
               <div>
                 <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Geo-Fence Perimeter</span>
                 <h2 class="text-xl font-extrabold text-slate-950">กำหนดระยะวิทยาลัยและพื้นที่ล็อกพิกัด</h2>
@@ -343,9 +334,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 3: ตรวจสอบ Telemetry & Audit Log                               -->
-      <!-- =================================================================== -->
+      <!-- VIEW 3: ตรวจสอบ -->
       <section id="view-inspect-telemetry" class="teacher-page-view page-panel hidden space-y-6">
         <details class="no-print glass-card border border-violet-200/80 rounded-3xl shadow-glass p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold text-violet-950">
@@ -374,9 +363,7 @@
         </div>
       </section>
 
-      <!-- =================================================================== -->
-      <!-- VIEW 4: ปริ้นใบเช็คชื่อ & ส่งออก CSV                                 -->
-      <!-- =================================================================== -->
+      <!-- VIEW 4: ปริ้น -->
       <section id="view-print-export" class="teacher-page-view page-panel hidden space-y-6">
         <details class="no-print glass-card border border-amber-200/80 rounded-3xl shadow-glass p-4">
           <summary class="cursor-pointer list-none flex items-center justify-between text-xs font-extrabold text-amber-950">
@@ -418,13 +405,12 @@
           </div>
 
           <div id="printHeader" class="flex items-center gap-3.5 text-sm text-slate-700">
-            <svg viewBox="0 0 200 200" class="w-12 h-12 rounded-full border border-slate-300 bg-white shrink-0" role="img" aria-label="ตราวิทยาลัยอาชีวศึกษาชลบุรี">
-              <circle cx="100" cy="100" r="96" fill="#ffffff" stroke="#7f1d1d" stroke-width="4" />
-              <circle cx="100" cy="100" r="65" fill="#991b1b" stroke="#facc15" stroke-width="3" />
-              <circle cx="100" cy="82" r="18" fill="none" stroke="#facc15" stroke-width="4" />
-              <text x="100" y="25" text-anchor="middle" fill="#1e1b18" font-size="11.5" font-weight="800" font-family="Prompt, sans-serif">วิทยาลัยอาชีวศึกษาชลบุรี</text>
-              <text x="100" y="146" text-anchor="middle" fill="#fde047" font-size="10.5" font-weight="700" font-family="Prompt, sans-serif">ทุ. ส. นิ. ม.</text>
-            </svg>
+            <img
+              src="/assets/college-emblem.png"
+              alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
+              class="w-12 h-12 rounded-full border border-slate-300 bg-white object-cover shrink-0"
+            />
             <div class="space-y-0.5">
               <div class="font-extrabold text-base text-slate-950">ใบรายงานการเข้าเรียน • WorkCheck (วิทยาลัยอาชีวศึกษาชลบุรี)</div>
               <div id="printMeta" class="text-xs text-slate-600"></div>
