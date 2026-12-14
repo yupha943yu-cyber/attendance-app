@@ -30,7 +30,7 @@
         radial-gradient(at 50% 95%, rgba(139, 92, 246, 0.12) 0px, transparent 55%);
     }
     .glass-surface {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.90);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
     }
@@ -57,9 +57,9 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">WorkCheck • Faculty &amp; Spatio-Temporal AI Console</h1>
-            <span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-900 text-indigo-200">Neural v4</span>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-900 text-indigo-200">Neural v4.2</span>
           </div>
-          <p class="text-xs text-slate-500">Spatio-Temporal Geo-Fence • Auto Roster • Stochastic Risk Scoring • Print/CSV</p>
+          <p class="text-xs text-slate-500">แยกเมนูชัดเจน: สร้างวิชา • กำหนดระยะวิทยาลัย • ตรวจสอบ • ปริ้น</p>
         </div>
       </div>
 
@@ -70,7 +70,7 @@
       </nav>
     </header>
 
-    <!-- Upgraded Faculty Authentication Gate -->
+    <!-- Faculty Authentication Gate -->
     <div id="loginCard" class="no-print max-w-4xl mx-auto glass-surface border border-white/90 rounded-[32px] shadow-neural overflow-hidden grid grid-cols-1 md:grid-cols-5">
       <div class="md:col-span-2 bg-gradient-to-br from-slate-950 via-indigo-950 to-violet-950 text-white p-7 flex flex-col justify-between space-y-6">
         <div class="space-y-3">
@@ -82,14 +82,15 @@
             คอนโซลอาจารย์ &amp; ระบบวิเคราะห์ความเสี่ยง AI
           </h2>
           <p class="text-xs text-slate-300 leading-relaxed">
-            ควบคุมขอบเขต Geo-Fence จัดการรายวิชาตามแผนก ตรวจสอบค่า Spatio-Temporal Risk Score และส่งออกรายงานการเข้าเรียน
+            แยกหมวดหมู่ชัดเจนทั้งการสร้างวิชา กำหนดระยะวิทยาลัย ตรวจสอบ Telemetry/Audit และปริ้นใบเช็คชื่อ
           </p>
         </div>
 
         <div class="space-y-2 text-[11px] font-mono text-indigo-200/90 border-t border-white/10 pt-4">
-          <div>● Haversine Spatial Verifier</div>
-          <div>● Temporal Drift &amp; Risk Engine</div>
-          <div>● Auto-Absent Period Resolver</div>
+          <div>● Menu 1: สร้างวิชา &amp; รายชื่อ</div>
+          <div>● Menu 2: กำหนดระยะวิทยาลัย</div>
+          <div>● Menu 3: ตรวจสอบ Telemetry &amp; Audit</div>
+          <div>● Menu 4: ปริ้น &amp; ส่งออก CSV</div>
         </div>
       </div>
 
@@ -97,7 +98,7 @@
         <div>
           <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Instructor Access</span>
           <h3 class="text-xl font-extrabold text-slate-900 mt-1">เข้าสู่ระบบอาจารย์ผู้สอน</h3>
-          <p class="text-xs text-slate-500 mt-1">กรอกรหัสผ่านอาจารย์เพื่อปลดล็อกแผงควบคุมและตารางข้อมูล</p>
+          <p class="text-xs text-slate-500 mt-1">กรอกรหัสผ่านอาจารย์เพื่อปลดล็อกเมนูควบคุมและรายงาน</p>
         </div>
 
         <div class="space-y-3">
@@ -113,17 +114,46 @@
 
     <!-- Main Faculty Dashboard -->
     <div id="dashboard" class="hidden space-y-6">
-      <!-- Quick Section Jump Strip (ทำให้เข้าถึงส่วนสุดท้ายและทุกส่วนได้ทันที) -->
-      <div class="no-print glass-surface border border-white/90 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-        <span class="text-slate-500">นำทางด่วน:</span>
-        <div class="flex flex-wrap gap-2">
-          <a href="#attendanceReportSection" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm transition">
-            ↓ ตารางเช็คชื่อ &amp; ปริ้น/CSV (ส่วนสุดท้าย)
-          </a>
-          <a href="#geoFenceSection" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">ตั้งค่าพิกัด</a>
-          <a href="#subjectRosterSection" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">รายวิชา &amp; รายชื่อ</a>
-          <a href="#auditLogSection" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">AI Audit Log</a>
+      <!-- Teacher Usage Guide -->
+      <details class="no-print glass-surface border border-indigo-200/80 rounded-3xl shadow-card p-5">
+        <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
+          <span>วิธีใช้งานหน้าอาจารย์ (คลิกเพื่อเปิด/พับคู่มือ 4 เมนูหลัก)</span>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">Guide</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs text-slate-600">
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/60">
+            <div class="font-extrabold text-indigo-700">1. สร้างวิชา</div>
+            <p class="mt-1 leading-relaxed">กรอกรหัส ชื่อ แผนก ห้อง และเวลาเรียน ระบบจะดึงรายชื่อนักศึกษาที่ตรงกันให้อัตโนมัติ หรืออัปโหลด CSV เพิ่มได้</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/60">
+            <div class="font-extrabold text-emerald-700">2. กำหนดระยะวิทยาลัย</div>
+            <p class="mt-1 leading-relaxed">ตั้งชื่อพื้นที่ พิกัด ละติจูด/ลองจิจูด และระยะรัศมีที่อนุญาต พร้อมเลือกว่าจะล็อกตอนล็อกอินหรือตอนเช็คชื่อ</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/60">
+            <div class="font-extrabold text-violet-700">3. ตรวจสอบ</div>
+            <p class="mt-1 leading-relaxed">ดูสรุปคะแนนความเสี่ยง AI เหตุผลรายบุคคล และประวัติ Audit Log การล็อกอินหรือการบล็อกนอกพื้นที่</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200/60">
+            <div class="font-extrabold text-amber-700">4. ปริ้น</div>
+            <p class="mt-1 leading-relaxed">เลือกวิชาและวันที่ กดโหลดข้อมูล/สรุปคาบ ปรับสถานะนักศึกษาได้ และกดดาวน์โหลด CSV หรือปริ้นใบเช็คชื่อทันที</p>
+          </div>
         </div>
+      </details>
+
+      <!-- Separated 4-Menu Navigation Tabs -->
+      <div class="no-print glass-surface border border-white/90 rounded-3xl shadow-card p-2.5 grid grid-cols-2 lg:grid-cols-4 gap-2 text-xs font-extrabold">
+        <button type="button" data-teacher-tab="create-subject" class="teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-indigo-600 text-white shadow-sm transition">
+          <span>1. สร้างวิชา</span>
+        </button>
+        <button type="button" data-teacher-tab="college-range" class="teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-100/80 text-slate-700 hover:bg-slate-200/80 transition">
+          <span>2. กำหนดระยะวิทยาลัย</span>
+        </button>
+        <button type="button" data-teacher-tab="inspect-telemetry" class="teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-100/80 text-slate-700 hover:bg-slate-200/80 transition">
+          <span>3. ตรวจสอบ</span>
+        </button>
+        <button type="button" data-teacher-tab="print-export" class="teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-100/80 text-slate-700 hover:bg-slate-200/80 transition">
+          <span>4. ปริ้น</span>
+        </button>
       </div>
 
       <!-- AI Telemetry Strip -->
@@ -148,11 +178,11 @@
         </div>
       </section>
 
-      <!-- Priority Highlight: Attendance Ledger, Print & CSV Moved to Prominent Position -->
-      <div id="attendanceReportSection" class="glass-surface border-2 border-indigo-200/90 rounded-[28px] shadow-neural p-6 space-y-5 print-box">
+      <!-- Priority Visible Attendance & Print Ledger (อยู่ด้านบนมองเห็นง่ายเสมอ) -->
+      <div id="printMenuSection" class="glass-surface border-2 border-indigo-200/90 rounded-[28px] shadow-neural p-6 space-y-5 print-box">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-indigo-600 text-white">
-            Live Attendance Ledger &amp; Export (ส่วนหลักท้ายระบบ)
+            เมนู 4: ปริ้นใบเช็คชื่อ &amp; ตรวจสอบรายการเข้าเรียน
           </span>
           <span id="ledgerBadge" class="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200/70">
             0 Records
@@ -215,51 +245,12 @@
         </div>
       </div>
 
-      <!-- Geo-Fence Settings -->
-      <section id="geoFenceSection" class="no-print glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-extrabold text-slate-900">1. ตั้งค่าระบบล็อกพิกัด (Geo-Fence Lock)</h2>
-            <p class="text-xs text-slate-500">
-              พิกัดอ้างอิง: <strong>Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</strong>
-            </p>
-          </div>
-          <button id="useCurrentLocBtn" type="button" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
-            ใช้พิกัดปัจจุบันของฉัน
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-          <input id="geoZoneName" type="text" placeholder="ชื่อสถานที่ล็อกพิกัด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white" />
-          <input id="geoLat" type="number" step="any" placeholder="ละติจูด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
-          <input id="geoLng" type="number" step="any" placeholder="ลองจิจูด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
-          <input id="geoRadius" type="number" min="1" step="1" placeholder="รัศมี (เมตร)" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-          <div class="flex flex-wrap gap-5 text-xs font-bold text-slate-700">
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="enforceLoginChk" type="checkbox" checked class="rounded text-indigo-600" />
-              <span>ล็อกพิกัดตอนล็อกอิน (อยู่นอกระยะล็อกอินไม่ได้)</span>
-            </label>
-            <label class="inline-flex items-center gap-2 cursor-pointer">
-              <input id="enforceCheckinChk" type="checkbox" checked class="rounded text-indigo-600" />
-              <span>ล็อกพิกัดตอนกดเช็คชื่อเข้าเรียน</span>
-            </label>
-          </div>
-
-          <button id="saveGeoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
-            บันทึกการล็อกพิกัด
-          </button>
-        </div>
-      </section>
-
-      <!-- Subject Builder & Roster Manager -->
-      <div id="subjectRosterSection" class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- Menu 1: สร้างวิชา & รายชื่อ -->
+      <div id="createSubjectSection" class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-extrabold text-slate-900">2. สร้างรายวิชา (ดึงรายชื่อตามแผนก/ห้องอัตโนมัติ)</h2>
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Auto Roster</span>
+            <h2 class="font-extrabold text-slate-900">เมนู 1: สร้างรายวิชา (ดึงรายชื่อตามแผนก/ห้องอัตโนมัติ)</h2>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Create Subject</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -292,7 +283,7 @@
 
         <div class="glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-extrabold text-slate-900">3. รายชื่อนักเรียนในวิชาที่เลือก</h2>
+            <h2 class="font-extrabold text-slate-900">รายชื่อนักเรียนในวิชาที่เลือก</h2>
             <span id="rosterTotalBadge" class="text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold">0 คน</span>
           </div>
           <p class="text-xs text-slate-500">ดึงรายชื่อจากนักเรียนที่ล็อกอินตามแผนกและระดับ/ห้องเรียนนี้ให้อัตโนมัติ พร้อมลบรายคนหรือเพิ่ม CSV เสริมได้</p>
@@ -313,15 +304,54 @@
         </div>
       </div>
 
-      <!-- AI Audit Log Feed -->
-      <section id="auditLogSection" class="no-print glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
+      <!-- Menu 2: กำหนดระยะวิทยาลัย -->
+      <section id="collegeRangeSection" class="no-print glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-slate-900">เมนู 2: กำหนดระยะวิทยาลัย (Geo-Fence Lock)</h2>
+            <p class="text-xs text-slate-500">
+              พิกัดอ้างอิง: <strong>Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</strong>
+            </p>
+          </div>
+          <button id="useCurrentLocBtn" type="button" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
+            ใช้พิกัดปัจจุบันของฉัน
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="geoZoneName" type="text" placeholder="ชื่อสถานที่ล็อกพิกัด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm bg-white" />
+          <input id="geoLat" type="number" step="any" placeholder="ละติจูด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
+          <input id="geoLng" type="number" step="any" placeholder="ลองจิจูด" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
+          <input id="geoRadius" type="number" min="1" step="1" placeholder="ระยะที่อนุญาต (เมตร)" class="border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-mono bg-white" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+          <div class="flex flex-wrap gap-5 text-xs font-bold text-slate-700">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="enforceLoginChk" type="checkbox" checked class="rounded text-indigo-600" />
+              <span>ล็อกพิกัดตอนล็อกอิน (อยู่นอกระยะล็อกอินไม่ได้)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="enforceCheckinChk" type="checkbox" checked class="rounded text-indigo-600" />
+              <span>ล็อกพิกัดตอนกดเช็คชื่อเข้าเรียน</span>
+            </label>
+          </div>
+
+          <button id="saveGeoBtn" type="button" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition">
+            บันทึกระยะวิทยาลัย
+          </button>
+        </div>
+      </section>
+
+      <!-- Menu 3: ตรวจสอบ Telemetry & Audit Log -->
+      <section id="inspectTelemetrySection" class="no-print glass-surface border border-white/90 rounded-[28px] shadow-card p-6 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <div>
-            <h2 class="font-extrabold text-slate-900">4. AI Audit &amp; Geo-Fence Security Feed</h2>
-            <p class="text-xs text-slate-500">บันทึกเหตุการณ์ล็อกอิน การบล็อกนอกพื้นที่ และการเช็คชื่อล่าสุด</p>
+            <h2 class="font-extrabold text-slate-900">เมนู 3: ตรวจสอบ AI Audit &amp; Geo-Fence Security Feed</h2>
+            <p class="text-xs text-slate-500">ตรวจสอบเหตุการณ์ล็อกอิน การบล็อกนอกพื้นที่ และการเช็คชื่อล่าสุด</p>
           </div>
           <button id="refreshAuditBtn" type="button" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
-            รีเฟรช Audit Log
+            รีเฟรชการตรวจสอบ
           </button>
         </div>
         <div id="auditLogList" class="max-h-60 overflow-y-auto space-y-2 text-xs">
@@ -373,6 +403,28 @@
       if (n >= 1000) return `${(n / 1000).toFixed(2)} กม.`;
       return `${n} ม.`;
     }
+
+    function applyTeacherTab(tabKey) {
+      document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+        const active = btn.dataset.teacherTab === tabKey;
+        btn.className = active
+          ? 'teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-indigo-600 text-white shadow-sm transition'
+          : 'teacher-tab-btn flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-slate-100/80 text-slate-700 hover:bg-slate-200/80 transition';
+      });
+
+      const targetMap = {
+        'create-subject': 'createSubjectSection',
+        'college-range': 'collegeRangeSection',
+        'inspect-telemetry': 'inspectTelemetrySection',
+        'print-export': 'printMenuSection',
+      };
+      const el = document.getElementById(targetMap[tabKey]);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.querySelectorAll('.teacher-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyTeacherTab(btn.dataset.teacherTab));
+    });
 
     loginBtn.addEventListener('click', async () => {
       teacherPassword = passwordInput.value.trim();
@@ -434,7 +486,7 @@
       });
       const data = await res.json();
       if (!res.ok) return alert(data.error || 'บันทึกการล็อกพิกัดไม่สำเร็จ');
-      alert('บันทึกการตั้งค่าระบบล็อกพิกัดเรียบร้อยแล้ว');
+      alert('บันทึกระยะวิทยาลัยเรียบร้อยแล้ว');
       await loadAuditLogs();
     });
 

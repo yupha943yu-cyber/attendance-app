@@ -1,12 +1,11 @@
 /**
- * WorkCheck Backend Server v4.0
+ * WorkCheck Backend Server v4.2
  * Target Location: Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000
- * Default Strict Geo-Fence Radius: 7 meters
  * Features:
- *  - Strict 7m Haversine Geo-Fence on Login & Check-In
- *  - AI Telemetry Risk Engine, Trust Score & Audit Trail
+ *  - Strict Geo-Fence Validation on Login & Check-In
+ *  - Spatio-Temporal AI Telemetry & Risk Scoring Engine
  *  - Auto-Roster Sync by Department & Class/Level
- *  - Automatic Absent Marking After Class End Time
+ *  - Automatic Absent Marking When Class Period Ends
  *  - Full REST API for Student, Parent & Teacher Portals
  */
 
@@ -35,8 +34,8 @@ const DEFAULT_GEO_CONFIG = Object.freeze({
   ).trim(),
   latitude: Number(process.env.GEO_LAT || 13.3616),
   longitude: Number(process.env.GEO_LNG || 100.9852),
-  radius_meters: Number(process.env.GEO_RADIUS_METERS || 7),
-  max_accuracy_meters: Number(process.env.GEO_MAX_ACCURACY_METERS || 25),
+  radius_meters: Number(process.env.GEO_RADIUS_METERS || 7000),
+  max_accuracy_meters: Number(process.env.GEO_MAX_ACCURACY_METERS || 100),
   enforce_login: process.env.GEO_ENFORCE_LOGIN !== 'false',
   enforce_checkin: process.env.GEO_ENFORCE_CHECKIN !== 'false',
   ai_anomaly_threshold: Number(process.env.AI_ANOMALY_THRESHOLD || 50),
@@ -90,6 +89,15 @@ function toFiniteNumber(val) {
   return Number.isFinite(num) ? num : null;
 }
 
+function formatDistanceText(meters) {
+  if (meters === null || meters === undefined || !Number.isFinite(Number(meters))) {
+    return 'ไม่ทราบระยะ';
+  }
+  const m = Number(meters);
+  if (m >= 1000) return `${(m / 1000).toFixed(2)} กม. (${m} ม.)`;
+  return `${m} ม.`;
+}
+
 function matchesSubjectLevel(student, subject) {
   const subDept = normalizeText(subject?.department);
   const subClass = normalizeText(subject?.class_name);
@@ -107,7 +115,7 @@ function matchesSubjectLevel(student, subject) {
 }
 
 /**
- * Haversine distance formula in meters (with sub-meter precision before rounding)
+ * Haversine distance formula in meters
  */
 function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
@@ -124,7 +132,7 @@ function calculateDistanceMeters(lat1, lon1, lat2, lon2) {
 }
 
 // ---------------------------------------------------------------------------
-// Geo-Fence Loader & Enforcer (Strict 7m Default)
+// Geo-Fence Loader & Enforcer
 // ---------------------------------------------------------------------------
 
 async function getGeoFenceConfig() {
@@ -193,7 +201,7 @@ function validateGeoFence(latInput, lngInput, accuracyInput, config, enforce, ra
       activeRadius,
       config,
       reason: 'missing_coordinates',
-      error: `ต้องเปิดใช้งาน GPS และอนุญาตตำแหน่งที่ตั้งภายในรัศมี ${activeRadius} เมตร ของ "${config.zone_name}" จึงจะเข้าใช้งานได้`,
+      error: `ต้องเปิดใช้งาน GPS และอนุญาตตำแหน่งที่ตั้งภายในระยะที่กำหนด (${formatDistanceText(activeRadius)}) ของ "${config.zone_name}" จึงจะเข้าใช้งานได้`,
     };
   }
 
@@ -205,7 +213,7 @@ function validateGeoFence(latInput, lngInput, accuracyInput, config, enforce, ra
       activeRadius,
       config,
       reason: 'outside_radius',
-      error: `อยู่นอกพื้นที่ล็อกพิกัดของ ${config.zone_name} (ห่าง ${distanceMeters} เมตร จากจุดศูนย์กลาง กำหนดไว้ไม่เกิน ${activeRadius} เมตร) จึงไม่สามารถเข้าใช้งานได้`,
+      error: `อยู่นอกพื้นที่ล็อกพิกัดของ ${config.zone_name} (ห่าง ${formatDistanceText(distanceMeters)} จากจุดศูนย์กลาง เกณฑ์ที่กำหนด ${formatDistanceText(activeRadius)}) จึงไม่สามารถเข้าใช้งานได้`,
     };
   }
 
@@ -250,24 +258,24 @@ function evaluateAiTelemetry({
 }) {
   let score = 0;
   const factors = [];
-  const limitRadius = Number(radiusMeters || 7);
+  const limitRadius = Number(radiusMeters || 7000);
 
   if (distanceMeters === null || distanceMeters === undefined) {
     score += 35;
     factors.push('ไม่พบระยะห่างพิกัด GPS');
   } else if (distanceMeters > limitRadius) {
     score += 55;
-    factors.push(`เกินรัศมีล็อกพิกัด (${distanceMeters}m > ${limitRadius}m)`);
-  } else if (distanceMeters > Math.max(3, limitRadius * 0.7)) {
+    factors.push(`เกินระยะที่กำหนด (${formatDistanceText(distanceMeters)})`);
+  } else if (distanceMeters > Math.max(10, limitRadius * 0.8)) {
     score += 18;
-    factors.push(`อยู่ใกล้ขอบเขตล็อกพิกัด (${distanceMeters}m / ${limitRadius}m)`);
+    factors.push(`ใกล้ขอบเขตพื้นที่ (${formatDistanceText(distanceMeters)})`);
   } else {
-    factors.push(`อยู่ในโซน ${limitRadius}m (${distanceMeters}m)`);
+    factors.push(`อยู่ในโซน (${formatDistanceText(distanceMeters)})`);
   }
 
-  if (accuracyMeters !== null && accuracyMeters !== undefined && Number(accuracyMeters) > 35) {
+  if (accuracyMeters !== null && accuracyMeters !== undefined && Number(accuracyMeters) > 120) {
     score += 15;
-    factors.push(`ความคลาดเคลื่อน GPS ±${Math.round(Number(accuracyMeters))}m`);
+    factors.push(`ความคลาดเคลื่อน GPS ±${Math.round(Number(accuracyMeters))} ม.`);
   }
 
   if (status === 'มาสาย') {
@@ -284,11 +292,9 @@ function evaluateAiTelemetry({
   if (subject && subject.start_time && timeStr) {
     const nowMin = toMinutes(timeStr);
     const startMin = toMinutes(subject.start_time);
-    if (nowMin !== null && startMin !== null) {
-      if (nowMin < startMin - 30) {
-        score += 15;
-        factors.push('เช็คชื่อก่อนเริ่มคาบนานผิดปกติ');
-      }
+    if (nowMin !== null && startMin !== null && nowMin < startMin - 30) {
+      score += 15;
+      factors.push('เช็คชื่อก่อนเริ่มคาบนานผิดปกติ');
     }
   }
 
@@ -432,7 +438,7 @@ app.put('/api/geo-fence', async (req, res) => {
   const enforceCheckin = Boolean(req.body?.enforce_checkin);
 
   if (latitude === null || longitude === null || radiusMeters === null || radiusMeters < 1) {
-    return res.status(400).json({ error: 'กรุณาระบุละติจูด ลองจิจูด และรัศมี (อย่างน้อย 1 เมตร) ให้ถูกต้อง' });
+    return res.status(400).json({ error: 'กรุณาระบุละติจูด ลองจิจูด และรัศมีที่ถูกต้อง' });
   }
 
   const row = {
@@ -460,7 +466,7 @@ app.put('/api/geo-fence', async (req, res) => {
     distanceM: 0,
     radiusM: radiusMeters,
     riskScore: 0,
-    detail: `อัปเดตจุดล็อกพิกัด "${zoneName}" (${latitude}, ${longitude}) รัศมี ${radiusMeters}m`,
+    detail: `อัปเดตจุดล็อกพิกัด "${zoneName}" (${latitude}, ${longitude}) เกณฑ์ ${formatDistanceText(radiusMeters)}`,
   });
 
   res.json({ success: true, config: data?.[0] || row });
@@ -490,7 +496,7 @@ app.post('/api/student/login', async (req, res) => {
       distanceM: geoCheck.distanceMeters,
       radiusM: geoCheck.activeRadius,
       riskScore: 75,
-      detail: `${fullName} (${department} ${className}) พยายามล็อกอินนอกระยะ ${geoCheck.distanceMeters ?? 'N/A'}m / ${geoCheck.activeRadius}m`,
+      detail: `${fullName} (${department} ${className}) พยายามล็อกอินนอกพื้นที่ (${formatDistanceText(geoCheck.distanceMeters)} / เกณฑ์ ${formatDistanceText(geoCheck.activeRadius)})`,
     });
 
     return res.status(403).json({
@@ -555,7 +561,7 @@ app.post('/api/student/login', async (req, res) => {
     distanceM: geoCheck.distanceMeters,
     radiusM: geoCheck.activeRadius,
     riskScore: 100 - trustScore,
-    detail: `${fullName} ล็อกอินสำเร็จ (ระยะ ${geoCheck.distanceMeters}m / ${geoCheck.activeRadius}m) จับคู่ ${matchedSubjects.length} รายวิชา`,
+    detail: `${fullName} ล็อกอินสำเร็จ (ระยะ ${formatDistanceText(geoCheck.distanceMeters)}) จับคู่ ${matchedSubjects.length} รายวิชา`,
   });
 
   res.json({
@@ -788,7 +794,7 @@ app.post('/api/attendance', async (req, res) => {
       distanceM: geoCheck.distanceMeters,
       radiusM: geoCheck.activeRadius,
       riskScore: 80,
-      detail: `${body.full_name || ''} พยายามเช็คชื่อนอกระยะ ${geoCheck.distanceMeters ?? 'N/A'}m / ${geoCheck.activeRadius}m`,
+      detail: `${body.full_name || ''} พยายามเช็คชื่อนอกพื้นที่ (${formatDistanceText(geoCheck.distanceMeters)} / เกณฑ์ ${formatDistanceText(geoCheck.activeRadius)})`,
     });
 
     return res.status(403).json({
@@ -874,7 +880,7 @@ app.post('/api/attendance', async (req, res) => {
     distanceM: geoCheck.distanceMeters,
     radiusM: geoCheck.activeRadius,
     riskScore: ai.ai_risk_score,
-    detail: `${fullName} เช็คชื่อสถานะ "${status}" (ระยะ ${geoCheck.distanceMeters}m / ${geoCheck.activeRadius}m, AI Risk ${ai.ai_risk_score})`,
+    detail: `${fullName} เช็คชื่อสถานะ "${status}" (ระยะ ${formatDistanceText(geoCheck.distanceMeters)}, AI Risk ${ai.ai_risk_score})`,
   });
 
   res.json({ success: true, data: data[0] });
@@ -963,6 +969,6 @@ app.get('/api/ai/telemetry', async (req, res) => {
 
 app.listen(PORT, () => {
   console.log(
-    `WorkCheck v4.0 running on port ${PORT} | Target: ${DEFAULT_GEO_CONFIG.zone_name} | Strict Radius: ${DEFAULT_GEO_CONFIG.radius_meters}m`
+    `WorkCheck v4.2 running on port ${PORT} | Target: ${DEFAULT_GEO_CONFIG.zone_name}`
   );
 });
