@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkCheck • วิทยาลัยอาชีวศึกษาชลบุรี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'sans-serif'] },
+          boxShadow: {
+            aurora: '0 34px 85px -18px rgba(15, 23, 42, 0.18)',
+            card: '0 18px 42px -12px rgba(15, 23, 42, 0.09)',
+            neon: '0 16px 38px -6px rgba(99, 102, 241, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f4f6fb;
+      background-image:
+        radial-gradient(at 10% 8%, rgba(99, 102, 241, 0.18) 0px, transparent 48%),
+        radial-gradient(at 90% 10%, rgba(185, 28, 28, 0.12) 0px, transparent 48%),
+        radial-gradient(at 80% 88%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
+        radial-gradient(at 18% 92%, rgba(217, 119, 6, 0.11) 0px, transparent 50%);
+    }
+    .grid-veil {
+      background-image:
+        linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .glass-hub {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col justify-between relative overflow-x-hidden grid-veil">
+  <div class="pointer-events-none fixed -top-44 -left-44 w-[32rem] h-[32rem] rounded-full bg-indigo-400/20 blur-3xl"></div>
+  <div class="pointer-events-none fixed top-1/3 -right-40 w-[28rem] h-[28rem] rounded-full bg-rose-400/15 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-44 left-1/4 w-[30rem] h-[30rem] rounded-full bg-emerald-400/15 blur-3xl"></div>
+
+  <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
+    <div class="glass-hub border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-card px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <img src="/assets/college-emblem.png" onerror="this.src='image_88ed5d.jpg'" alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี" class="w-12 h-12 rounded-full object-cover ring-2 ring-amber-400/70 shadow-md bg-white shrink-0" />
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-950 tracking-tight text-base sm:text-lg">WorkCheck</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-950 text-amber-300">
+              วิทยาลัยอาชีวศึกษาชลบุรี
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 truncate max-w-[260px] sm:max-w-md">
+            Chonburi Vocational College • 388 หมู่ 5 ต.บ้านสวน อ.เมืองชลบุรี จ.ชลบุรี 20000
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-400/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>Geo-Fence Shield</span>
+        </span>
+        <span id="liveClock" class="hidden md:inline-block px-3.5 py-1.5 rounded-full bg-slate-950 text-slate-100 font-mono text-[11px] shadow-sm"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <section class="glass-hub border border-white/95 ring-1 ring-slate-900/5 rounded-[40px] shadow-aurora p-6 sm:p-10 md:p-12 space-y-10">
+      <div class="text-center max-w-3xl mx-auto space-y-4 flex flex-col items-center">
+        <div class="relative p-1.5 rounded-full bg-gradient-to-tr from-amber-400 via-rose-600 to-indigo-600 shadow-xl">
+          <img src="/assets/college-emblem.png" onerror="this.src='image_88ed5d.jpg'" alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover bg-white ring-4 ring-white" />
+        </div>
+
+        <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 via-amber-50/70 to-emerald-50 border border-indigo-200/80 text-indigo-900 text-xs font-bold shadow-2xs">
+          <span>Geo-Fence Perimeter</span>
+          <span class="text-indigo-300">•</span>
+          <span>Spatio-Temporal AI</span>
+          <span class="text-indigo-300">•</span>
+          <span>Auto Dept Roster</span>
+          <span class="text-indigo-300">•</span>
+          <span>Watermark Camera</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.15]">
+          WorkCheck <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-rose-600 bg-clip-text text-transparent">Smart Campus</span>
+        </h1>
+
+        <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-3 bg-slate-950 text-slate-100 rounded-2xl px-4 py-2.5 text-xs font-mono shadow-md border border-white/10">
+          <span class="text-amber-300 font-bold">● วิทยาลัยอาชีวศึกษาชลบุรี</span>
+          <span>388 หมู่ 5 Ban Suan, Chon Buri 20000</span>
+          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/25 text-indigo-200 border border-indigo-400/20">GEO-FENCE</span>
+        </div>
+      </div>
+
+      <!-- 3 Portal Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="/student.html" class="group relative rounded-[30px] bg-gradient-to-br from-indigo-500/[0.09] via-white/90 to-white border border-indigo-200/80 hover:border-indigo-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-700 border border-indigo-200/70">Geo-Lock</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-indigo-700 transition">นักศึกษา</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ตรวจสอบระยะจากจุดล็อกก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง ดึงรายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-600 pt-3.5 border-t border-indigo-100/80">
+            <span>เข้าสู่พอร์ทัลนักศึกษา</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+          </div>
+        </a>
+
+        <a href="/parent.html" class="group relative rounded-[30px] bg-gradient-to-br from-emerald-500/[0.09] via-white/90 to-white border border-emerald-200/80 hover:border-emerald-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-600/10 text-emerald-700 border border-emerald-200/70">Live History</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-emerald-700 transition">ผู้ปกครอง</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                ติดตามประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างจากจุดศูนย์กลาง และสรุปสถิติมาเรียน/มาสาย/ลา/ขาดเรียน
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-600 pt-3.5 border-t border-emerald-100/80">
+            <span>เข้าสู่พอร์ทัลผู้ปกครอง</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+          </div>
+        </a>
+
+        <a href="/teacher.html" class="group relative rounded-[30px] bg-gradient-to-br from-slate-900/[0.06] via-white/90 to-white border border-slate-200 hover:border-slate-600 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-slate-950 via-indigo-900 to-violet-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-900/10 text-slate-800 border border-slate-300/70">Multi-View</span>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-slate-700 transition">อาจารย์ผู้สอน</h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                กดปุ่มแยกหน้าเฉพาะชัดเจน: สร้างวิชา กำหนดระยะวิทยาลัย ตรวจสอบ และปริ้น พร้อม AI Telemetry และ Audit Log
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs font-extrabold text-slate-900 pt-3.5 border-t border-slate-200/80">
+            <span>เข้าสู่แดชบอร์ดอาจารย์</span>
+            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- User Manual Across All Pages (ไม่มีตัวเลขหน้าหัวข้อ) -->
+      <section class="rounded-[32px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-8 space-y-5 shadow-aurora border border-white/10">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div class="flex items-center gap-3.5">
+            <img src="/assets/college-emblem.png" onerror="this.src='image_88ed5d.jpg'" alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-400/70 bg-white shrink-0" />
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+                System User Manual
+              </span>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">คู่มือวิธีใช้งานระบบ WorkCheck แต่ละหน้า</h2>
+            </div>
+          </div>
+          <span class="text-xs text-amber-300 font-semibold px-3 py-1 rounded-full bg-white/10 border border-white/15">
+            Portals Guide
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
+            <div class="font-extrabold text-indigo-300 text-sm">หน้าแรก (Hub)</div>
+            <p class="text-slate-300 leading-relaxed">
+              เลือกบทบาทผู้ใช้งาน (นักศึกษา / ผู้ปกครอง / อาจารย์ผู้สอน) ตรวจสอบสถานะการล็อกพิกัดและดูคู่มือภาพรวมของระบบ
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
+            <div class="font-extrabold text-violet-300 text-sm">หน้านักศึกษา</div>
+            <p class="text-slate-300 leading-relaxed">
+              อนุญาต GPS แล้วกรอกรหัส ชื่อ แผนก ห้อง เพื่อล็อกอิน (ระบบจับคู่รายชื่อเข้าคาบให้อัตโนมัติ) จากนั้นเลือกรายวิชา ถ่ายภาพประทับลายน้ำ และกดบันทึก
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
+            <div class="font-extrabold text-emerald-300 text-sm">หน้าผู้ปกครอง</div>
+            <p class="text-slate-300 leading-relaxed">
+              เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่ สามารถกดปุ่มสถานะเพื่อกรอง และคลิกดูภาพยืนยันตัวตนขยายใหญ่ได้ทันที
+            </p>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
+            <div class="font-extrabold text-amber-300 text-sm">หน้าอาจารย์</div>
+            <p class="text-slate-300 leading-relaxed">
+              กรอกรหัสผ่านอาจารย์แล้วกดปุ่มแยกหน้าเฉพาะ: <strong>สร้างวิชา</strong>, <strong>กำหนดระยะวิทยาลัย</strong>, <strong>ตรวจสอบ</strong> และ <strong>ปริ้น</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-500">
+    WorkCheck • วิทยาลัยอาชีวศึกษาชลบุรี (Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000)
+  </footer>
+
+  <script>
+    const clockEl = document.getElementById('liveClock');
+    function updateClock() {
+      const now = new Date();
+      clockEl.textContent = now.toLocaleString('th-TH', {
+        timeZone: 'Asia/Bangkok',
+        dateStyle: 'medium',
+        timeStyle: 'medium',
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
