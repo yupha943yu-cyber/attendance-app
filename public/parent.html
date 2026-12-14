@@ -14,67 +14,55 @@
         extend: {
           fontFamily: { sans: ['Prompt', 'sans-serif'] },
           boxShadow: {
-            obsidian: '0 28px 65px -16px rgba(15, 23, 42, 0.14)',
-            card: '0 14px 32px -10px rgba(16, 185, 129, 0.10)',
-            float: '0 20px 45px -12px rgba(15, 23, 42, 0.18)',
-          },
-          animation: {
-            'drift': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            obsidian: '0 30px 70px -18px rgba(15, 23, 42, 0.16)',
+            card: '0 16px 36px -12px rgba(16, 185, 129, 0.12)',
+            float: '0 22px 48px -12px rgba(15, 23, 42, 0.22)',
           },
         },
       },
     };
   </script>
   <style>
-    .guardian-mesh {
+    body {
+      background-color: #f4f8f7;
       background-image:
-        radial-gradient(at 12% 15%, rgba(16, 185, 129, 0.14) 0px, transparent 52%),
-        radial-gradient(at 88% 12%, rgba(99, 102, 241, 0.13) 0px, transparent 50%),
-        radial-gradient(at 50% 92%, rgba(20, 184, 166, 0.11) 0px, transparent 55%);
+        radial-gradient(at 10% 12%, rgba(16, 185, 129, 0.16) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.14) 0px, transparent 50%),
+        radial-gradient(at 50% 95%, rgba(20, 184, 166, 0.14) 0px, transparent 55%);
     }
     .glass-panel {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
     }
-    .custom-scroll::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.35);
-      border-radius: 9999px;
-    }
   </style>
 </head>
-<body class="min-h-screen bg-slate-50 guardian-mesh text-slate-800 py-6 px-4 sm:py-10 relative overflow-x-hidden">
-  <div class="pointer-events-none fixed -top-40 -left-40 w-[28rem] h-[28rem] rounded-full bg-emerald-400/15 blur-3xl animate-drift"></div>
-  <div class="pointer-events-none fixed top-1/2 -right-36 w-96 h-96 rounded-full bg-indigo-400/15 blur-3xl"></div>
-  <div class="pointer-events-none fixed -bottom-40 left-1/3 w-[26rem] h-[26rem] rounded-full bg-teal-300/15 blur-3xl"></div>
+<body class="min-h-screen text-slate-800 py-6 px-4 sm:py-10 relative overflow-x-hidden">
+  <div class="pointer-events-none fixed -top-40 -left-40 w-[28rem] h-[28rem] rounded-full bg-emerald-400/15 blur-3xl"></div>
+  <div class="pointer-events-none fixed -bottom-40 -right-40 w-[28rem] h-[28rem] rounded-full bg-indigo-400/15 blur-3xl"></div>
 
   <div class="max-w-6xl mx-auto space-y-6 relative z-10">
-    <header class="glass-panel border border-white/90 rounded-3xl shadow-card px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <header class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-card px-6 py-4 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
         <a href="/" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm hover:scale-105 transition-transform">
           P
         </a>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">WorkCheck • Guardian Telemetry Portal</h1>
-            <span class="hidden sm:inline-block text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Parent Sync</span>
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950">WorkCheck • Guardian Telemetry Portal</h1>
+            <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">Parent Sync</span>
           </div>
           <p class="text-xs text-slate-500">ระบบติดตามสถานะการเข้าเรียน ระยะห่างพิกัด และไทม์ไลน์ย้อนหลังแบบเรียลไทม์</p>
         </div>
       </div>
 
       <nav class="flex items-center gap-2 text-xs font-bold">
-        <a href="/" class="px-3.5 py-2 rounded-2xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">หน้าแรก</a>
+        <a href="/" class="px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/80 transition">หน้าแรก</a>
         <a href="/student.html" class="px-4 py-2 rounded-2xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200/60 transition">หน้านักเรียน</a>
-        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-900 text-white hover:bg-slate-800 shadow-sm transition">อาจารย์</a>
+        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-950 text-white hover:bg-slate-800 shadow-sm transition">อาจารย์</a>
       </nav>
     </header>
 
-    <!-- Parent Usage Guide -->
     <details class="glass-panel border border-emerald-200/80 rounded-3xl shadow-card p-5">
       <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-emerald-950">
         <span>วิธีใช้งานหน้าผู้ปกครอง (คลิกเพื่อเปิด/พับคู่มือ)</span>
@@ -87,9 +75,9 @@
       </ul>
     </details>
 
-    <section id="studentSpotlight" class="hidden bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white rounded-[28px] shadow-obsidian p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 border border-white/10">
+    <section id="studentSpotlight" class="hidden bg-gradient-to-r from-slate-950 via-emerald-950 to-slate-900 text-white rounded-[30px] shadow-obsidian p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 border border-white/10">
       <div class="space-y-1">
-        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
+        <div class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-400/30">
           <span>●</span>
           <span>Guardian Longitudinal Profile</span>
         </div>
@@ -108,11 +96,11 @@
       </div>
     </section>
 
-    <section class="glass-panel border border-white/90 rounded-[28px] shadow-obsidian p-6 sm:p-7 space-y-5">
+    <section class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[30px] shadow-obsidian p-6 sm:p-7 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Query Matrix</span>
-          <h2 class="text-lg font-extrabold text-slate-900">ค้นหาและกรองประวัติการเข้าเรียน</h2>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Query Matrix</span>
+          <h2 class="text-lg font-extrabold text-slate-950">ค้นหาและกรองประวัติการเข้าเรียน</h2>
         </div>
         <div class="flex items-center gap-2">
           <button id="quickTodayBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/70 transition">
@@ -127,19 +115,19 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1.5">1. ห้องเรียน / ระดับชั้น</label>
-          <select id="classSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="classSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
             <option value="">-- ทุกห้องเรียน --</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1.5">2. รายวิชา</label>
-          <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
             <option value="">-- ทุกวิชา --</option>
           </select>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-600 mb-1.5">3. เลือกรายชื่อนักเรียน</label>
-          <select id="studentSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/80 focus:bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
+          <select id="studentSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-emerald-500/30 outline-none transition">
             <option value="">-- เลือกนักเรียนจากรายชื่อ --</option>
           </select>
         </div>
@@ -161,7 +149,7 @@
 
       <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 text-xs font-bold">
         <span class="text-slate-500 mr-1">กรองสถานะ:</span>
-        <button type="button" data-status-pill="" class="status-pill px-3.5 py-1.5 rounded-full bg-slate-900 text-white transition">ทั้งหมด</button>
+        <button type="button" data-status-pill="" class="status-pill px-3.5 py-1.5 rounded-full bg-slate-950 text-white transition">ทั้งหมด</button>
         <button type="button" data-status-pill="มาเรียน" class="status-pill px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200/70 transition">มาเรียน</button>
         <button type="button" data-status-pill="มาสาย" class="status-pill px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200/70 transition">มาสาย</button>
         <button type="button" data-status-pill="ลาป่วย" class="status-pill px-3.5 py-1.5 rounded-full bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200/70 transition">ลาป่วย</button>
@@ -171,9 +159,9 @@
     </section>
 
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
-      <div class="glass-panel border border-white/90 rounded-2xl p-4 shadow-sm">
+      <div class="glass-panel border border-white/95 rounded-2xl p-4 shadow-sm">
         <div class="text-xs font-semibold text-slate-500">ทั้งหมด</div>
-        <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1 font-mono">0</div>
+        <div id="statTotal" class="text-2xl font-extrabold text-slate-950 mt-1 font-mono">0</div>
       </div>
       <div class="glass-panel border border-emerald-200/80 rounded-2xl p-4 shadow-sm">
         <div class="text-xs font-semibold text-emerald-700">มาเรียน</div>
@@ -196,17 +184,17 @@
       </div>
     </section>
 
-    <section class="glass-panel border border-white/90 rounded-[28px] shadow-obsidian p-6 space-y-4">
+    <section class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[30px] shadow-obsidian p-6 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
         <div>
-          <h2 class="font-extrabold text-slate-900">ไทม์ไลน์ประวัติการเข้าเรียนย้อนหลัง</h2>
+          <h2 class="font-extrabold text-slate-950">ไทม์ไลน์ประวัติการเข้าเรียนย้อนหลัง</h2>
           <p class="text-xs text-slate-500">แสดงภาพยืนยันตัวตน รายวิชา วัน-เวลา สถานะ และระยะห่างพิกัด</p>
         </div>
         <span id="resultCount" class="text-xs px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-bold">0 รายการ</span>
       </div>
 
-      <div id="historyList" class="space-y-3 max-h-[640px] overflow-y-auto pr-1 custom-scroll">
-        <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-center py-12 px-4 space-y-2">
+      <div id="historyList" class="space-y-3 max-h-[640px] overflow-y-auto pr-1">
+        <div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 text-center py-12 px-4 space-y-2">
           <div class="text-sm font-bold text-slate-600">พร้อมตรวจสอบข้อมูลการเข้าเรียน</div>
           <p class="text-xs text-slate-400">เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียน แล้วกด "ค้นหาประวัติ"</p>
         </div>
@@ -218,7 +206,7 @@
     <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-float border border-slate-200 space-y-4 p-5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 id="modalTitle" class="font-extrabold text-slate-900 text-sm">ภาพยืนยันตัวตน</h3>
+          <h3 id="modalTitle" class="font-extrabold text-slate-950 text-sm">ภาพยืนยันตัวตน</h3>
           <p id="modalSubtitle" class="text-xs text-slate-500 font-mono mt-0.5">-</p>
         </div>
         <button id="closeModalBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
@@ -319,7 +307,7 @@
       historyList.innerHTML = rows
         .map(
           (r, idx) => `
-          <div class="border border-slate-200/80 bg-white/90 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 hover:shadow-md hover:border-emerald-200 transition">
+          <div class="border border-slate-200/80 bg-white/95 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 hover:shadow-md hover:border-emerald-200 transition">
             <div class="flex items-center gap-4 min-w-0">
               ${
                 r.photo
@@ -327,7 +315,7 @@
                   : `<div class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[11px] font-medium text-slate-400 shrink-0">ไม่มีภาพ</div>`
               }
               <div class="min-w-0">
-                <div class="font-extrabold text-slate-900 truncate">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
+                <div class="font-extrabold text-slate-950 truncate">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
                 <div class="text-xs text-slate-600 mt-0.5 truncate">${r.department ? `แผนก: <strong>${r.department}</strong> • ` : ''}ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
                 <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono">
                   <span>วันที่ ${r.date || '-'}</span>
@@ -420,9 +408,9 @@
       pill.addEventListener('click', () => {
         activeStatusFilter = pill.dataset.statusPill || '';
         document.querySelectorAll('.status-pill').forEach((p) => {
-          p.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900');
+          p.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-950');
         });
-        pill.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
+        pill.classList.add('ring-2', 'ring-offset-1', 'ring-slate-950');
         renderFilteredRows();
       });
     });
@@ -441,7 +429,7 @@
       allFetchedRows = [];
       updateStats([]);
       resultCount.textContent = '0 รายการ';
-      historyList.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 text-center py-12 px-4 space-y-2"><div class="text-sm font-bold text-slate-600">พร้อมตรวจสอบข้อมูลการเข้าเรียน</div><p class="text-xs text-slate-400">เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียน แล้วกด "ค้นหาประวัติ"</p></div>';
+      historyList.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 text-center py-12 px-4 space-y-2"><div class="text-sm font-bold text-slate-600">พร้อมตรวจสอบข้อมูลการเข้าเรียน</div><p class="text-xs text-slate-400">เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียน แล้วกด "ค้นหาประวัติ"</p></div>';
     });
 
     document.getElementById('closeModalBtn').addEventListener('click', () => {
@@ -473,4 +461,4 @@
     initFilters();
   </script>
 </body>
-</html> 
+</html>
