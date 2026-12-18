@@ -226,7 +226,7 @@
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                  Pocket Flipbook Manual v2
+                  Pocket Flipbook Manual v2.1
                 </span>
                 <span class="text-[11px] text-slate-400 hidden sm:inline">ใช้ปุ่ม ← / → บนคีย์บอร์ดพลิกหน้าได้</span>
               </div>
@@ -238,10 +238,11 @@
             <button id="hubPrevBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold transition">← ก่อนหน้า</button>
             <span id="hubPageCounter" class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/10 font-mono text-amber-300">หน้า 1 / 4</span>
             <button id="hubNextBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">ถัดไป →</button>
+            <button id="hubToggleBookBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold transition">ย่อ/ขยาย</button>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="hubBookControls" class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-2 text-xs font-bold">
             <button type="button" data-hub-tab="0" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition">01 หน้าแรก</button>
             <button type="button" data-hub-tab="1" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">02 นักศึกษา</button>
@@ -251,7 +252,7 @@
           <div id="hubProgressDots" class="flex items-center gap-1.5"></div>
         </div>
 
-        <div class="book-spread relative rounded-[28px] text-slate-900 border border-amber-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+        <div id="hubBookSpread" class="book-spread relative rounded-[28px] text-slate-900 border border-amber-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-2">
           <div class="book-spine hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 z-10"></div>
           <div id="hubBookLeft" class="p-6 sm:p-8 space-y-4 border-b md:border-b-0 md:border-r border-amber-900/10 book-page-turn"></div>
           <div id="hubBookRight" class="p-6 sm:p-8 flex flex-col justify-between space-y-4 book-page-turn"></div>
@@ -267,6 +268,7 @@
   <script>
     const clockEl = document.getElementById('liveClock');
     function updateClock() {
+      if (!clockEl) return;
       const now = new Date();
       clockEl.textContent = now.toLocaleString('th-TH', {
         timeZone: 'Asia/Bangkok',
@@ -414,10 +416,12 @@
     const hubBookRight = document.getElementById('hubBookRight');
     const hubPageCounter = document.getElementById('hubPageCounter');
     const hubProgressDots = document.getElementById('hubProgressDots');
+    const hubBookSpread = document.getElementById('hubBookSpread');
+    const hubBookControls = document.getElementById('hubBookControls');
 
     function renderHubBook() {
       const p = HUB_BOOK_PAGES[hubPageIdx];
-      hubPageCounter.textContent = `หน้า ${hubPageIdx + 1} / ${HUB_BOOK_PAGES.length}`;
+      if (hubPageCounter) hubPageCounter.textContent = `หน้า ${hubPageIdx + 1} / ${HUB_BOOK_PAGES.length}`;
 
       document.querySelectorAll('.hub-tab-btn').forEach((btn, i) => {
         btn.className =
@@ -426,16 +430,18 @@
             : 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition';
       });
 
-      hubProgressDots.innerHTML = HUB_BOOK_PAGES.map((_, i) =>
-        `<button type="button" data-dot="${i}" class="h-2 rounded-full transition-all ${i === hubPageIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/25 hover:bg-white/50'}" aria-label="ไปหน้า ${i + 1}"></button>`
-      ).join('');
+      if (hubProgressDots) {
+        hubProgressDots.innerHTML = HUB_BOOK_PAGES.map((_, i) =>
+          `<button type="button" data-dot="${i}" class="h-2 rounded-full transition-all ${i === hubPageIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/25 hover:bg-white/50'}" aria-label="ไปหน้า ${i + 1}"></button>`
+        ).join('');
 
-      hubProgressDots.querySelectorAll('[data-dot]').forEach((dot) => {
-        dot.addEventListener('click', () => {
-          hubPageIdx = Number(dot.dataset.dot || 0);
-          renderHubBook();
+        hubProgressDots.querySelectorAll('[data-dot]').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            hubPageIdx = Number(dot.dataset.dot || 0);
+            renderHubBook();
+          });
         });
-      });
+      }
 
       hubBookLeft.innerHTML = `
         <div class="flex items-center justify-between gap-2">
@@ -485,6 +491,10 @@
     document.getElementById('hubNextBtn').addEventListener('click', () => {
       hubPageIdx = (hubPageIdx + 1) % HUB_BOOK_PAGES.length;
       renderHubBook();
+    });
+    document.getElementById('hubToggleBookBtn').addEventListener('click', () => {
+      hubBookSpread.classList.toggle('hidden');
+      hubBookControls.classList.toggle('hidden');
     });
     document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {

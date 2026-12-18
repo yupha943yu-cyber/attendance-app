@@ -194,6 +194,10 @@
   </div>
 
   <script>
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
     const STU_PAGES = [
       { step: 1, title: 'ตรวจสอบระยะ GPS', text: 'เปิด GPS และกดอนุญาตตำแหน่งที่ตั้ง หากแถบเป็นสีเขียวจึงจะล็อกอินได้', tip: 'หากอยู่นอกระยะปุ่มล็อกอินจะถูกปิดอัตโนมัติ', note: 'แถบระยะ Geo-Fence', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="14" y="18" width="212" height="22" rx="8" fill="#dcfce7"/><rect x="14" y="52" width="140" height="12" rx="6" fill="#10b981"/><text x="120" y="92" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">อยู่ในระยะกำหนด</text></svg>' },
       { step: 2, title: 'ล็อกอินจับคู่รายชื่อ', text: 'กรอกรหัสนักเรียน ชื่อ-นามสกุล แผนก และห้องเรียน ระบบจะดึงรายชื่อเข้าคาบให้อัตโนมัติ', tip: 'ใช้ข้อมูลให้ตรงกับรายชื่อของอาจารย์', note: 'ฟอร์มล็อกอินอัตโนมัติ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="18" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="126" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="18" y="56" width="204" height="32" rx="8" fill="#4f46e5"/><text x="120" y="76" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ล็อกอินอัตโนมัติ</text></svg>' },
@@ -209,14 +213,14 @@
         <div class="space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800">STEP 0${p.step}</span>
-            <span class="text-sm font-extrabold text-slate-950">${p.title}</span>
+            <span class="text-sm font-extrabold text-slate-950">${escapeHtml(p.title)}</span>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${p.text}</p>
-          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${p.tip}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.text)}</p>
+          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${escapeHtml(p.tip)}</div>
         </div>
         <div class="space-y-1">
           ${p.svg}
-          <div class="text-[10px] text-slate-400 text-center">${p.note}</div>
+          <div class="text-[10px] text-slate-400 text-center">${escapeHtml(p.note)}</div>
         </div>
       `;
       stuBookBody.classList.remove('mini-flip');
@@ -393,7 +397,7 @@
       const sub = subjects.find((s) => s.id === subjectSelect.value);
       if (!sub) { subjectBanner.classList.add('hidden'); return; }
       subjectBanner.classList.remove('hidden');
-      subjectBanner.innerHTML = `<span><strong>วิชา:</strong> ${sub.subject_code} ${sub.subject_name}</span><span><strong>แผนก:</strong> ${sub.department || '-'}</span><span><strong>ห้อง:</strong> ${sub.class_name || '-'}</span><span><strong>เวลา:</strong> ${sub.start_time} - ${sub.end_time}</span>`;
+      subjectBanner.innerHTML = `<span><strong>วิชา:</strong> ${escapeHtml(sub.subject_code)} ${escapeHtml(sub.subject_name)}</span><span><strong>แผนก:</strong> ${escapeHtml(sub.department || '-')}</span><span><strong>ห้อง:</strong> ${escapeHtml(sub.class_name || '-')}</span><span><strong>เวลา:</strong> ${escapeHtml(sub.start_time)} - ${escapeHtml(sub.end_time)}</span>`;
     }
     loginSubmitBtn.addEventListener('click', async () => {
       const payload = { student_id: loginStudentId.value.trim(), full_name: loginFullName.value.trim(), department: loginDepartment.value.trim(), class_name: loginClassName.value.trim(), latitude: coords.latitude, longitude: coords.longitude, accuracy_m: coords.accuracy_m, device_fingerprint: getDeviceFingerprint() };

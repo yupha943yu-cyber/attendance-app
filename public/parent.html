@@ -185,6 +185,13 @@
   </div>
 
   <script>
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function escapeAttr(value) {
+      return String(value ?? '').replace(/[&"]/g, (ch) => (ch === '&' ? '&amp;' : '&quot;'));
+    }
+
     const PAR_PAGES = [
       { step: 1, title: 'ค้นหาประวัติบุตรหลาน', text: 'เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่ แล้วกดค้นหาประวัติ', tip: 'กด "วันนี้" เพื่อดูรายการเช็คชื่อของวันปัจจุบัน', note: 'ตัวกรองค้นหา', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="14" y="20" width="140" height="26" rx="8" fill="#ecfdf5" stroke="#10b981"/><rect x="162" y="20" width="64" height="26" rx="8" fill="#059669"/><text x="194" y="37" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ค้นหา</text><rect x="14" y="58" width="212" height="32" rx="8" fill="#f8fafc" stroke="#cbd5e1"/></svg>' },
       { step: 2, title: 'กรองตามสถานะ', text: 'กดปุ่มมาเรียน / มาสาย / ลาป่วย / ลากิจ / ขาดเรียน เพื่อดูเฉพาะรายการที่สนใจ', tip: 'ตัวเลขสรุปด้านบนจะอัปเดตตามสถานะที่กรอง', note: 'ชิปสถานะ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="16" y="38" width="50" height="26" rx="13" fill="#d1fae5"/><rect x="74" y="38" width="50" height="26" rx="13" fill="#fef3c7"/><rect x="132" y="38" width="50" height="26" rx="13" fill="#e0f2fe"/><rect x="190" y="38" width="36" height="26" rx="13" fill="#ffe4e6"/></svg>' },
@@ -200,14 +207,14 @@
         <div class="space-y-1.5">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800">STEP 0${p.step}</span>
-            <span class="text-sm font-extrabold text-slate-950">${p.title}</span>
+            <span class="text-sm font-extrabold text-slate-950">${escapeHtml(p.title)}</span>
           </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${p.text}</p>
-          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${p.tip}</div>
+          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.text)}</p>
+          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${escapeHtml(p.tip)}</div>
         </div>
         <div class="space-y-1">
           ${p.svg}
-          <div class="text-[10px] text-slate-400 text-center">${p.note}</div>
+          <div class="text-[10px] text-slate-400 text-center">${escapeHtml(p.note)}</div>
         </div>
       `;
       parBookBody.classList.remove('mini-flip');
@@ -251,14 +258,14 @@
       historyList.innerHTML = rows.map((r, idx) => `
         <div class="border border-slate-200/80 bg-white/95 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 hover:shadow-md hover:border-emerald-200 transition">
           <div class="flex items-center gap-4 min-w-0">
-            ${r.photo ? `<img src="${r.photo}" data-preview-idx="${idx}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 cursor-pointer hover:scale-105 transition shrink-0" alt="ภาพยืนยันตัวตน" />` : `<div class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[11px] font-medium text-slate-400 shrink-0">ไม่มีภาพ</div>`}
+            ${r.photo ? `<img src="${escapeAttr(r.photo)}" data-preview-idx="${idx}" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 cursor-pointer hover:scale-105 transition shrink-0" alt="ภาพยืนยันตัวตน" />` : `<div class="w-16 h-16 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-[11px] font-medium text-slate-400 shrink-0">ไม่มีภาพ</div>`}
             <div class="min-w-0">
-              <div class="font-extrabold text-slate-950 truncate">${r.full_name} <span class="text-xs font-mono text-slate-500 font-normal">(${r.student_id})</span></div>
-              <div class="text-xs text-slate-600 mt-0.5 truncate">${r.department ? `แผนก: <strong>${r.department}</strong> • ` : ''}ห้อง: <strong class="text-slate-800">${r.class_name || '-'}</strong> • วิชา: <strong class="text-indigo-700">${r.subject_name || '-'}</strong></div>
-              <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono"><span>วันที่ ${r.date || '-'}</span><span>•</span><span>เวลา ${r.time || '-'}</span>${r.distance_m !== null && r.distance_m !== undefined ? `<span>•</span><span class="text-emerald-700 font-semibold">ระยะห่าง ${formatDistance(r.distance_m)}</span>` : ''}</div>
+              <div class="font-extrabold text-slate-950 truncate">${escapeHtml(r.full_name)} <span class="text-xs font-mono text-slate-500 font-normal">(${escapeHtml(r.student_id)})</span></div>
+              <div class="text-xs text-slate-600 mt-0.5 truncate">${r.department ? `แผนก: <strong>${escapeHtml(r.department)}</strong> • ` : ''}ห้อง: <strong class="text-slate-800">${escapeHtml(r.class_name || '-')}</strong> • วิชา: <strong class="text-indigo-700">${escapeHtml(r.subject_name || '-')}</strong></div>
+              <div class="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono"><span>วันที่ ${escapeHtml(r.date || '-')}</span><span>•</span><span>เวลา ${escapeHtml(r.time || '-')}</span>${r.distance_m !== null && r.distance_m !== undefined ? `<span>•</span><span class="text-emerald-700 font-semibold">ระยะห่าง ${escapeHtml(formatDistance(r.distance_m))}</span>` : ''}</div>
             </div>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border shrink-0 ${statusBadge(r.status)}">${r.status || 'มาเรียน'}</span>
+          <span class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border shrink-0 ${statusBadge(r.status)}">${escapeHtml(r.status || 'มาเรียน')}</span>
         </div>
       `).join('');
       document.querySelectorAll('[data-preview-idx]').forEach((img) => {
