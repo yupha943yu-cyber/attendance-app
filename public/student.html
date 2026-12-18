@@ -3,458 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เช็คชื่อเข้าเรียน • WorkCheck</title>
+  <title>นักศึกษา • WorkCheck (ช.3/2 ทด.)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Prompt', 'sans-serif'] },
-          boxShadow: {
-            soft: '0 22px 48px -14px rgba(15, 23, 42, 0.12)',
-            glow: '0 16px 34px -8px rgba(79, 70, 229, 0.44)',
-          },
-        },
-      },
-    };
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Prompt', 'sans-serif'] } } } };
   </script>
-  <style>
-    body {
-      background-color: #f5f7fc;
-      background-image:
-        radial-gradient(at 12% 10%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
-        radial-gradient(at 88% 12%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
-        radial-gradient(at 50% 95%, rgba(168, 85, 247, 0.12) 0px, transparent 52%);
-    }
-    .glass-panel {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-    }
-    .mini-flip {
-      animation: miniFlip 0.28s ease-out;
-    }
-    @keyframes miniFlip {
-      from { opacity: 0; transform: translateX(8px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-  </style>
 </head>
-<body class="min-h-screen text-slate-800 py-6 px-4 sm:py-10 relative overflow-x-hidden">
-  <div class="pointer-events-none fixed -top-36 -left-36 w-[28rem] h-[28rem] rounded-full bg-indigo-400/20 blur-3xl"></div>
-  <div class="pointer-events-none fixed -bottom-36 -right-36 w-[28rem] h-[28rem] rounded-full bg-emerald-400/15 blur-3xl"></div>
-
-  <div class="max-w-3xl mx-auto space-y-6 relative z-10">
-    <header class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-soft px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <a href="/" class="w-12 h-12 rounded-full ring-2 ring-amber-400/70 shadow-md hover:scale-105 transition-transform shrink-0 bg-white overflow-hidden">
-          <img
-            src="/assets/college-emblem.png"
-            alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
-            class="w-full h-full object-cover"
-          />
-        </a>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950">WorkCheck Student</h1>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">Geo-Fence</span>
-          </div>
-          <p class="text-xs text-slate-500">วิทยาลัยอาชีวศึกษาชลบุรี • 388 หมู่ 5 Ban Suan, Chon Buri 20000</p>
-        </div>
+<body class="min-h-screen bg-slate-100 text-slate-800 py-6 px-4">
+  <div class="max-w-3xl mx-auto space-y-5">
+    <header class="bg-white rounded-3xl border border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <div>
+        <h1 class="text-lg font-extrabold text-slate-950">WorkCheck • หน้านักศึกษา</h1>
+        <p class="text-xs text-slate-500">เข้าด้วยรหัสนักเรียนเท่านั้น • แสดงวิชาเฉพาะวันจันทร์–ศุกร์</p>
       </div>
-
       <nav class="flex items-center gap-2 text-xs font-bold">
-        <a href="/parent.html" class="px-4 py-2 rounded-2xl bg-emerald-500/10 text-emerald-800 hover:bg-emerald-500/20 border border-emerald-300/60 transition">ผู้ปกครอง</a>
-        <a href="/teacher.html" class="px-4 py-2 rounded-2xl bg-slate-950 text-white hover:bg-slate-800 shadow-sm transition">อาจารย์</a>
+        <a href="/" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200">หน้าแรก</a>
+        <a href="/parent.html" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100">ผู้ปกครอง</a>
+        <a href="/teacher.html" class="px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800">อาจารย์</a>
       </nav>
     </header>
 
-    <!-- Mini Flipbook Manual -->
-    <section class="glass-panel border border-indigo-200/80 rounded-3xl shadow-soft p-4 sm:p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold">สมุดคู่มือ</span>
-          <span class="text-xs sm:text-sm font-extrabold text-indigo-950">คู่มือนักศึกษาแบบเปิดพลิกอ่าน</span>
-        </div>
-        <div class="flex items-center gap-1.5 text-xs">
-          <button id="stuPrevBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-50">←</button>
-          <span id="stuPageLabel" class="px-2.5 py-1 rounded-lg bg-indigo-950 text-amber-300 font-mono text-[11px]">1/3</span>
-          <button id="stuNextBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold hover:bg-indigo-700">→</button>
-          <button id="stuToggleBookBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold hover:bg-slate-200">ย่อ/ขยาย</button>
-        </div>
-      </div>
-      <div id="stuBookBody" class="rounded-2xl bg-[#fffdf8] border border-amber-200/80 p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-center mini-flip"></div>
-    </section>
-
-    <section id="geoFenceCard" class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-soft p-5 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="geoIndicatorDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 animate-pulse"></div>
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-950" id="geoZoneTitle">กำลังตรวจสอบพิกัดพื้นที่ล็อก...</div>
-            <div class="text-xs text-slate-500 truncate" id="geoDetailText">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</div>
-          </div>
-        </div>
-        <button id="refreshGeoBtn" type="button" class="shrink-0 text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 px-3.5 py-2 rounded-xl transition">รีเฟรชพิกัด</button>
-      </div>
-      <div class="space-y-1.5">
-        <div class="flex justify-between text-[11px] font-mono text-slate-500">
-          <span id="distanceReadout">ระยะห่าง: กำลังคำนวณ...</span>
-          <span id="radiusReadout">เกณฑ์สูงสุด: กำลังโหลด...</span>
-        </div>
-        <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200/70">
-          <div id="distanceBar" class="h-full w-0 bg-emerald-500 transition-all duration-300 rounded-full"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="loginSection" class="glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[32px] shadow-soft p-6 sm:p-8 space-y-5">
+    <!-- Login: Student ID Only -->
+    <section id="loginCard" class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
       <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Geo-Locked Login &amp; Auto Roster</span>
-        <h2 class="text-xl font-extrabold text-slate-950 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
-        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-          ต้องอยู่ในระยะที่กำหนดของ <strong class="text-slate-700">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</strong>
-          (<strong class="text-indigo-700" id="loginRadiusNote">กำลังโหลดเกณฑ์...</strong>) จึงจะล็อกอินได้
-        </p>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Student ID Login</span>
+        <h2 class="text-xl font-extrabold text-slate-950 mt-0.5">กรอกรหัสนักเรียนเพื่อเข้าใช้งาน</h2>
       </div>
 
-      <div id="loginGeoAlert" class="hidden rounded-2xl border px-4 py-3 text-xs font-bold leading-relaxed"></div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">รหัสนักเรียน *</label>
-          <input id="loginStudentId" type="text" placeholder="เช่น 67219100051" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">ชื่อ - นามสกุล *</label>
-          <input id="loginFullName" type="text" placeholder="เช่น นายชยกร สวัสดี" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">แผนกวิชา *</label>
-          <input id="loginDepartment" type="text" placeholder="เช่น เทคโนโลยีธุรกิจดิจิทัล" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">ห้องเรียน / ระดับชั้น *</label>
-          <input id="loginClassName" type="text" placeholder="เช่น ปวช.3/2" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 outline-none transition" />
-        </div>
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input
+          id="studentIdInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="11"
+          placeholder="เช่น 67219100051"
+          class="flex-1 border border-slate-300 rounded-2xl px-4 py-3 text-base font-mono focus:ring-2 focus:ring-indigo-500 outline-none"
+        />
+        <button id="loginBtn" type="button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-6 py-3 rounded-2xl transition">
+          เข้ารหัส
+        </button>
       </div>
 
-      <button id="loginSubmitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 hover:from-indigo-700 hover:to-violet-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold py-3.5 rounded-2xl shadow-glow transition">
-        ตรวจสอบพิกัด • ล็อกอินและสร้างรายชื่ออัตโนมัติ
-      </button>
+      <div id="loginError" class="hidden rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 px-4 py-2.5 text-xs font-bold"></div>
+
+      <div class="pt-2 border-t border-slate-100">
+        <div class="text-[11px] text-slate-500 mb-2">ตัวอย่างรหัสนักเรียนห้อง ช.3/2 ทด. (คลิกเพื่อกรอก):</div>
+        <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+          <button type="button" data-demo="67219100041" class="demo-id px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700">67219100041</button>
+          <button type="button" data-demo="67219100051" class="demo-id px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700">67219100051</button>
+          <button type="button" data-demo="67219100060" class="demo-id px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700">67219100060</button>
+          <button type="button" data-demo="67219100078" class="demo-id px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700">67219100078</button>
+        </div>
+      </div>
     </section>
 
-    <main id="checkInSection" class="hidden glass-panel border border-white/95 ring-1 ring-slate-900/5 rounded-[32px] shadow-soft p-6 sm:p-8 space-y-6">
-      <div class="rounded-2xl bg-indigo-50/90 border border-indigo-200/80 px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm text-indigo-950">
-          <span class="font-extrabold" id="profileName">-</span>
-          <span class="font-mono text-indigo-700 ml-1" id="profileId"></span>
-          <div class="text-xs text-indigo-700/90 mt-0.5" id="profileMeta"></div>
+    <!-- Student Workspace -->
+    <main id="studentWorkspace" class="hidden space-y-5">
+      <!-- Profile Summary -->
+      <section class="bg-slate-950 text-white rounded-3xl p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-mono text-amber-300" id="stuIdBadge">-</div>
+          <h2 class="text-2xl font-extrabold" id="stuNameBadge">-</h2>
+          <p class="text-xs text-slate-300" id="stuClassDeptBadge">-</p>
+          <p class="text-xs text-emerald-300" id="stuAdvisorBadge">-</p>
         </div>
-        <button id="switchAccountBtn" type="button" class="text-xs font-bold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">เปลี่ยนบัญชี / ออกจากระบบ</button>
-      </div>
+        <button id="logoutBtn" type="button" class="text-xs font-bold bg-white/10 hover:bg-white/20 px-4 py-2 rounded-xl transition">
+          เปลี่ยนรหัส
+        </button>
+      </section>
 
-      <div class="space-y-3">
-        <label class="block text-xs font-bold text-slate-600">เลือกรายวิชา / คาบเรียน *</label>
-        <select id="subjectSelect" class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500/30 outline-none">
-          <option value="">-- กำลังโหลดรายวิชา --</option>
-        </select>
-        <div id="subjectBanner" class="hidden rounded-2xl bg-slate-50/90 border border-slate-200/80 px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2"></div>
-      </div>
-
-      <div class="space-y-4 pt-2 border-t border-slate-100">
-        <div class="relative rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-inner">
-          <video id="video" autoplay playsinline class="w-full h-64 sm:h-72 object-cover"></video>
-          <img id="preview" class="hidden w-full h-64 sm:h-72 object-cover" alt="ภาพยืนยันตัวตน" />
-        </div>
-        <canvas id="canvas" class="hidden"></canvas>
-
-        <div class="flex gap-3">
-          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl shadow-sm transition">ถ่ายภาพประทับลายน้ำเวลา/ระยะ</button>
-          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl transition">ถ่ายภาพใหม่</button>
-        </div>
-
-        <div class="flex items-center justify-between gap-3 bg-slate-50/90 border border-slate-200/80 rounded-2xl px-4 py-3.5">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-700">พิกัดตำแหน่งปัจจุบัน (GPS &amp; Geo-Fence)</div>
-            <div id="gpsStatus" class="text-xs text-slate-500 truncate mt-0.5">กำลังระบุพิกัด...</div>
+      <!-- Day Selector (Mon-Fri Only) & Subject Filter -->
+      <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="space-y-2">
+          <label class="block text-xs font-extrabold text-slate-700">เลือกวันเรียน (แสดงเฉพาะวิชาของวันนั้น)</label>
+          <div id="dayTabs" class="grid grid-cols-5 gap-2 text-xs font-extrabold">
+            <button type="button" data-day="จันทร์" class="day-tab py-2.5 rounded-2xl border transition">จันทร์</button>
+            <button type="button" data-day="อังคาร" class="day-tab py-2.5 rounded-2xl border transition">อังคาร</button>
+            <button type="button" data-day="พุธ" class="day-tab py-2.5 rounded-2xl border transition">พุธ</button>
+            <button type="button" data-day="พฤหัสบดี" class="day-tab py-2.5 rounded-2xl border transition">พฤหัสบดี</button>
+            <button type="button" data-day="ศุกร์" class="day-tab py-2.5 rounded-2xl border transition">ศุกร์</button>
           </div>
-          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-bold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">อัปเดตพิกัด</button>
         </div>
-      </div>
 
-      <button id="submitBtn" type="button" class="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 hover:from-indigo-700 hover:to-violet-800 text-white font-extrabold py-4 rounded-2xl shadow-glow transition text-base">
-        ยืนยันและบันทึกการเช็คชื่อ
-      </button>
+        <div class="space-y-2">
+          <label for="subjectSelect" class="block text-xs font-extrabold text-slate-700">เลือกรายวิชาเฉพาะวัน <span id="selectedDayLabel" class="text-indigo-600">จันทร์</span></label>
+          <select id="subjectSelect" class="w-full border border-slate-300 rounded-2xl px-4 py-3 text-sm bg-white focus:ring-2 focus:ring-indigo-500 outline-none"></select>
+          <div id="subjectCard" class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-4 text-xs text-slate-700 space-y-1"></div>
+        </div>
+
+        <!-- Camera + Check-in -->
+        <div class="space-y-3 pt-2 border-t border-slate-100">
+          <div class="relative rounded-2xl overflow-hidden bg-slate-950">
+            <video id="video" autoplay playsinline class="w-full h-60 object-cover"></video>
+            <img id="preview" class="hidden w-full h-60 object-cover" alt="ภาพยืนยันตัวตน" />
+          </div>
+          <canvas id="canvas" class="hidden"></canvas>
+          <div class="flex gap-3">
+            <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl transition">ถ่ายภาพประทับลายน้ำ</button>
+            <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl transition">ถ่ายใหม่</button>
+          </div>
+          <button id="submitBtn" type="button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 rounded-2xl transition">
+            ยืนยันเช็คชื่อวิชานี้
+          </button>
+        </div>
+      </section>
+
+      <!-- Student's Own Check-in History -->
+      <section class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-3">
+        <h3 class="font-extrabold text-slate-950 text-sm">ประวัติการเช็คชื่อของฉัน</h3>
+        <div id="myHistoryList" class="space-y-2 text-xs"></div>
+      </section>
     </main>
   </div>
 
+  <script src="/workcheck-data.js"></script>
   <script>
-    function escapeHtml(value) {
-      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-    }
+    const DATA = window.WORKCHECK_DATA;
+    const DAYS = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'];
+    const STORAGE_LOG_KEY = 'workcheck_single_class_logs_v1';
 
-    const STU_PAGES = [
-      { step: 1, title: 'ตรวจสอบระยะ GPS', text: 'เปิด GPS และกดอนุญาตตำแหน่งที่ตั้ง หากแถบเป็นสีเขียวจึงจะล็อกอินได้', tip: 'หากอยู่นอกระยะปุ่มล็อกอินจะถูกปิดอัตโนมัติ', note: 'แถบระยะ Geo-Fence', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="14" y="18" width="212" height="22" rx="8" fill="#dcfce7"/><rect x="14" y="52" width="140" height="12" rx="6" fill="#10b981"/><text x="120" y="92" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">อยู่ในระยะกำหนด</text></svg>' },
-      { step: 2, title: 'ล็อกอินจับคู่รายชื่อ', text: 'กรอกรหัสนักเรียน ชื่อ-นามสกุล แผนก และห้องเรียน ระบบจะดึงรายชื่อเข้าคาบให้อัตโนมัติ', tip: 'ใช้ข้อมูลให้ตรงกับรายชื่อของอาจารย์', note: 'ฟอร์มล็อกอินอัตโนมัติ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="18" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="126" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="18" y="56" width="204" height="32" rx="8" fill="#4f46e5"/><text x="120" y="76" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ล็อกอินอัตโนมัติ</text></svg>' },
-      { step: 3, title: 'ถ่ายภาพและบันทึก', text: 'เลือกรายวิชา กดถ่ายภาพประทับลายน้ำเวลา/ระยะ แล้วกดยืนยันและบันทึกการเช็คชื่อ', tip: 'ตรวจลายน้ำก่อนกดบันทึกทุกครั้ง', note: 'กล้องประทับลายน้ำ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-slate-950"><circle cx="120" cy="46" r="20" fill="#334155"/><rect x="16" y="76" width="208" height="20" rx="6" fill="#f59e0b"/><text x="120" y="90" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ลายน้ำเวลา + ระยะห่าง</text></svg>' },
-    ];
-    let stuIdx = 0;
-    const stuBookBody = document.getElementById('stuBookBody');
-    const stuPageLabel = document.getElementById('stuPageLabel');
-    function renderStuBook() {
-      const p = STU_PAGES[stuIdx];
-      stuPageLabel.textContent = `${stuIdx + 1}/${STU_PAGES.length}`;
-      stuBookBody.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800">STEP 0${p.step}</span>
-            <span class="text-sm font-extrabold text-slate-950">${escapeHtml(p.title)}</span>
-          </div>
-          <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(p.text)}</p>
-          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${escapeHtml(p.tip)}</div>
-        </div>
-        <div class="space-y-1">
-          ${p.svg}
-          <div class="text-[10px] text-slate-400 text-center">${escapeHtml(p.note)}</div>
-        </div>
-      `;
-      stuBookBody.classList.remove('mini-flip');
-      void stuBookBody.offsetWidth;
-      stuBookBody.classList.add('mini-flip');
-    }
-    document.getElementById('stuPrevBtn').addEventListener('click', () => { stuIdx = (stuIdx - 1 + STU_PAGES.length) % STU_PAGES.length; renderStuBook(); });
-    document.getElementById('stuNextBtn').addEventListener('click', () => { stuIdx = (stuIdx + 1) % STU_PAGES.length; renderStuBook(); });
-    document.getElementById('stuToggleBookBtn').addEventListener('click', () => stuBookBody.classList.toggle('hidden'));
-    renderStuBook();
+    let currentStudent = null;
+    let selectedDay = getDefaultSchoolDay();
+    let photoData = '';
+    let cameraStarted = false;
 
-    const STORAGE_KEY = 'workcheck_student_session_v4';
-    let geoConfig = { zone_name: 'Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000', latitude: 13.3616, longitude: 100.9852, radius_meters: 7000, enforce_login: true, enforce_checkin: true };
-    let currentStudent = null, subjects = [], photoData = '', cameraStarted = false;
-    let coords = { latitude: null, longitude: null, accuracy_m: null, distance_m: null, inFence: false };
-
-    const geoZoneTitle = document.getElementById('geoZoneTitle');
-    const geoDetailText = document.getElementById('geoDetailText');
-    const geoIndicatorDot = document.getElementById('geoIndicatorDot');
-    const distanceReadout = document.getElementById('distanceReadout');
-    const radiusReadout = document.getElementById('radiusReadout');
-    const distanceBar = document.getElementById('distanceBar');
-    const loginRadiusNote = document.getElementById('loginRadiusNote');
-    const loginGeoAlert = document.getElementById('loginGeoAlert');
-    const refreshGeoBtn = document.getElementById('refreshGeoBtn');
-    const loginSection = document.getElementById('loginSection');
-    const checkInSection = document.getElementById('checkInSection');
-    const loginStudentId = document.getElementById('loginStudentId');
-    const loginFullName = document.getElementById('loginFullName');
-    const loginDepartment = document.getElementById('loginDepartment');
-    const loginClassName = document.getElementById('loginClassName');
-    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
-    const switchAccountBtn = document.getElementById('switchAccountBtn');
-    const profileName = document.getElementById('profileName');
-    const profileId = document.getElementById('profileId');
-    const profileMeta = document.getElementById('profileMeta');
+    const studentIdInput = document.getElementById('studentIdInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginError = document.getElementById('loginError');
+    const loginCard = document.getElementById('loginCard');
+    const studentWorkspace = document.getElementById('studentWorkspace');
     const subjectSelect = document.getElementById('subjectSelect');
-    const subjectBanner = document.getElementById('subjectBanner');
+    const subjectCard = document.getElementById('subjectCard');
+    const selectedDayLabel = document.getElementById('selectedDayLabel');
     const video = document.getElementById('video');
     const canvas = document.getElementById('canvas');
     const preview = document.getElementById('preview');
     const captureBtn = document.getElementById('captureBtn');
     const retakeBtn = document.getElementById('retakeBtn');
-    const gpsStatus = document.getElementById('gpsStatus');
-    const gpsBtn = document.getElementById('gpsBtn');
     const submitBtn = document.getElementById('submitBtn');
+    const myHistoryList = document.getElementById('myHistoryList');
 
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const toRad = (d) => (d * Math.PI) / 180;
-      const R = 6371000;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
+    function getDefaultSchoolDay() {
+      const d = new Date().getDay();
+      if (d >= 1 && d <= 5) return DAYS[d - 1];
+      return 'จันทร์';
     }
-    function formatDist(meters) {
-      if (meters === null || meters === undefined) return 'ไม่พบสัญญาณ GPS';
-      return meters >= 1000 ? `${(meters / 1000).toFixed(2)} กม. (${meters} ม.)` : `${meters} ม.`;
+    function readLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LOG_KEY) || '[]'); } catch (_) { return []; }
     }
-    function getDeviceFingerprint() {
-      const raw = `${navigator.userAgent}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
-      let hash = 0;
-      for (let i = 0; i < raw.length; i += 1) hash = (hash * 31 + raw.charCodeAt(i)) >>> 0;
-      return `DEV_${hash.toString(16).toUpperCase()}`;
+    function writeLogs(rows) {
+      localStorage.setItem(STORAGE_LOG_KEY, JSON.stringify(rows));
     }
-    async function fetchGeoConfig() {
-      try { const res = await fetch('/api/geo-fence'); if (res.ok) { const cfg = await res.json(); if (cfg && Number.isFinite(Number(cfg.latitude))) geoConfig = cfg; } } catch (_) {}
-      const r = Number(geoConfig.radius_meters || 7000);
-      radiusReadout.textContent = `เกณฑ์สูงสุด: ${formatDist(r)}`;
-      loginRadiusNote.textContent = `ไม่เกิน ${formatDist(r)}`;
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
-    function renderGeoBar(distMeters, radiusMeters, allowed) {
-      if (distMeters === null || distMeters === undefined) {
-        distanceReadout.textContent = 'ระยะห่าง: ไม่พบสัญญาณ GPS';
-        distanceBar.style.width = '0%';
-        distanceBar.className = 'h-full w-0 bg-slate-300 transition-all duration-300 rounded-full';
-        return;
-      }
-      distanceReadout.textContent = `ระยะห่างจริง: ${formatDist(distMeters)}`;
-      const pct = Math.max(4, Math.min(100, Math.round((distMeters / Math.max(1, radiusMeters)) * 100)));
-      distanceBar.style.width = `${pct}%`;
-      distanceBar.className = allowed ? 'h-full bg-emerald-500 transition-all duration-300 rounded-full' : 'h-full bg-rose-500 transition-all duration-300 rounded-full';
-    }
-    function updateGPS() {
-      const radius = Number(geoConfig.radius_meters || 7000);
-      gpsStatus.textContent = 'กำลังระบุพิกัด...';
-      geoZoneTitle.textContent = `${geoConfig.zone_name} • กำลังตรวจสอบระยะ...`;
-      if (!navigator.geolocation) {
-        coords.inFence = false;
-        geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
-        geoDetailText.textContent = 'เบราว์เซอร์ไม่รองรับ GPS จึงไม่สามารถล็อกอินได้';
-        renderGeoBar(null, radius, false);
-        return;
-      }
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          coords.latitude = pos.coords.latitude;
-          coords.longitude = pos.coords.longitude;
-          coords.accuracy_m = Math.round((pos.coords.accuracy || 0) * 10) / 10;
-          coords.distance_m = haversineMeters(coords.latitude, coords.longitude, Number(geoConfig.latitude), Number(geoConfig.longitude));
-          coords.inFence = !geoConfig.enforce_login || coords.distance_m <= radius;
-          renderGeoBar(coords.distance_m, radius, coords.inFence);
-          if (coords.inFence) {
-            geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0';
-            geoZoneTitle.textContent = `อยู่ในพื้นที่กำหนด (${formatDist(coords.distance_m)})`;
-            geoDetailText.textContent = `${geoConfig.zone_name} • พร้อมเข้าสู่ระบบ`;
-            gpsStatus.textContent = `อยู่ในระยะ (${formatDist(coords.distance_m)}) • ±${coords.accuracy_m} ม.`;
-            gpsStatus.className = 'text-xs text-emerald-600 font-bold truncate mt-0.5';
-            loginGeoAlert.classList.add('hidden');
-            loginSubmitBtn.disabled = false;
-          } else {
-            geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
-            geoZoneTitle.textContent = `อยู่นอกระยะ! ห่าง ${formatDist(coords.distance_m)}`;
-            geoDetailText.textContent = `เกินระยะที่กำหนด (${formatDist(radius)}) ของ ${geoConfig.zone_name} — ล็อกอินไม่ได้`;
-            gpsStatus.textContent = `อยู่นอกระยะ (${formatDist(coords.distance_m)})`;
-            gpsStatus.className = 'text-xs text-rose-600 font-bold truncate mt-0.5';
-            loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-bold leading-relaxed';
-            loginGeoAlert.textContent = `อยู่นอกพื้นที่ล็อกพิกัดของ ${geoConfig.zone_name} (ระยะห่างปัจจุบัน ${formatDist(coords.distance_m)} เกินเกณฑ์ ${formatDist(radius)}) จึงไม่สามารถล็อกอินได้`;
-            loginGeoAlert.classList.remove('hidden');
-            loginSubmitBtn.disabled = true;
-          }
-        },
-        () => {
-          coords.inFence = false;
-          renderGeoBar(null, radius, false);
-          geoIndicatorDot.className = 'w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0';
-          geoZoneTitle.textContent = 'ไม่สามารถเข้าถึงพิกัด GPS ได้';
-          geoDetailText.textContent = 'กรุณาอนุญาต Location บนเบราว์เซอร์และกด "รีเฟรชพิกัด"';
-          gpsStatus.textContent = 'ไม่สามารถระบุพิกัดได้';
-          gpsStatus.className = 'text-xs text-rose-600 font-semibold truncate mt-0.5';
-          loginGeoAlert.className = 'rounded-2xl border border-rose-200 bg-rose-50 text-rose-700 px-4 py-3 text-xs font-bold leading-relaxed';
-          loginGeoAlert.textContent = 'ระบบล็อกพิกัดจำเป็นต้องใช้ตำแหน่ง GPS ของคุณ กรุณาเปิด Location และกด "รีเฟรชพิกัด"';
-          loginGeoAlert.classList.remove('hidden');
-        },
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-      );
-    }
-    async function initCamera() {
-      if (cameraStarted) return;
-      try { const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); video.srcObject = stream; cameraStarted = true; }
-      catch (_) { alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง'); }
-    }
-    async function enterPortal(student) {
-      currentStudent = student;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(student));
-      profileName.textContent = student.full_name;
-      profileId.textContent = `(${student.student_id})`;
-      profileMeta.textContent = `แผนก: ${student.department || '-'} • ห้องเรียน: ${student.class_name || '-'}`;
-      loginSection.classList.add('hidden');
-      checkInSection.classList.remove('hidden');
-      await initCamera();
-      updateGPS();
-      await loadSubjectsForStudent();
-    }
-    async function loadSubjectsForStudent() {
-      const res = await fetch('/api/subjects');
-      const all = await res.json();
-      const stuDept = String(currentStudent?.department || '').trim().toLowerCase();
-      const stuClass = String(currentStudent?.class_name || '').trim().toLowerCase();
-      const matched = all.filter((s) => {
-        const sd = String(s.department || '').trim().toLowerCase();
-        const sc = String(s.class_name || '').trim().toLowerCase();
-        const deptOk = !sd || (stuDept && (stuDept.includes(sd) || sd.includes(stuDept)));
-        const classOk = !sc || (stuClass && (stuClass.includes(sc) || sc.includes(stuClass)));
-        return deptOk && classOk;
+
+    function renderDayTabs() {
+      document.querySelectorAll('.day-tab').forEach((btn) => {
+        const active = btn.dataset.day === selectedDay;
+        btn.className = active
+          ? 'day-tab py-2.5 rounded-2xl border border-indigo-600 bg-indigo-600 text-white transition'
+          : 'day-tab py-2.5 rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition';
       });
-      subjects = matched.length > 0 ? matched : all;
-      subjectSelect.innerHTML = '<option value="">-- เลือกรายวิชา --</option>';
-      subjects.forEach((s) => { const opt = document.createElement('option'); opt.value = s.id; opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.class_name || 'ทุกระดับ'}) [${s.start_time}-${s.end_time}]`; subjectSelect.appendChild(opt); });
-      if (subjects.length > 0) subjectSelect.value = subjects[0].id;
-      onSubjectChange();
+      selectedDayLabel.textContent = selectedDay;
+      renderSubjectsForDay();
     }
-    function onSubjectChange() {
-      const sub = subjects.find((s) => s.id === subjectSelect.value);
-      if (!sub) { subjectBanner.classList.add('hidden'); return; }
-      subjectBanner.classList.remove('hidden');
-      subjectBanner.innerHTML = `<span><strong>วิชา:</strong> ${escapeHtml(sub.subject_code)} ${escapeHtml(sub.subject_name)}</span><span><strong>แผนก:</strong> ${escapeHtml(sub.department || '-')}</span><span><strong>ห้อง:</strong> ${escapeHtml(sub.class_name || '-')}</span><span><strong>เวลา:</strong> ${escapeHtml(sub.start_time)} - ${escapeHtml(sub.end_time)}</span>`;
+
+    function renderSubjectsForDay() {
+      const list = DATA.scheduleByDay[selectedDay] || [];
+      subjectSelect.innerHTML = '';
+      if (list.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = '-- ไม่มีวิชาเรียนในวันนี้ --';
+        subjectSelect.appendChild(opt);
+        subjectCard.innerHTML = 'ไม่มีวิชาในตารางเรียนของวันนี้';
+        submitBtn.disabled = true;
+        return;
+      }
+      submitBtn.disabled = false;
+      list.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `คาบ ${s.period} (${s.time}) • ${s.code} ${s.name}`;
+        subjectSelect.appendChild(opt);
+      });
+      renderSelectedSubjectCard();
     }
-    loginSubmitBtn.addEventListener('click', async () => {
-      const payload = { student_id: loginStudentId.value.trim(), full_name: loginFullName.value.trim(), department: loginDepartment.value.trim(), class_name: loginClassName.value.trim(), latitude: coords.latitude, longitude: coords.longitude, accuracy_m: coords.accuracy_m, device_fingerprint: getDeviceFingerprint() };
-      if (!payload.student_id || !payload.full_name || !payload.class_name) return alert('กรุณากรอก รหัสนักเรียน ชื่อ-นามสกุล และห้องเรียน');
-      if (geoConfig?.enforce_login && (!Number.isFinite(Number(coords.latitude)) || !Number.isFinite(Number(coords.longitude)))) { alert('กรุณาอนุญาต GPS และกด "รีเฟรชพิกัด" ก่อนล็อกอิน'); updateGPS(); return; }
-      loginSubmitBtn.disabled = true;
-      loginSubmitBtn.textContent = 'กำลังตรวจสอบพิกัดและสร้างรายชื่อ...';
+
+    function renderSelectedSubjectCard() {
+      const list = DATA.scheduleByDay[selectedDay] || [];
+      const sub = list.find((s) => s.id === subjectSelect.value) || list[0];
+      if (!sub) return;
+      subjectCard.innerHTML = `
+        <div><strong>วิชา:</strong> ${escapeHtml(sub.code)} ${escapeHtml(sub.name)}</div>
+        <div><strong>วัน/คาบ/เวลา:</strong> ${escapeHtml(selectedDay)} • คาบที่ ${escapeHtml(sub.period)} (${escapeHtml(sub.time)}) • ห้อง ${escapeHtml(sub.room)}</div>
+        <div><strong>ผู้สอน:</strong> ${escapeHtml(sub.teacherShort)}</div>
+      `;
+    }
+
+    function renderMyHistory() {
+      if (!currentStudent) return;
+      const mine = readLogs().filter((r) => r.student_id === currentStudent.student_id);
+      if (mine.length === 0) {
+        myHistoryList.innerHTML = '<div class="text-slate-400 text-center py-4">ยังไม่มีประวัติการเช็คชื่อ</div>';
+        return;
+      }
+      myHistoryList.innerHTML = mine.map((r) => `
+        <div class="border border-slate-200 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-bold text-slate-900">${escapeHtml(r.day)} • ${escapeHtml(r.subject_code)} ${escapeHtml(r.subject_name)}</div>
+            <div class="text-slate-500 font-mono">คาบ ${escapeHtml(r.period)} (${escapeHtml(r.time)}) • ${escapeHtml(r.timestamp)}</div>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${escapeHtml(r.status)}</span>
+        </div>
+      `).join('');
+    }
+
+    async function initCamera() {
+      if (cameraStarted || !navigator.mediaDevices?.getUserMedia) return;
       try {
-        const res = await fetch('/api/student/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        const data = await res.json();
-        if (!res.ok) { alert(data.error || 'ล็อกอินไม่สำเร็จ'); updateGPS(); return; }
-        await enterPortal(data.student);
-      } catch (_) { alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์'); }
-      finally { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'ตรวจสอบพิกัด • ล็อกอินและสร้างรายชื่ออัตโนมัติ'; }
-    });
-    switchAccountBtn.addEventListener('click', () => {
-      localStorage.removeItem(STORAGE_KEY);
-      if (currentStudent) { loginStudentId.value = currentStudent.student_id || ''; loginFullName.value = currentStudent.full_name || ''; loginDepartment.value = currentStudent.department || ''; loginClassName.value = currentStudent.class_name || ''; }
-      checkInSection.classList.add('hidden');
-      loginSection.classList.remove('hidden');
-      updateGPS();
-    });
-    refreshGeoBtn.addEventListener('click', async () => { await fetchGeoConfig(); updateGPS(); });
-    subjectSelect.addEventListener('change', onSubjectChange);
-    gpsBtn.addEventListener('click', updateGPS);
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+        video.srcObject = stream;
+        cameraStarted = true;
+      } catch (_) {}
+    }
+
+    function loginByStudentId(rawId) {
+      const id = String(rawId || '').trim();
+      const found = DATA.students.find((s) => s.student_id === id);
+      if (!found) {
+        loginError.textContent = 'ไม่พบรหัสนักเรียนนี้ในห้อง ช.3/2 ทด. กรุณาตรวจสอบอีกครั้ง';
+        loginError.classList.remove('hidden');
+        return;
+      }
+      loginError.classList.add('hidden');
+      currentStudent = found;
+      document.getElementById('stuIdBadge').textContent = `รหัสนักเรียน ${found.student_id} • ลำดับที่ ${found.no}`;
+      document.getElementById('stuNameBadge').textContent = found.full_name;
+      document.getElementById('stuClassDeptBadge').textContent = `ชั้น ${DATA.college.className} • แผนก${DATA.college.department} • กลุ่ม ${DATA.college.groupCode}`;
+      document.getElementById('stuAdvisorBadge').textContent = `ครูที่ปรึกษา: ${DATA.college.advisor}`;
+      loginCard.classList.add('hidden');
+      studentWorkspace.classList.remove('hidden');
+      renderDayTabs();
+      renderMyHistory();
+      initCamera();
+    }
+
+    loginBtn.addEventListener('click', () => loginByStudentId(studentIdInput.value));
+    studentIdInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') loginByStudentId(studentIdInput.value); });
+    document.querySelectorAll('.demo-id').forEach((btn) => btn.addEventListener('click', () => { studentIdInput.value = btn.dataset.demo; loginByStudentId(btn.dataset.demo); }));
+    document.getElementById('logoutBtn').addEventListener('click', () => { currentStudent = null; studentWorkspace.classList.add('hidden'); loginCard.classList.remove('hidden'); });
+    document.querySelectorAll('.day-tab').forEach((btn) => btn.addEventListener('click', () => { selectedDay = btn.dataset.day; renderDayTabs(); }));
+    subjectSelect.addEventListener('change', renderSelectedSubjectCard);
+
     captureBtn.addEventListener('click', () => {
       const w = video.videoWidth || 640, h = video.videoHeight || 480;
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, w, h);
       const nowStr = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
-      const distText = coords.distance_m !== null && coords.distance_m !== undefined ? formatDist(coords.distance_m) : 'GPS?';
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fillRect(0, h - 38, w, 38);
-      ctx.fillStyle = '#ffffff'; ctx.font = '600 13px Prompt, sans-serif';
-      ctx.fillText(`${currentStudent?.student_id || ''} • ${nowStr} • ${distText}`, 14, h - 14);
-      photoData = canvas.toDataURL('image/jpeg', 0.78);
-      preview.src = photoData; preview.classList.remove('hidden'); video.classList.add('hidden'); captureBtn.classList.add('hidden'); retakeBtn.classList.remove('hidden');
+      ctx.fillStyle = 'rgba(15,23,42,0.75)';
+      ctx.fillRect(0, h - 36, w, 36);
+      ctx.fillStyle = '#fff';
+      ctx.font = '600 13px Prompt, sans-serif';
+      ctx.fillText(`${currentStudent.student_id} • ${selectedDay} • ${nowStr}`, 12, h - 13);
+      photoData = canvas.toDataURL('image/jpeg', 0.75);
+      preview.src = photoData; preview.classList.remove('hidden'); video.classList.add('hidden');
+      captureBtn.classList.add('hidden'); retakeBtn.classList.remove('hidden');
     });
-    retakeBtn.addEventListener('click', () => { photoData = ''; preview.classList.add('hidden'); video.classList.remove('hidden'); captureBtn.classList.remove('hidden'); retakeBtn.classList.add('hidden'); });
-    submitBtn.addEventListener('click', async () => {
+
+    retakeBtn.addEventListener('click', () => {
+      photoData = ''; preview.classList.add('hidden'); video.classList.remove('hidden');
+      captureBtn.classList.remove('hidden'); retakeBtn.classList.add('hidden');
+    });
+
+    submitBtn.addEventListener('click', () => {
       if (!currentStudent) return;
-      const sub = subjects.find((s) => s.id === subjectSelect.value);
-      if (!photoData) return alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก');
-      submitBtn.disabled = true; submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
-      try {
-        const res = await fetch('/api/attendance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject_id: sub ? sub.id : null, subject_name: sub ? `${sub.subject_code} ${sub.subject_name}` : '', student_id: currentStudent.student_id, full_name: currentStudent.full_name, department: currentStudent.department, class_name: currentStudent.class_name, photo: photoData, latitude: coords.latitude, longitude: coords.longitude, accuracy_m: coords.accuracy_m }) });
-        const data = await res.json();
-        if (!res.ok) { alert(data.error || 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ'); updateGPS(); }
-        else { alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status} • ระยะ ${formatDist(data.data.distance_m)})`); retakeBtn.click(); }
-      } catch (_) { alert('บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ'); }
-      finally { submitBtn.disabled = false; submitBtn.textContent = 'ยืนยันและบันทึกการเช็คชื่อ'; }
+      const list = DATA.scheduleByDay[selectedDay] || [];
+      const sub = list.find((s) => s.id === subjectSelect.value);
+      if (!sub) return alert('ไม่มีวิชาที่เลือกในวันนี้');
+      const logs = readLogs();
+      logs.unshift({
+        id: `${Date.now()}-${currentStudent.student_id}`,
+        student_id: currentStudent.student_id,
+        full_name: currentStudent.full_name,
+        class_name: DATA.college.className,
+        department: DATA.college.department,
+        day: selectedDay,
+        period: sub.period,
+        time: sub.time,
+        subject_code: sub.code,
+        subject_name: sub.name,
+        teacher_short: sub.teacherShort,
+        status: 'มาเรียน',
+        photo: photoData,
+        timestamp: new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }),
+      });
+      writeLogs(logs);
+      alert(`บันทึกการเช็คชื่อ "${sub.name}" (${selectedDay}) สำเร็จ`);
+      retakeBtn.click();
+      renderMyHistory();
     });
-    const savedSession = localStorage.getItem(STORAGE_KEY);
-    if (savedSession) {
-      try { const parsed = JSON.parse(savedSession); if (parsed?.student_id && parsed?.full_name) { loginStudentId.value = parsed.student_id; loginFullName.value = parsed.full_name; loginDepartment.value = parsed.department || ''; loginClassName.value = parsed.class_name || ''; } } catch (_) {}
-    }
-    (async () => { await fetchGeoConfig(); updateGPS(); })();
   </script>
 </body>
 </html>

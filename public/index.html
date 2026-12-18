@@ -3,518 +3,302 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WorkCheck • วิทยาลัยอาชีวศึกษาชลบุรี</title>
+  <title>ระบบสารสนเทศงานครูที่ปรึกษา • วิทยาลัยอาชีวศึกษาชลบุรี</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Prompt', 'sans-serif'] },
-          boxShadow: {
-            aurora: '0 34px 85px -18px rgba(15, 23, 42, 0.18)',
-            card: '0 18px 42px -12px rgba(15, 23, 42, 0.09)',
-            neon: '0 16px 38px -6px rgba(99, 102, 241, 0.45)',
-            book: '0 26px 60px -16px rgba(2, 6, 23, 0.55)',
-          },
-        },
-      },
-    };
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Prompt', 'sans-serif'] } } } };
   </script>
   <style>
     body {
-      background-color: #f4f6fb;
-      background-image:
-        radial-gradient(at 10% 8%, rgba(99, 102, 241, 0.18) 0px, transparent 48%),
-        radial-gradient(at 90% 10%, rgba(185, 28, 28, 0.12) 0px, transparent 48%),
-        radial-gradient(at 80% 88%, rgba(16, 185, 129, 0.14) 0px, transparent 50%),
-        radial-gradient(at 18% 92%, rgba(217, 119, 6, 0.11) 0px, transparent 50%);
-    }
-    .grid-veil {
-      background-image:
-        linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    .glass-hub {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-    }
-    .book-spread {
-      position: relative;
-      background: linear-gradient(90deg, #ece6d8 0%, #fffdf8 6%, #fffdf8 49%, #e8e1d1 50%, #fffdf8 51%, #fffdf8 94%, #e5decb 100%);
-      box-shadow:
-        0 26px 60px -16px rgba(2, 6, 23, 0.55),
-        0 6px 0 -3px #f8f5ec,
-        0 10px 0 -5px #e2dac8;
-    }
-    .book-spine {
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.24) 48%, rgba(255, 255, 255, 0.55) 52%, rgba(15, 23, 42, 0.14));
-    }
-    .book-page-turn {
-      animation: pageTurn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: left center;
-    }
-    @keyframes pageTurn {
-      from {
-        opacity: 0;
-        transform: perspective(1200px) rotateY(-16deg) translateX(12px);
-      }
-      to {
-        opacity: 1;
-        transform: perspective(1200px) rotateY(0deg) translateX(0);
-      }
+      background: linear-gradient(135deg, #2753d8 0%, #3164eb 52%, #2448c4 100%);
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col justify-between relative overflow-x-hidden grid-veil">
-  <div class="pointer-events-none fixed -top-44 -left-44 w-[32rem] h-[32rem] rounded-full bg-indigo-400/20 blur-3xl"></div>
-  <div class="pointer-events-none fixed top-1/3 -right-40 w-[28rem] h-[28rem] rounded-full bg-rose-400/15 blur-3xl"></div>
-  <div class="pointer-events-none fixed -bottom-44 left-1/4 w-[30rem] h-[30rem] rounded-full bg-emerald-400/15 blur-3xl"></div>
+<body class="min-h-screen text-slate-800 px-4 py-8 flex items-center justify-center">
+  <!-- 1) Unified Login Card (ตรงกับภาพแรก) -->
+  <section id="loginView" class="w-full max-w-md bg-white rounded-[32px] shadow-2xl px-8 py-10 text-center space-y-6">
+    <div class="flex justify-center">
+      <img
+        src="/assets/college-emblem.png"
+        alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%237f1d1d%22/><text x=%2250%22 y=%2258%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
+        class="w-28 h-28 rounded-full object-cover shadow-md border-4 border-amber-400/70 bg-white"
+      />
+    </div>
 
-  <header class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-6">
-    <div class="glass-hub border border-white/95 ring-1 ring-slate-900/5 rounded-[28px] shadow-card px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <img
-          src="/assets/college-emblem.png"
-          alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
-          onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
-          class="w-12 h-12 rounded-full ring-2 ring-amber-400/70 shadow-md bg-white object-cover shrink-0"
-        />
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-slate-950 tracking-tight text-base sm:text-lg">WorkCheck</span>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-950 text-amber-300">
-              วิทยาลัยอาชีวศึกษาชลบุรี
-            </span>
-          </div>
-          <p class="text-[11px] text-slate-500 truncate max-w-[260px] sm:max-w-md">
-            Chonburi Vocational College • 388 หมู่ 5 ต.บ้านสวน อ.เมืองชลบุรี จ.ชลบุรี 20000
-          </p>
-        </div>
+    <div class="space-y-1">
+      <h1 class="text-2xl font-extrabold text-slate-800 leading-snug">
+        ระบบสารสนเทศ<br />งานครูที่ปรึกษา
+      </h1>
+      <p class="text-sm text-slate-500 font-medium">วิทยาลัยอาชีวศึกษาชลบุรี</p>
+    </div>
+
+    <div class="space-y-2.5 text-left">
+      <label for="idInput" class="block text-center text-xs font-semibold text-slate-500">
+        กรุณากรอกรหัสประจำตัว (ID Number)
+      </label>
+      <input
+        id="idInput"
+        type="text"
+        value="67219100051"
+        placeholder="เช่น 67219100051 หรือ P67219100051 หรือ T1111"
+        class="w-full text-center font-mono text-lg font-bold tracking-wider text-slate-800 border-2 border-[#3164eb] rounded-2xl px-4 py-3.5 focus:outline-none focus:ring-4 focus:ring-blue-500/20"
+      />
+    </div>
+
+    <div id="loginError" class="hidden rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold px-4 py-2.5"></div>
+
+    <button
+      id="loginBtn"
+      type="button"
+      class="w-full bg-[#f04c23] hover:bg-[#dc3f18] active:scale-[0.99] text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg shadow-orange-600/30 transition flex items-center justify-center gap-2"
+    >
+      <span>เข้าสู่ระบบ</span>
+      <span aria-hidden="true">→</span>
+    </button>
+
+    <div class="text-[11px] text-slate-500 leading-relaxed space-y-0.5 pt-1">
+      <p class="text-emerald-700 font-semibold">✓ รหัสนักเรียนคือรหัสประจำตัว 11 หลัก (เช่น 67219100051)</p>
+      <p>รหัสผู้ปกครองคือรหัสที่ขึ้นต้นด้วย P (เช่น P67219100051)</p>
+      <p>รหัสครูคือรหัสที่ท่านได้รับจากงานครูที่ปรึกษา (เช่น T1111, T2222)</p>
+    </div>
+  </section>
+
+  <!-- 2) Post-Login Portal Dashboard (ตรงกับภาพที่สอง) -->
+  <section id="portalView" class="hidden w-full max-w-5xl space-y-6">
+    <header class="text-center text-white space-y-1">
+      <div class="inline-flex items-center gap-2.5 text-2xl sm:text-3xl font-extrabold tracking-tight">
+        <span class="inline-grid grid-cols-2 gap-0.5 w-6 h-6 bg-white/95 p-0.5 rounded-md">
+          <span class="bg-[#3164eb] rounded-[2px]"></span>
+          <span class="bg-[#3164eb] rounded-[2px]"></span>
+          <span class="bg-[#3164eb] rounded-[2px]"></span>
+          <span class="bg-[#3164eb] rounded-[2px]"></span>
+        </span>
+        <span>ระบบสารสนเทศงานครูที่ปรึกษา</span>
+      </div>
+      <p class="text-sm text-blue-100 font-medium">วิทยาลัยอาชีวศึกษาชลบุรี • ห้อง ช.3/2 ทด. (672191002)</p>
+    </header>
+
+    <div class="flex flex-col items-center gap-3">
+      <div class="w-24 h-28 rounded-3xl bg-slate-100 flex items-center justify-center shadow-lg">
+        <svg class="w-12 h-12 text-[#2b60eb]" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z" />
+        </svg>
       </div>
 
-      <div class="flex items-center gap-2 text-xs font-semibold">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-400/30">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-          <span>Geo-Fence Shield</span>
-        </span>
-        <span id="liveClock" class="hidden md:inline-block px-3.5 py-1.5 rounded-full bg-slate-950 text-slate-100 font-mono text-[11px] shadow-sm"></span>
+      <div class="bg-white rounded-full px-5 py-2 shadow-md text-xs sm:text-sm font-bold flex items-center gap-3">
+        <span class="text-slate-600">ยินดีต้อนรับ: <strong id="welcomeName" class="text-[#2b60eb]">-</strong></span>
+        <span class="text-slate-300">|</span>
+        <button id="logoutBtn" type="button" class="text-rose-600 hover:underline font-extrabold">ออกจากระบบ</button>
+      </div>
+
+      <div class="bg-white/15 border border-white/25 text-amber-300 rounded-full px-5 py-1.5 text-xs sm:text-sm font-bold">
+        🪪 <span id="advisorPill">ครูที่ปรึกษาของฉัน: นางสาวจันทรมาศ สีหา</span>
       </div>
     </div>
-  </header>
 
-  <main class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
-    <section class="glass-hub border border-white/95 ring-1 ring-slate-900/5 rounded-[40px] shadow-aurora p-6 sm:p-10 md:p-12 space-y-10">
-      <div class="text-center max-w-3xl mx-auto space-y-4 flex flex-col items-center">
-        <div class="relative p-1.5 rounded-full bg-gradient-to-tr from-amber-400 via-rose-600 to-indigo-600 shadow-xl">
-          <img
-            src="/assets/college-emblem.png"
-            alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
-            onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
-            class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white ring-4 ring-white object-cover"
-          />
-        </div>
+    <!-- Menu Cards -->
+    <div id="menuGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-        <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 via-amber-50/70 to-emerald-50 border border-indigo-200/80 text-indigo-900 text-xs font-bold shadow-2xs">
-          <span>Geo-Fence Perimeter</span>
-          <span class="text-indigo-300">•</span>
-          <span>Spatio-Temporal AI</span>
-          <span class="text-indigo-300">•</span>
-          <span>Auto Dept Roster</span>
-          <span class="text-indigo-300">•</span>
-          <span>Watermark Camera</span>
-        </div>
-
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 leading-[1.15]">
-          WorkCheck <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-rose-600 bg-clip-text text-transparent">Smart Campus</span>
-        </h1>
-
-        <div class="mt-2 inline-flex flex-wrap items-center justify-center gap-3 bg-slate-950 text-slate-100 rounded-2xl px-4 py-2.5 text-xs font-mono shadow-md border border-white/10">
-          <span class="text-amber-300 font-bold">● วิทยาลัยอาชีวศึกษาชลบุรี</span>
-          <span>388 หมู่ 5 Ban Suan, Chon Buri 20000</span>
-          <span class="px-2.5 py-0.5 rounded-lg bg-indigo-500/25 text-indigo-200 border border-indigo-400/20">GEO-FENCE</span>
-        </div>
+    <!-- Active Sub-View Panel -->
+    <div id="subPanel" class="hidden bg-white rounded-3xl shadow-xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h2 id="subPanelTitle" class="text-lg font-extrabold text-slate-900">-</h2>
+        <button id="closeSubPanelBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200">ปิดหน้าต่าง</button>
       </div>
+      <div id="subPanelBody" class="space-y-3 text-xs sm:text-sm"></div>
+    </div>
+  </section>
 
-      <!-- 3 Portal Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <a href="/student.html" class="group relative rounded-[30px] bg-gradient-to-br from-indigo-500/[0.09] via-white/90 to-white border border-indigo-200/80 hover:border-indigo-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center shadow-neon group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                </svg>
-              </div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-600/10 text-indigo-700 border border-indigo-200/70">Geo-Lock</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-indigo-700 transition">นักศึกษา</h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ตรวจสอบระยะจากจุดล็อกก่อนล็อกอิน กรอกรหัส ชื่อ แผนก ห้อง ดึงรายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-extrabold text-indigo-600 pt-3.5 border-t border-indigo-100/80">
-            <span>เข้าสู่พอร์ทัลนักศึกษา</span>
-            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
-          </div>
-        </a>
-
-        <a href="/parent.html" class="group relative rounded-[30px] bg-gradient-to-br from-emerald-500/[0.09] via-white/90 to-white border border-emerald-200/80 hover:border-emerald-500 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-500 to-cyan-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-              </div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-600/10 text-emerald-700 border border-emerald-200/70">Live History</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-emerald-700 transition">ผู้ปกครอง</h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                ติดตามประวัติการเข้าเรียนแยกตามห้องเรียน รายวิชา ระยะห่างจากจุดศูนย์กลาง และสรุปสถิติมาเรียน/มาสาย/ลา/ขาดเรียน
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-600 pt-3.5 border-t border-emerald-100/80">
-            <span>เข้าสู่พอร์ทัลผู้ปกครอง</span>
-            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
-          </div>
-        </a>
-
-        <a href="/teacher.html" class="group relative rounded-[30px] bg-gradient-to-br from-slate-900/[0.06] via-white/90 to-white border border-slate-200 hover:border-slate-600 p-6 sm:p-7 shadow-card hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between space-y-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-slate-950 via-indigo-900 to-violet-700 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-slate-900/10 text-slate-800 border border-slate-300/70">Multi-View</span>
-            </div>
-            <div>
-              <h2 class="text-xl font-extrabold text-slate-950 group-hover:text-slate-700 transition">อาจารย์ผู้สอน</h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                กดปุ่มแยกหน้าเฉพาะชัดเจน: สร้างวิชา กำหนดระยะวิทยาลัย ตรวจสอบ และปริ้น พร้อม AI Telemetry และ Audit Log
-              </p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between text-xs font-extrabold text-slate-900 pt-3.5 border-t border-slate-200/80">
-            <span>เข้าสู่แดชบอร์ดอาจารย์</span>
-            <span class="group-hover:translate-x-1.5 transition-transform">→</span>
-          </div>
-        </a>
-      </div>
-
-      <!-- Upgraded Pocket Flipbook Manual -->
-      <section id="pocketManualSection" class="rounded-[34px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-8 space-y-5 shadow-book border border-white/10">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-          <div class="flex items-center gap-3.5">
-            <img
-              src="/assets/college-emblem.png"
-              alt="ตราวิทยาลัยอาชีวศึกษาชลบุรี"
-              onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23991b1b%22/><text x=%2250%22 y=%2256%22 text-anchor=%22middle%22 fill=%22%23facc15%22 font-size=%2224%22 font-family=%22sans-serif%22>ชล</text></svg>';"
-              class="w-11 h-11 rounded-full ring-2 ring-amber-400/70 bg-white object-cover shrink-0"
-            />
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                  Pocket Flipbook Manual v2.1
-                </span>
-                <span class="text-[11px] text-slate-400 hidden sm:inline">ใช้ปุ่ม ← / → บนคีย์บอร์ดพลิกหน้าได้</span>
-              </div>
-              <h2 class="text-lg sm:text-xl font-extrabold mt-1">สมุดคู่มือใช้งาน WorkCheck แบบเปิดอ่าน</h2>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2 text-xs">
-            <button id="hubPrevBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold transition">← ก่อนหน้า</button>
-            <span id="hubPageCounter" class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/10 font-mono text-amber-300">หน้า 1 / 4</span>
-            <button id="hubNextBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">ถัดไป →</button>
-            <button id="hubToggleBookBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold transition">ย่อ/ขยาย</button>
-          </div>
-        </div>
-
-        <div id="hubBookControls" class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap gap-2 text-xs font-bold">
-            <button type="button" data-hub-tab="0" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition">01 หน้าแรก</button>
-            <button type="button" data-hub-tab="1" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">02 นักศึกษา</button>
-            <button type="button" data-hub-tab="2" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">03 ผู้ปกครอง</button>
-            <button type="button" data-hub-tab="3" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">04 อาจารย์</button>
-          </div>
-          <div id="hubProgressDots" class="flex items-center gap-1.5"></div>
-        </div>
-
-        <div id="hubBookSpread" class="book-spread relative rounded-[28px] text-slate-900 border border-amber-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-2">
-          <div class="book-spine hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 z-10"></div>
-          <div id="hubBookLeft" class="p-6 sm:p-8 space-y-4 border-b md:border-b-0 md:border-r border-amber-900/10 book-page-turn"></div>
-          <div id="hubBookRight" class="p-6 sm:p-8 flex flex-col justify-between space-y-4 book-page-turn"></div>
-        </div>
-      </section>
-    </section>
-  </main>
-
-  <footer class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pb-6 text-center text-xs text-slate-500">
-    WorkCheck • วิทยาลัยอาชีวศึกษาชลบุรี (Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000)
-  </footer>
-
+  <script src="/workcheck-data.js"></script>
   <script>
-    const clockEl = document.getElementById('liveClock');
-    function updateClock() {
-      if (!clockEl) return;
-      const now = new Date();
-      clockEl.textContent = now.toLocaleString('th-TH', {
-        timeZone: 'Asia/Bangkok',
-        dateStyle: 'medium',
-        timeStyle: 'medium',
+    const DATA = window.WORKCHECK_DATA;
+    const DAYS = ['จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์'];
+    const LOG_KEY = 'workcheck_unified_logs_v1';
+
+    let session = null; // { role: 'student'|'parent'|'teacher', data }
+    let selectedDay = DAYS[Math.min(4, Math.max(0, new Date().getDay() - 1))];
+
+    const loginView = document.getElementById('loginView');
+    const portalView = document.getElementById('portalView');
+    const idInput = document.getElementById('idInput');
+    const loginError = document.getElementById('loginError');
+    const menuGrid = document.getElementById('menuGrid');
+    const subPanel = document.getElementById('subPanel');
+    const subPanelTitle = document.getElementById('subPanelTitle');
+    const subPanelBody = document.getElementById('subPanelBody');
+
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function readLogs() {
+      try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function writeLogs(rows) {
+      localStorage.setItem(LOG_KEY, JSON.stringify(rows));
+    }
+
+    function resolveLogin(raw) {
+      const code = String(raw || '').trim().toUpperCase();
+      if (!code) return null;
+
+      if (code.startsWith('P')) {
+        const sid = code.slice(1);
+        const student = DATA.students.find((s) => s.student_id === sid);
+        return student ? { role: 'parent', student } : null;
+      }
+      if (code.startsWith('T')) {
+        const teacher = DATA.teachers.find((t) => t.code === code);
+        return teacher ? { role: 'teacher', teacher } : null;
+      }
+      const student = DATA.students.find((s) => s.student_id === code);
+      return student ? { role: 'student', student } : null;
+    }
+
+    function cardHtml(colorClass, iconSvg, title, subtitle, actionKey) {
+      return `
+        <button type="button" data-action="${esc(actionKey)}" class="menu-card w-full text-left bg-white hover:bg-slate-50 rounded-2xl px-5 py-4 shadow-lg flex items-center justify-between gap-4 transition active:scale-[0.99]">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-12 h-12 rounded-xl ${colorClass} text-white flex items-center justify-center shrink-0">${iconSvg}</div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-slate-800 text-base truncate">${esc(title)}</div>
+              <div class="text-xs text-slate-500 truncate">${esc(subtitle)}</div>
+            </div>
+          </div>
+          <span class="text-slate-400 text-lg font-bold shrink-0">›</span>
+        </button>
+      `;
+    }
+
+    function renderPortal() {
+      loginView.classList.add('hidden');
+      portalView.classList.remove('hidden');
+      subPanel.classList.add('hidden');
+
+      const calIcon = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>';
+      const userIcon = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8a7 7 0 0 1 14 0"/></svg>';
+      const bookIcon = '<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 7H20v14H6.5A2.5 2.5 0 0 1 4 18.5v-14Z"/></svg>';
+
+      if (session.role === 'student') {
+        const s = session.student;
+        document.getElementById('welcomeName').textContent = `${s.full_name} (${DATA.college.className} • ${DATA.college.department})`;
+        document.getElementById('advisorPill').textContent = `ครูที่ปรึกษาของฉัน: ${DATA.college.advisor}`;
+        menuGrid.innerHTML = [
+          cardHtml('bg-rose-600', calIcon, 'เช็คชื่อตามวัน (จ.–ศ.)', 'แสดงเฉพาะรายวิชาของวันที่เลือก', 'stu-checkin'),
+          cardHtml('bg-blue-600', userIcon, 'ประวัติการเช็คชื่อของฉัน', 'ดูรายการเข้าเรียนเฉพาะของตนเอง', 'stu-history'),
+        ].join('');
+        openAction('stu-checkin');
+      } else if (session.role === 'parent') {
+        const s = session.student;
+        document.getElementById('welcomeName').textContent = `ผู้ปกครองของ ${s.full_name} (${s.student_id})`;
+        document.getElementById('advisorPill').textContent = `ห้อง ${DATA.college.className} • ที่ปรึกษา: ${DATA.college.advisor}`;
+        menuGrid.innerHTML = [
+          cardHtml('bg-emerald-600', calIcon, 'ประวัติการเข้าเรียนของลูก', 'แสดงเฉพาะข้อมูลของลูกตนเองเท่านั้น', 'par-history'),
+        ].join('');
+        openAction('par-history');
+      } else {
+        const t = session.teacher;
+        const isAdvisor = t.advisoryClasses.includes(DATA.college.className);
+        document.getElementById('welcomeName').textContent = t.name;
+        document.getElementById('advisorPill').textContent = isAdvisor ? `ที่ปรึกษาห้อง: ${DATA.college.className}` : 'โหมดอาจารย์ผู้สอน (เฉพาะวิชาที่สอน)';
+        const cards = [
+          cardHtml('bg-indigo-600', bookIcon, 'รายวิชาที่ตนเองสอน', 'ดูเฉพาะคาบและวิชาที่แอดมินกำกับให้สอน', 'tch-subjects'),
+          cardHtml('bg-slate-700', bookIcon, 'โครงสร้างรายวิชา (แอดมิน)', 'ดูรายการกำกับรายวิชาแบบอ่านอย่างเดียว', 'tch-catalog'),
+        ];
+        if (isAdvisor) {
+          cards.unshift(cardHtml('bg-rose-600', userIcon, 'รายชื่อห้องที่ปรึกษา (ช.3/2 ทด.)', 'ตรวจสอบและปรับสถานะนักเรียน 30 คน', 'tch-roster'));
+        }
+        menuGrid.innerHTML = cards.join('');
+        openAction(isAdvisor ? 'tch-roster' : 'tch-subjects');
+      }
+
+      document.querySelectorAll('.menu-card').forEach((btn) => {
+        btn.addEventListener('click', () => openAction(btn.dataset.action));
       });
     }
-    updateClock();
-    setInterval(updateClock, 1000);
 
-    const HUB_BOOK_PAGES = [
-      {
-        num: '01',
-        accent: 'bg-indigo-100 text-indigo-800',
-        badge: 'บทที่ 1 • Portal Hub',
-        title: 'หน้าแรก (ศูนย์กลางระบบ)',
-        subtitle: 'เลือกบทบาทผู้ใช้งานและตรวจความพร้อมของ Geo-Fence',
-        desc: 'จุดเริ่มต้นของระบบ WorkCheck ใช้สำหรับตรวจสอบสถานะพื้นที่ล็อก ดูเวลาปัจจุบัน และเข้าสู่พอร์ทัลแยกตามสิทธิ์',
-        steps: [
-          'ตรวจป้ายสถานะ Geo-Fence Shield ด้านบนว่าพร้อมใช้งาน',
-          'เลือกการ์ดสีตามบทบาท: นักศึกษา (ม่วง), ผู้ปกครอง (เขียว), อาจารย์ (กรม)',
-          'เปิดสมุดคู่มือนี้เพื่อดูจุดสำคัญก่อนเริ่มเช็คชื่อหรือตรวจรายงาน',
-        ],
-        tip: 'หากเข้าใช้งานครั้งแรกแนะนำให้ดูบทที่ 2 (นักศึกษา) หรือบทที่ 4 (อาจารย์) ก่อน',
-        ctaText: 'ไปหน้านักศึกษา →',
-        ctaHref: '/student.html',
-        caption: 'ภาพจำลอง: โครงสร้าง 3 พอร์ทัลหลักและแถบสถานะบนหน้าแรก',
-        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-slate-200 bg-white shadow-inner">
-          <rect x="14" y="14" width="352" height="30" rx="10" fill="#0f172a"/>
-          <circle cx="34" cy="29" r="7" fill="#facc15"/>
-          <rect x="52" y="25" width="120" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="276" y="21" width="76" height="16" rx="8" fill="#10b981" opacity="0.25"/>
-          <text x="314" y="32" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">SHIELD ON</text>
-          <rect x="16" y="58" width="110" height="118" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-          <rect x="135" y="58" width="110" height="118" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-          <rect x="254" y="58" width="110" height="118" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-          <text x="71" y="114" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="800">นักศึกษา</text>
-          <text x="71" y="133" text-anchor="middle" fill="#4f46e5" font-size="9">Geo-Lock + กล้อง</text>
-          <text x="190" y="114" text-anchor="middle" fill="#065f46" font-size="14" font-weight="800">ผู้ปกครอง</text>
-          <text x="190" y="133" text-anchor="middle" fill="#059669" font-size="9">ไทม์ไลน์ + กรอง</text>
-          <text x="309" y="114" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">อาจารย์</text>
-          <text x="309" y="133" text-anchor="middle" fill="#475569" font-size="9">4 ปุ่มแยกหน้า</text>
-          <rect x="115" y="183" width="150" height="15" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
-          <text x="190" y="194" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="700">คลิกการ์ดเพื่อเข้าสู่ระบบ</text>
-        </svg>`,
-      },
-      {
-        num: '02',
-        accent: 'bg-violet-100 text-violet-800',
-        badge: 'บทที่ 2 • Geo-Lock Check-In',
-        title: 'หน้านักศึกษา',
-        subtitle: 'ล็อกอินตามระยะ GPS จับคู่รายชื่อ และถ่ายภาพประทับลายน้ำ',
-        desc: 'ระบบจะบังคับตรวจระยะจากวิทยาลัยก่อนให้ล็อกอิน เมื่อสำเร็จจะจับคู่รายวิชาตามแผนก/ห้องและประทับลายน้ำเวลา/ระยะบนภาพถ่าย',
-        steps: [
-          'อนุญาต Location บนเบราว์เซอร์ แล้วรอแถบระยะเปลี่ยนเป็นสีเขียว',
-          'กรอกรหัส ชื่อ-นามสกุล แผนก และห้องเรียน แล้วกดล็อกอิน',
-          'เลือกรายวิชา กดถ่ายภาพประทับลายน้ำ แล้วกดยืนยันบันทึก',
-        ],
-        tip: 'หากอยู่นอกระยะหรือไม่ได้เปิด GPS ปุ่มล็อกอินจะถูกล็อกอัตโนมัติ',
-        ctaText: 'เปิดหน้านักศึกษา →',
-        ctaHref: '/student.html',
-        caption: 'ภาพจำลอง: แถบระยะสีเขียว + ช่องล็อกอิน + กล้องประทับลายน้ำ',
-        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-indigo-100 bg-white shadow-inner">
-          <rect x="16" y="16" width="348" height="36" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
-          <circle cx="36" cy="34" r="6" fill="#10b981"/>
-          <text x="52" y="38" fill="#065f46" font-size="10.5" font-weight="700">1. อยู่ในระยะกำหนด (เช่น 1.2 กม. / 7.0 กม.)</text>
-          <rect x="16" y="64" width="164" height="122" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-          <rect x="28" y="78" width="140" height="22" rx="6" fill="#fff" stroke="#94a3b8"/>
-          <rect x="28" y="108" width="140" height="22" rx="6" fill="#fff" stroke="#94a3b8"/>
-          <rect x="28" y="142" width="140" height="30" rx="8" fill="#4f46e5"/>
-          <text x="98" y="161" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2. ล็อกอินอัตโนมัติ</text>
-          <rect x="192" y="64" width="172" height="122" rx="14" fill="#0f172a"/>
-          <circle cx="278" cy="112" r="24" fill="#334155"/>
-          <rect x="202" y="146" width="152" height="30" rx="8" fill="#f59e0b"/>
-          <text x="278" y="165" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3. ถ่ายภาพ + ลายน้ำ</text>
-        </svg>`,
-      },
-      {
-        num: '03',
-        accent: 'bg-emerald-100 text-emerald-800',
-        badge: 'บทที่ 3 • Guardian Sync',
-        title: 'หน้าผู้ปกครอง',
-        subtitle: 'ค้นหาประวัติรายบุคคล กรองสถานะ และขยายดูภาพยืนยันตัวตน',
-        desc: 'ดูสรุปอัตราการเข้าเรียน ระยะห่างเฉลี่ย และไทม์ไลน์ย้อนหลังแยกตามห้องเรียน รายวิชา รหัสนักเรียน และวันที่',
-        steps: [
-          'เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่ แล้วกดค้นหา',
-          'กดปุ่มสถานะ (มาเรียน / มาสาย / ลาป่วย / ลากิจ / ขาดเรียน) เพื่อคัดกรอง',
-          'คลิกที่รูปถ่ายในไทม์ไลน์เพื่อขยายดูเวลาและระยะห่างแบบเต็มจอ',
-        ],
-        tip: 'กดปุ่ม "วันนี้" เพื่อดูรายการเช็คชื่อของวันปัจจุบันได้ทันที',
-        ctaText: 'เปิดหน้าผู้ปกครอง →',
-        ctaHref: '/parent.html',
-        caption: 'ภาพจำลอง: ตัวกรองค้นหา + ชิปสถานะ + ไทม์ไลน์ขยายรูป',
-        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-emerald-100 bg-white shadow-inner">
-          <rect x="16" y="16" width="348" height="44" rx="12" fill="#f0fdf4" stroke="#86efac"/>
-          <rect x="28" y="28" width="106" height="20" rx="7" fill="#fff" stroke="#cbd5e1"/>
-          <rect x="142" y="28" width="106" height="20" rx="7" fill="#fff" stroke="#cbd5e1"/>
-          <rect x="256" y="28" width="96" height="20" rx="7" fill="#059669"/>
-          <text x="304" y="41" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">ค้นหาประวัติ</text>
-          <rect x="16" y="72" width="348" height="54" rx="12" fill="#fff" stroke="#e2e8f0"/>
-          <rect x="28" y="82" width="34" height="34" rx="9" fill="#d1fae5"/>
-          <rect x="74" y="86" width="170" height="9" rx="4" fill="#0f172a" opacity="0.8"/>
-          <rect x="74" y="102" width="120" height="7" rx="3.5" fill="#64748b" opacity="0.6"/>
-          <rect x="292" y="88" width="58" height="22" rx="11" fill="#dcfce7"/>
-          <rect x="16" y="136" width="348" height="52" rx="12" fill="#fff" stroke="#e2e8f0"/>
-          <rect x="28" y="145" width="34" height="34" rx="9" fill="#fef3c7"/>
-          <rect x="292" y="151" width="58" height="22" rx="11" fill="#fef3c7"/>
-        </svg>`,
-      },
-      {
-        num: '04',
-        accent: 'bg-slate-200 text-slate-900',
-        badge: 'บทที่ 4 • Faculty Multi-View',
-        title: 'หน้าอาจารย์ผู้สอน',
-        subtitle: 'ยืนยันรหัสผ่าน แล้วสลับ 4 หน้างานแบบแยกเดี่ยว',
-        desc: 'หลังล็อกอินด้วยรหัสผ่านอาจารย์ สามารถกดเลือกแยกหน้าเฉพาะได้ 4 โหมด: สร้างวิชา, กำหนดระยะวิทยาลัย, ตรวจสอบ และปริ้น',
-        steps: [
-          'กรอกรหัสผ่านอาจารย์ที่ถูกต้อง (รหัสผิดระบบจะบล็อกและแจ้งเตือน)',
-          'เลือกแท็บแยกหน้า: สร้างวิชา / กำหนดระยะวิทยาลัย / ตรวจสอบ / ปริ้น',
-          'ตรวจ AI Telemetry ปรับสถานะรายบุคคล ดาวน์โหลด CSV หรือปริ้นใบเช็คชื่อ',
-        ],
-        tip: 'หน้า "ปริ้น" จัดเลเอาต์สำหรับพิมพ์ลงกระดาษโดยซ่อนแถบเมนูอัตโนมัติ',
-        ctaText: 'เปิดหน้าอาจารย์ →',
-        ctaHref: '/teacher.html',
-        caption: 'ภาพจำลอง: แถบ 4 ปุ่มแยกหน้า + ตารางรายงานและปุ่มปริ้น',
-        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-slate-200 bg-white shadow-inner">
-          <rect x="16" y="16" width="82" height="30" rx="9" fill="#4f46e5"/>
-          <text x="57" y="35" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">สร้างวิชา</text>
-          <rect x="105" y="16" width="94" height="30" rx="9" fill="#f1f5f9"/>
-          <text x="152" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ระยะวิทยาลัย</text>
-          <rect x="206" y="16" width="76" height="30" rx="9" fill="#f1f5f9"/>
-          <text x="244" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ตรวจสอบ</text>
-          <rect x="289" y="16" width="75" height="30" rx="9" fill="#f1f5f9"/>
-          <text x="326" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ปริ้น</text>
-          <rect x="16" y="58" width="348" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-          <line x1="16" y1="90" x2="364" y2="90" stroke="#cbd5e1"/>
-          <line x1="16" y1="122" x2="364" y2="122" stroke="#e2e8f0"/>
-          <line x1="16" y1="154" x2="364" y2="154" stroke="#e2e8f0"/>
-        </svg>`,
-      },
-    ];
+    function openAction(action) {
+      subPanel.classList.remove('hidden');
 
-    let hubPageIdx = 0;
-    const hubBookLeft = document.getElementById('hubBookLeft');
-    const hubBookRight = document.getElementById('hubBookRight');
-    const hubPageCounter = document.getElementById('hubPageCounter');
-    const hubProgressDots = document.getElementById('hubProgressDots');
-    const hubBookSpread = document.getElementById('hubBookSpread');
-    const hubBookControls = document.getElementById('hubBookControls');
-
-    function renderHubBook() {
-      const p = HUB_BOOK_PAGES[hubPageIdx];
-      if (hubPageCounter) hubPageCounter.textContent = `หน้า ${hubPageIdx + 1} / ${HUB_BOOK_PAGES.length}`;
-
-      document.querySelectorAll('.hub-tab-btn').forEach((btn, i) => {
-        btn.className =
-          i === hubPageIdx
-            ? 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition shadow-sm'
-            : 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition';
-      });
-
-      if (hubProgressDots) {
-        hubProgressDots.innerHTML = HUB_BOOK_PAGES.map((_, i) =>
-          `<button type="button" data-dot="${i}" class="h-2 rounded-full transition-all ${i === hubPageIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/25 hover:bg-white/50'}" aria-label="ไปหน้า ${i + 1}"></button>`
-        ).join('');
-
-        hubProgressDots.querySelectorAll('[data-dot]').forEach((dot) => {
-          dot.addEventListener('click', () => {
-            hubPageIdx = Number(dot.dataset.dot || 0);
-            renderHubBook();
+      if (action === 'stu-checkin') {
+        subPanelTitle.textContent = `เช็คชื่อรายวิชา • ${session.student.full_name} (${DATA.college.className})`;
+        const list = DATA.scheduleByDay[selectedDay] || [];
+        subPanelBody.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            ${DAYS.map((d) => `<button type="button" data-day="${d}" class="day-btn px-3.5 py-1.5 rounded-xl font-bold border ${d === selectedDay ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-100 text-slate-700 border-slate-200'}">${d}</button>`).join('')}
+          </div>
+          <div class="space-y-2 pt-2">
+            ${list.map((sub) => `
+              <div class="border border-slate-200 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="font-extrabold text-slate-900">${esc(sub.code)} ${esc(sub.name)}</div>
+                  <div class="text-xs text-slate-500">คาบ ${sub.period} (${sub.time}) • ห้อง ${esc(sub.room)} • ผู้สอน ${esc(sub.teacherShort)}</div>
+                </div>
+                <button type="button" data-subid="${sub.id}" class="checkin-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">เช็คชื่อวิชานี้</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        subPanelBody.querySelectorAll('.day-btn').forEach((b) => b.addEventListener('click', () => { selectedDay = b.dataset.day; openAction('stu-checkin'); }));
+        subPanelBody.querySelectorAll('.checkin-btn').forEach((b) => b.addEventListener('click', () => {
+          const sub = list.find((x) => x.id === b.dataset.subid);
+          if (!sub) return;
+          const rows = readLogs();
+          rows.unshift({
+            student_id: session.student.student_id,
+            full_name: session.student.full_name,
+            day: selectedDay,
+            period: sub.period,
+            time: sub.time,
+            code: sub.code,
+            name: sub.name,
+            teacherShort: sub.teacherShort,
+            status: 'มาเรียน',
+            timestamp: new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }),
           });
-        });
+          writeLogs(rows);
+          alert(`เช็คชื่อ "${sub.name}" (${selectedDay}) สำเร็จ`);
+        }));
+      } else if (action === 'stu-history' || action === 'par-history') {
+        const targetStudent = session.student;
+        subPanelTitle.textContent = `ประวัติการเข้าเรียนเฉพาะของ ${targetStudent.full_name} (${targetStudent.student_id})`;
+        const mine = readLogs().filter((r) => r.student_id === targetStudent.student_id);
+        subPanelBody.innerHTML = mine.length
+          ? mine.map((r) => `<div class="border border-slate-200 rounded-2xl p-3 flex justify-between items-center"><div><div class="font-bold">${esc(r.day)} • ${esc(r.code)} ${esc(r.name)}</div><div class="text-xs text-slate-500 font-mono">คาบ ${r.period} (${r.time}) • ${esc(r.timestamp)}</div></div><span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">${esc(r.status)}</span></div>`).join('')
+          : '<div class="text-slate-400 text-center py-6">ยังไม่มีประวัติการเช็คชื่อ</div>';
+      } else if (action === 'tch-subjects') {
+        const t = session.teacher;
+        subPanelTitle.textContent = `รายวิชาที่ตนเองสอน • ${t.name}`;
+        const classes = [];
+        Object.entries(DATA.scheduleByDay).forEach(([day, arr]) => arr.forEach((x) => { if (x.teacherShort === t.shortName) classes.push({ day, ...x }); }));
+        subPanelBody.innerHTML = classes.map((c) => `<div class="border border-slate-200 rounded-2xl p-3.5"><div class="font-extrabold">${esc(c.code)} ${esc(c.name)}</div><div class="text-xs text-slate-500">${esc(c.day)} • คาบ ${c.period} (${c.time}) • ห้อง ${esc(c.room)}</div></div>`).join('');
+      } else if (action === 'tch-catalog') {
+        subPanelTitle.textContent = 'โครงสร้างรายวิชาที่แอดมินกำกับ (อ่านอย่างเดียว)';
+        subPanelBody.innerHTML = DATA.adminCurriculum.map((c) => `<div class="border border-slate-200 rounded-2xl p-3 flex justify-between"><span><strong>${esc(c.code)}</strong> ${esc(c.name)}</span><span class="text-indigo-700 font-bold">${esc(c.teachers.join(', '))}</span></div>`).join('');
+      } else if (action === 'tch-roster') {
+        subPanelTitle.textContent = `รายชื่อห้องที่ปรึกษา ${DATA.college.className} (${DATA.students.length} คน)`;
+        const rows = readLogs();
+        subPanelBody.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="border-b bg-slate-50"><th class="py-2 px-3">ลำดับ</th><th class="py-2 px-3">รหัส</th><th class="py-2 px-3">ชื่อ - นามสกุล</th><th class="py-2 px-3">สถานะล่าสุด</th></tr></thead><tbody class="divide-y">${DATA.students.map((s) => { const latest = rows.find((r) => r.student_id === s.student_id); return `<tr><td class="py-2 px-3 font-mono">${s.no}</td><td class="py-2 px-3 font-mono">${esc(s.student_id)}</td><td class="py-2 px-3 font-semibold">${esc(s.full_name)}</td><td class="py-2 px-3 text-xs font-bold">${esc(latest ? latest.status : 'ยังไม่เช็คชื่อ')}</td></tr>`; }).join('')}</tbody></table></div>`;
       }
-
-      hubBookLeft.innerHTML = `
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full ${p.accent}">${p.badge}</span>
-          <span class="font-mono text-xs font-bold text-amber-800/70">P.${p.num}</span>
-        </div>
-        <div>
-          <h3 class="text-xl font-extrabold text-slate-950">${p.title}</h3>
-          <p class="text-xs font-semibold text-indigo-700 mt-0.5">${p.subtitle}</p>
-        </div>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.desc}</p>
-        <ol class="space-y-2 text-xs text-slate-700 pt-1">
-          ${p.steps.map((s, idx) => `
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-slate-900 text-amber-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-              <span>${s}</span>
-            </li>
-          `).join('')}
-        </ol>
-        <div class="rounded-2xl bg-amber-100/70 border border-amber-300/70 px-3.5 py-2.5 text-[11px] text-amber-950 font-medium">
-          <strong>ข้อควรรู้:</strong> ${p.tip}
-        </div>
-      `;
-
-      hubBookRight.innerHTML = `
-        <div class="space-y-2.5">
-          ${p.svg}
-          <div class="text-[11px] text-slate-500 font-medium text-center">${p.caption}</div>
-        </div>
-        <div class="flex items-center justify-between gap-3 pt-3 border-t border-amber-900/10">
-          <span class="text-[11px] font-mono text-slate-400">WorkCheck Pocket Guide</span>
-          <a href="${p.ctaHref}" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm">${p.ctaText}</a>
-        </div>
-      `;
-
-      hubBookLeft.classList.remove('book-page-turn');
-      hubBookRight.classList.remove('book-page-turn');
-      void hubBookLeft.offsetWidth;
-      hubBookLeft.classList.add('book-page-turn');
-      hubBookRight.classList.add('book-page-turn');
     }
 
-    document.getElementById('hubPrevBtn').addEventListener('click', () => {
-      hubPageIdx = (hubPageIdx - 1 + HUB_BOOK_PAGES.length) % HUB_BOOK_PAGES.length;
-      renderHubBook();
-    });
-    document.getElementById('hubNextBtn').addEventListener('click', () => {
-      hubPageIdx = (hubPageIdx + 1) % HUB_BOOK_PAGES.length;
-      renderHubBook();
-    });
-    document.getElementById('hubToggleBookBtn').addEventListener('click', () => {
-      hubBookSpread.classList.toggle('hidden');
-      hubBookControls.classList.toggle('hidden');
-    });
-    document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        hubPageIdx = Number(btn.dataset.hubTab || 0);
-        renderHubBook();
-      });
-    });
-    document.addEventListener('keydown', (e) => {
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-      if (e.key === 'ArrowRight') {
-        hubPageIdx = (hubPageIdx + 1) % HUB_BOOK_PAGES.length;
-        renderHubBook();
-      } else if (e.key === 'ArrowLeft') {
-        hubPageIdx = (hubPageIdx - 1 + HUB_BOOK_PAGES.length) % HUB_BOOK_PAGES.length;
-        renderHubBook();
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const resolved = resolveLogin(idInput.value);
+      if (!resolved) {
+        loginError.textContent = 'ไม่พบรหัสประจำตัวในระบบ (ลอง 67219100051, P67219100051 หรือ T1111)';
+        loginError.classList.remove('hidden');
+        return;
       }
+      loginError.classList.add('hidden');
+      session = resolved;
+      renderPortal();
     });
-
-    renderHubBook();
+    idInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('loginBtn').click(); });
+    document.getElementById('logoutBtn').addEventListener('click', () => { session = null; portalView.classList.add('hidden'); loginView.classList.remove('hidden'); });
+    document.getElementById('closeSubPanelBtn').addEventListener('click', () => subPanel.classList.add('hidden'));
   </script>
 </body>
 </html>
