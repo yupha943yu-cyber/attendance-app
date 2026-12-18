@@ -17,6 +17,7 @@
             aurora: '0 34px 85px -18px rgba(15, 23, 42, 0.18)',
             card: '0 18px 42px -12px rgba(15, 23, 42, 0.09)',
             neon: '0 16px 38px -6px rgba(99, 102, 241, 0.45)',
+            book: '0 26px 60px -16px rgba(2, 6, 23, 0.55)',
           },
         },
       },
@@ -41,6 +42,20 @@
       background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
+    }
+    .book-page-turn {
+      animation: pageTurn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: left center;
+    }
+    @keyframes pageTurn {
+      from {
+        opacity: 0;
+        transform: perspective(1100px) rotateY(-18deg) translateX(10px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1100px) rotateY(0deg) translateX(0);
+      }
     }
   </style>
 </head>
@@ -187,8 +202,8 @@
         </a>
       </div>
 
-      <!-- User Manual Across All Pages -->
-      <section class="rounded-[32px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-6 sm:p-8 space-y-5 shadow-aurora border border-white/10">
+      <!-- Mini Flipbook Manual -->
+      <section class="rounded-[34px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-8 space-y-5 shadow-book border border-white/10">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex items-center gap-3.5">
             <img
@@ -198,42 +213,32 @@
               class="w-11 h-11 rounded-full ring-2 ring-amber-400/70 bg-white object-cover shrink-0"
             />
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
-                System User Manual
+              <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                Pocket Flipbook Manual
               </span>
-              <h2 class="text-lg sm:text-xl font-extrabold mt-1">คู่มือวิธีใช้งานระบบ WorkCheck แต่ละหน้า</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">สมุดคู่มือใช้งาน WorkCheck</h2>
             </div>
           </div>
-          <span class="text-xs text-amber-300 font-semibold px-3 py-1 rounded-full bg-white/10 border border-white/15">
-            Portals Guide
-          </span>
+
+          <div class="flex items-center gap-2 text-xs">
+            <button id="hubPrevBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-bold transition">← ก่อนหน้า</button>
+            <span id="hubPageCounter" class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-white/10 font-mono text-amber-300">หน้า 1 / 4</span>
+            <button id="hubNextBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">ถัดไป →</button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
-            <div class="font-extrabold text-indigo-300 text-sm">หน้าแรก (Hub)</div>
-            <p class="text-slate-300 leading-relaxed">
-              เลือกบทบาทผู้ใช้งาน (นักศึกษา / ผู้ปกครอง / อาจารย์ผู้สอน) ตรวจสอบสถานะการล็อกพิกัดและดูคู่มือภาพรวมของระบบ
-            </p>
-          </div>
-          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
-            <div class="font-extrabold text-violet-300 text-sm">หน้านักศึกษา</div>
-            <p class="text-slate-300 leading-relaxed">
-              อนุญาต GPS แล้วกรอกรหัส ชื่อ แผนก ห้อง เพื่อล็อกอิน (ระบบจับคู่รายชื่อเข้าคาบให้อัตโนมัติ) จากนั้นเลือกรายวิชา ถ่ายภาพประทับลายน้ำเวลา/ระยะ และกดบันทึก
-            </p>
-          </div>
-          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
-            <div class="font-extrabold text-emerald-300 text-sm">หน้าผู้ปกครอง</div>
-            <p class="text-slate-300 leading-relaxed">
-              เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่ สามารถกดปุ่มสถานะเพื่อกรอง และคลิกดูภาพยืนยันตัวตนขยายใหญ่ได้ทันที
-            </p>
-          </div>
-          <div class="rounded-2xl bg-white/[0.06] hover:bg-white/[0.09] border border-white/10 p-4 space-y-2 transition">
-            <div class="font-extrabold text-amber-300 text-sm">หน้าอาจารย์</div>
-            <p class="text-slate-300 leading-relaxed">
-              กรอกรหัสผ่านอาจารย์แล้วกดปุ่มแยกหน้าเฉพาะ: <strong>สร้างวิชา</strong>, <strong>กำหนดระยะวิทยาลัย</strong>, <strong>ตรวจสอบ</strong> และ <strong>ปริ้น</strong>
-            </p>
-          </div>
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <button type="button" data-hub-tab="0" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition">หน้าแรก (Hub)</button>
+          <button type="button" data-hub-tab="1" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">นักศึกษา</button>
+          <button type="button" data-hub-tab="2" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">ผู้ปกครอง</button>
+          <button type="button" data-hub-tab="3" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">อาจารย์</button>
+        </div>
+
+        <div class="relative rounded-[28px] bg-gradient-to-r from-[#fefcf6] via-[#fffdf9] to-[#f6f3ea] text-slate-900 border border-amber-200/80 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
+          <div class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-5 bg-gradient-to-r from-black/10 via-black/20 to-black/10 z-10"></div>
+
+          <div id="hubBookLeft" class="p-6 sm:p-7 space-y-3 border-b md:border-b-0 md:border-r border-amber-900/10 book-page-turn"></div>
+          <div id="hubBookRight" class="p-6 sm:p-7 flex flex-col justify-between space-y-4 bg-amber-50/40 book-page-turn"></div>
         </div>
       </section>
     </section>
@@ -255,6 +260,162 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
+
+    const HUB_BOOK_PAGES = [
+      {
+        badge: 'บทที่ 1 • Portal Hub',
+        title: 'หน้าแรก (ศูนย์กลางระบบ)',
+        desc: 'เลือกบทบาทผู้ใช้งาน (นักศึกษา / ผู้ปกครอง / อาจารย์ผู้สอน) ตรวจสอบสถานะ Geo-Fence และดูเวลาแบบเรียลไทม์',
+        steps: [
+          'ดูป้ายสถานะ Geo-Fence Shield ด้านบนว่าพร้อมใช้งาน',
+          'คลิกการ์ดสีตามบทบาทที่ต้องการเข้าใช้งาน',
+          'เปิดสมุดคู่มือนี้เพื่อดูภาพรวมก่อนเริ่มงาน',
+        ],
+        ctaText: 'ไปหน้านักศึกษา →',
+        ctaHref: '/student.html',
+        caption: 'รูปจำลอง: การ์ด 3 พอร์ทัลหลักบนหน้าแรก',
+        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-slate-200 bg-white">
+          <rect x="14" y="14" width="332" height="28" rx="10" fill="#0f172a"/>
+          <circle cx="34" cy="28" r="7" fill="#facc15"/>
+          <rect x="52" y="24" width="110" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="18" y="56" width="102" height="114" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+          <rect x="129" y="56" width="102" height="114" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <rect x="240" y="56" width="102" height="114" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <text x="69" y="116" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="700">นักศึกษา</text>
+          <text x="180" y="116" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">ผู้ปกครอง</text>
+          <text x="291" y="116" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">อาจารย์</text>
+        </svg>`,
+      },
+      {
+        badge: 'บทที่ 2 • Geo-Lock Check-In',
+        title: 'หน้านักศึกษา',
+        desc: 'ตรวจสอบระยะจากวิทยาลัยก่อนล็อกอิน จับคู่รายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ',
+        steps: [
+          'อนุญาต GPS แล้วรอดูแถบระยะเป็นสีเขียว',
+          'กรอกรหัส ชื่อ แผนก ห้อง แล้วกดล็อกอิน',
+          'เลือกรายวิชา ถ่ายภาพประทับลายน้ำ แล้วกดบันทึก',
+        ],
+        ctaText: 'เปิดหน้านักศึกษา →',
+        ctaHref: '/student.html',
+        caption: 'รูปจำลอง: แถบ GPS + ฟอร์มล็อกอิน + กล้องประทับลายน้ำ',
+        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-indigo-100 bg-white">
+          <rect x="16" y="16" width="328" height="34" rx="12" fill="#ecfdf5" stroke="#10b981"/>
+          <circle cx="36" cy="33" r="6" fill="#10b981"/>
+          <rect x="52" y="29" width="180" height="8" rx="4" fill="#065f46" opacity="0.6"/>
+          <rect x="16" y="62" width="156" height="110" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="184" y="62" width="160" height="110" rx="14" fill="#0f172a"/>
+          <circle cx="264" cy="108" r="24" fill="#334155"/>
+          <rect x="196" y="144" width="136" height="18" rx="6" fill="#f59e0b"/>
+          <text x="264" y="157" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ถ่ายภาพประทับลายน้ำ</text>
+        </svg>`,
+      },
+      {
+        badge: 'บทที่ 3 • Guardian Sync',
+        title: 'หน้าผู้ปกครอง',
+        desc: 'ค้นหาประวัติการเข้าเรียนแยกตามห้อง รายวิชา รหัสนักเรียน และวันที่ พร้อมปุ่มกรองสถานะและขยายรูป',
+        steps: [
+          'เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่',
+          'กดปุ่มสถานะ (มาเรียน / มาสาย / ลา / ขาด) เพื่อคัดกรอง',
+          'คลิกที่รูปถ่ายในไทม์ไลน์เพื่อขยายดูรายละเอียด',
+        ],
+        ctaText: 'เปิดหน้าผู้ปกครอง →',
+        ctaHref: '/parent.html',
+        caption: 'รูปจำลอง: ตัวกรองค้นหา + ปุ่มสถานะ + ไทม์ไลน์รูปถ่าย',
+        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-emerald-100 bg-white">
+          <rect x="16" y="16" width="328" height="44" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+          <rect x="28" y="28" width="95" height="20" rx="8" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="133" y="28" width="95" height="20" rx="8" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="238" y="28" width="94" height="20" rx="8" fill="#059669"/>
+          <rect x="16" y="74" width="328" height="44" rx="12" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="28" y="82" width="28" height="28" rx="8" fill="#d1fae5"/>
+          <rect x="16" y="128" width="328" height="44" rx="12" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="28" y="136" width="28" height="28" rx="8" fill="#fef3c7"/>
+        </svg>`,
+      },
+      {
+        badge: 'บทที่ 4 • Faculty Multi-View',
+        title: 'หน้าอาจารย์ผู้สอน',
+        desc: 'กรอกรหัสผ่านแล้วกดปุ่มแยกหน้าเฉพาะชัดเจน: สร้างวิชา, กำหนดระยะวิทยาลัย, ตรวจสอบ และปริ้น',
+        steps: [
+          'เข้าสู่ระบบด้วยรหัสผ่านอาจารย์',
+          'เลือกปุ่มแยกหน้าเฉพาะ (ไม่รวมกันทั้ง 4 หน้า)',
+          'ตรวจสอบ AI Telemetry, ส่งออก CSV หรือปริ้นใบเช็คชื่อ',
+        ],
+        ctaText: 'เปิดหน้าอาจารย์ →',
+        ctaHref: '/teacher.html',
+        caption: 'รูปจำลอง: แถบ 4 ปุ่มแยกหน้า + ตารางรายงานและปุ่มปริ้น',
+        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-slate-200 bg-white">
+          <rect x="16" y="16" width="76" height="28" rx="9" fill="#4f46e5"/>
+          <rect x="99" y="16" width="84" height="28" rx="9" fill="#f1f5f9"/>
+          <rect x="190" y="16" width="76" height="28" rx="9" fill="#f1f5f9"/>
+          <rect x="273" y="16" width="71" height="28" rx="9" fill="#f1f5f9"/>
+          <rect x="16" y="56" width="328" height="118" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <line x1="16" y1="86" x2="344" y2="86" stroke="#cbd5e1"/>
+          <line x1="16" y1="116" x2="344" y2="116" stroke="#e2e8f0"/>
+          <line x1="16" y1="146" x2="344" y2="146" stroke="#e2e8f0"/>
+        </svg>`,
+      },
+    ];
+
+    let hubPageIdx = 0;
+    const hubBookLeft = document.getElementById('hubBookLeft');
+    const hubBookRight = document.getElementById('hubBookRight');
+    const hubPageCounter = document.getElementById('hubPageCounter');
+
+    function renderHubBook() {
+      const p = HUB_BOOK_PAGES[hubPageIdx];
+      hubPageCounter.textContent = `หน้า ${hubPageIdx + 1} / ${HUB_BOOK_PAGES.length}`;
+
+      document.querySelectorAll('.hub-tab-btn').forEach((btn, i) => {
+        btn.className =
+          i === hubPageIdx
+            ? 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition'
+            : 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition';
+      });
+
+      hubBookLeft.innerHTML = `
+        <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">${p.badge}</span>
+        <h3 class="text-xl font-extrabold text-slate-950">${p.title}</h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+        <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside pt-1">
+          ${p.steps.map((s) => `<li>${s}</li>`).join('')}
+        </ol>
+      `;
+
+      hubBookRight.innerHTML = `
+        <div class="space-y-2">
+          ${p.svg}
+          <div class="text-[11px] text-slate-500 font-medium text-center">${p.caption}</div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-amber-900/10">
+          <span class="text-[11px] font-mono text-slate-400">WorkCheck Pocket Guide</span>
+          <a href="${p.ctaHref}" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-indigo-700 text-white text-xs font-extrabold transition">${p.ctaText}</a>
+        </div>
+      `;
+
+      hubBookLeft.classList.remove('book-page-turn');
+      hubBookRight.classList.remove('book-page-turn');
+      void hubBookLeft.offsetWidth;
+      hubBookLeft.classList.add('book-page-turn');
+      hubBookRight.classList.add('book-page-turn');
+    }
+
+    document.getElementById('hubPrevBtn').addEventListener('click', () => {
+      hubPageIdx = (hubPageIdx - 1 + HUB_BOOK_PAGES.length) % HUB_BOOK_PAGES.length;
+      renderHubBook();
+    });
+    document.getElementById('hubNextBtn').addEventListener('click', () => {
+      hubPageIdx = (hubPageIdx + 1) % HUB_BOOK_PAGES.length;
+      renderHubBook();
+    });
+    document.querySelectorAll('.hub-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        hubPageIdx = Number(btn.dataset.hubTab || 0);
+        renderHubBook();
+      });
+    });
+
+    renderHubBook();
   </script>
 </body>
 </html>
