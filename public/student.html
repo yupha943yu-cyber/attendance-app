@@ -95,20 +95,12 @@
         <div class="flex items-center gap-3 min-w-0">
           <div id="geoIndicatorDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 shrink-0 animate-pulse"></div>
           <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-extrabold text-slate-950" id="geoZoneTitle">
-              กำลังตรวจสอบพิกัดพื้นที่ล็อก...
-            </div>
-            <div class="text-xs text-slate-500 truncate" id="geoDetailText">
-              Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000
-            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-950" id="geoZoneTitle">กำลังตรวจสอบพิกัดพื้นที่ล็อก...</div>
+            <div class="text-xs text-slate-500 truncate" id="geoDetailText">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000</div>
           </div>
         </div>
-
-        <button id="refreshGeoBtn" type="button" class="shrink-0 text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 px-3.5 py-2 rounded-xl transition">
-          รีเฟรชพิกัด
-        </button>
+        <button id="refreshGeoBtn" type="button" class="shrink-0 text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 px-3.5 py-2 rounded-xl transition">รีเฟรชพิกัด</button>
       </div>
-
       <div class="space-y-1.5">
         <div class="flex justify-between text-[11px] font-mono text-slate-500">
           <span id="distanceReadout">ระยะห่าง: กำลังคำนวณ...</span>
@@ -126,7 +118,7 @@
         <h2 class="text-xl font-extrabold text-slate-950 mt-1">ล็อกอินเข้าใช้งานระบบเช็คชื่อ</h2>
         <p class="text-xs text-slate-500 mt-1 leading-relaxed">
           ต้องอยู่ในระยะที่กำหนดของ <strong class="text-slate-700">Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri 20000</strong>
-          (<strong class="text-indigo-700" id="loginRadiusNote">กำลังโหลดเกณฑ์...</strong>) จึงจะล็อกอินได้ และระบบจะสร้างรายชื่อเข้าคาบตามแผนก/ห้องเรียนให้อัตโนมัติ
+          (<strong class="text-indigo-700" id="loginRadiusNote">กำลังโหลดเกณฑ์...</strong>) จึงจะล็อกอินได้
         </p>
       </div>
 
@@ -163,9 +155,7 @@
           <span class="font-mono text-indigo-700 ml-1" id="profileId"></span>
           <div class="text-xs text-indigo-700/90 mt-0.5" id="profileMeta"></div>
         </div>
-        <button id="switchAccountBtn" type="button" class="text-xs font-bold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">
-          เปลี่ยนบัญชี / ออกจากระบบ
-        </button>
+        <button id="switchAccountBtn" type="button" class="text-xs font-bold bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl hover:bg-indigo-50 transition">เปลี่ยนบัญชี / ออกจากระบบ</button>
       </div>
 
       <div class="space-y-3">
@@ -184,12 +174,8 @@
         <canvas id="canvas" class="hidden"></canvas>
 
         <div class="flex gap-3">
-          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl shadow-sm transition">
-            ถ่ายภาพประทับลายน้ำเวลา/ระยะ
-          </button>
-          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl transition">
-            ถ่ายภาพใหม่
-          </button>
+          <button id="captureBtn" type="button" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-2xl shadow-sm transition">ถ่ายภาพประทับลายน้ำเวลา/ระยะ</button>
+          <button id="retakeBtn" type="button" class="hidden flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 rounded-2xl transition">ถ่ายภาพใหม่</button>
         </div>
 
         <div class="flex items-center justify-between gap-3 bg-slate-50/90 border border-slate-200/80 rounded-2xl px-4 py-3.5">
@@ -197,9 +183,7 @@
             <div class="text-xs font-bold text-slate-700">พิกัดตำแหน่งปัจจุบัน (GPS &amp; Geo-Fence)</div>
             <div id="gpsStatus" class="text-xs text-slate-500 truncate mt-0.5">กำลังระบุพิกัด...</div>
           </div>
-          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-bold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">
-            อัปเดตพิกัด
-          </button>
+          <button id="gpsBtn" type="button" class="shrink-0 text-xs font-bold bg-white border border-slate-200 px-3.5 py-2 rounded-xl hover:bg-slate-50 transition">อัปเดตพิกัด</button>
         </div>
       </div>
 
@@ -211,9 +195,9 @@
 
   <script>
     const STU_PAGES = [
-      { title: '1. ตรวจสอบระยะ GPS', text: 'เปิด GPS และกดอนุญาตตำแหน่งที่ตั้ง หากแถบเป็นสีเขียวจึงจะล็อกอินได้', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="14" y="18" width="212" height="22" rx="8" fill="#dcfce7"/><rect x="14" y="52" width="140" height="12" rx="6" fill="#10b981"/><text x="120" y="92" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">อยู่ในระยะกำหนด</text></svg>' },
-      { title: '2. ล็อกอินจับคู่รายชื่อ', text: 'กรอกรหัสนักเรียน ชื่อ-นามสกุล แผนก และห้องเรียน ระบบจะดึงรายชื่อเข้าคาบให้อัตโนมัติ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="18" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="126" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="18" y="56" width="204" height="32" rx="8" fill="#4f46e5"/><text x="120" y="76" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ล็อกอินอัตโนมัติ</text></svg>' },
-      { title: '3. ถ่ายภาพและบันทึก', text: 'เลือกรายวิชา กดถ่ายภาพประทับลายน้ำเวลา/ระยะ แล้วกดยืนยันและบันทึกการเช็คชื่อ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-slate-950"><circle cx="120" cy="46" r="20" fill="#334155"/><rect x="16" y="76" width="208" height="20" rx="6" fill="#f59e0b"/><text x="120" y="90" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ลายน้ำเวลา + ระยะห่าง</text></svg>' },
+      { step: 1, title: 'ตรวจสอบระยะ GPS', text: 'เปิด GPS และกดอนุญาตตำแหน่งที่ตั้ง หากแถบเป็นสีเขียวจึงจะล็อกอินได้', tip: 'หากอยู่นอกระยะปุ่มล็อกอินจะถูกปิดอัตโนมัติ', note: 'แถบระยะ Geo-Fence', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="14" y="18" width="212" height="22" rx="8" fill="#dcfce7"/><rect x="14" y="52" width="140" height="12" rx="6" fill="#10b981"/><text x="120" y="92" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">อยู่ในระยะกำหนด</text></svg>' },
+      { step: 2, title: 'ล็อกอินจับคู่รายชื่อ', text: 'กรอกรหัสนักเรียน ชื่อ-นามสกุล แผนก และห้องเรียน ระบบจะดึงรายชื่อเข้าคาบให้อัตโนมัติ', tip: 'ใช้ข้อมูลให้ตรงกับรายชื่อของอาจารย์', note: 'ฟอร์มล็อกอินอัตโนมัติ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-white border"><rect x="18" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="126" y="16" width="96" height="28" rx="6" fill="#eef2ff" stroke="#6366f1"/><rect x="18" y="56" width="204" height="32" rx="8" fill="#4f46e5"/><text x="120" y="76" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">ล็อกอินอัตโนมัติ</text></svg>' },
+      { step: 3, title: 'ถ่ายภาพและบันทึก', text: 'เลือกรายวิชา กดถ่ายภาพประทับลายน้ำเวลา/ระยะ แล้วกดยืนยันและบันทึกการเช็คชื่อ', tip: 'ตรวจลายน้ำก่อนกดบันทึกทุกครั้ง', note: 'กล้องประทับลายน้ำ', svg: '<svg viewBox="0 0 240 110" class="w-full h-24 rounded-xl bg-slate-950"><circle cx="120" cy="46" r="20" fill="#334155"/><rect x="16" y="76" width="208" height="20" rx="6" fill="#f59e0b"/><text x="120" y="90" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ลายน้ำเวลา + ระยะห่าง</text></svg>' },
     ];
     let stuIdx = 0;
     const stuBookBody = document.getElementById('stuBookBody');
@@ -221,7 +205,20 @@
     function renderStuBook() {
       const p = STU_PAGES[stuIdx];
       stuPageLabel.textContent = `${stuIdx + 1}/${STU_PAGES.length}`;
-      stuBookBody.innerHTML = `<div class="space-y-1"><div class="text-sm font-extrabold text-slate-900">${p.title}</div><p class="text-xs text-slate-600 leading-relaxed">${p.text}</p></div><div>${p.svg}</div>`;
+      stuBookBody.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-indigo-100 text-indigo-800">STEP 0${p.step}</span>
+            <span class="text-sm font-extrabold text-slate-950">${p.title}</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">${p.text}</p>
+          <div class="text-[11px] font-semibold text-slate-700 bg-amber-50 border border-amber-200/80 rounded-xl px-3 py-1.5">ทิป: ${p.tip}</div>
+        </div>
+        <div class="space-y-1">
+          ${p.svg}
+          <div class="text-[10px] text-slate-400 text-center">${p.note}</div>
+        </div>
+      `;
       stuBookBody.classList.remove('mini-flip');
       void stuBookBody.offsetWidth;
       stuBookBody.classList.add('mini-flip');
@@ -232,20 +229,9 @@
     renderStuBook();
 
     const STORAGE_KEY = 'workcheck_student_session_v4';
-    let geoConfig = {
-      zone_name: 'Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000',
-      latitude: 13.3616,
-      longitude: 100.9852,
-      radius_meters: 7000,
-      enforce_login: true,
-      enforce_checkin: true,
-    };
-
-    let currentStudent = null;
-    let subjects = [];
-    let photoData = '';
+    let geoConfig = { zone_name: 'Chonburi Vocational College, 388 หมู่ 5 Ban Suan, Chon Buri District, Chon Buri 20000', latitude: 13.3616, longitude: 100.9852, radius_meters: 7000, enforce_login: true, enforce_checkin: true };
+    let currentStudent = null, subjects = [], photoData = '', cameraStarted = false;
     let coords = { latitude: null, longitude: null, accuracy_m: null, distance_m: null, inFence: false };
-    let cameraStarted = false;
 
     const geoZoneTitle = document.getElementById('geoZoneTitle');
     const geoDetailText = document.getElementById('geoDetailText');
@@ -256,7 +242,6 @@
     const loginRadiusNote = document.getElementById('loginRadiusNote');
     const loginGeoAlert = document.getElementById('loginGeoAlert');
     const refreshGeoBtn = document.getElementById('refreshGeoBtn');
-
     const loginSection = document.getElementById('loginSection');
     const checkInSection = document.getElementById('checkInSection');
     const loginStudentId = document.getElementById('loginStudentId');
@@ -265,7 +250,6 @@
     const loginClassName = document.getElementById('loginClassName');
     const loginSubmitBtn = document.getElementById('loginSubmitBtn');
     const switchAccountBtn = document.getElementById('switchAccountBtn');
-
     const profileName = document.getElementById('profileName');
     const profileId = document.getElementById('profileId');
     const profileMeta = document.getElementById('profileMeta');
@@ -288,33 +272,22 @@
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)) * 10) / 10;
     }
-
     function formatDist(meters) {
       if (meters === null || meters === undefined) return 'ไม่พบสัญญาณ GPS';
-      if (meters >= 1000) return `${(meters / 1000).toFixed(2)} กม. (${meters} ม.)`;
-      return `${meters} ม.`;
+      return meters >= 1000 ? `${(meters / 1000).toFixed(2)} กม. (${meters} ม.)` : `${meters} ม.`;
     }
-
     function getDeviceFingerprint() {
       const raw = `${navigator.userAgent}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
       let hash = 0;
       for (let i = 0; i < raw.length; i += 1) hash = (hash * 31 + raw.charCodeAt(i)) >>> 0;
       return `DEV_${hash.toString(16).toUpperCase()}`;
     }
-
     async function fetchGeoConfig() {
-      try {
-        const res = await fetch('/api/geo-fence');
-        if (res.ok) {
-          const cfg = await res.json();
-          if (cfg && Number.isFinite(Number(cfg.latitude))) geoConfig = cfg;
-        }
-      } catch (_) {}
+      try { const res = await fetch('/api/geo-fence'); if (res.ok) { const cfg = await res.json(); if (cfg && Number.isFinite(Number(cfg.latitude))) geoConfig = cfg; } } catch (_) {}
       const r = Number(geoConfig.radius_meters || 7000);
       radiusReadout.textContent = `เกณฑ์สูงสุด: ${formatDist(r)}`;
       loginRadiusNote.textContent = `ไม่เกิน ${formatDist(r)}`;
     }
-
     function renderGeoBar(distMeters, radiusMeters, allowed) {
       if (distMeters === null || distMeters === undefined) {
         distanceReadout.textContent = 'ระยะห่าง: ไม่พบสัญญาณ GPS';
@@ -327,7 +300,6 @@
       distanceBar.style.width = `${pct}%`;
       distanceBar.className = allowed ? 'h-full bg-emerald-500 transition-all duration-300 rounded-full' : 'h-full bg-rose-500 transition-all duration-300 rounded-full';
     }
-
     function updateGPS() {
       const radius = Number(geoConfig.radius_meters || 7000);
       gpsStatus.textContent = 'กำลังระบุพิกัด...';
@@ -382,18 +354,11 @@
         { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
     }
-
     async function initCamera() {
       if (cameraStarted) return;
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
-        video.srcObject = stream;
-        cameraStarted = true;
-      } catch (_) {
-        alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง');
-      }
+      try { const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); video.srcObject = stream; cameraStarted = true; }
+      catch (_) { alert('ไม่สามารถเปิดกล้องได้ กรุณาอนุญาตการใช้กล้อง'); }
     }
-
     async function enterPortal(student) {
       currentStudent = student;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(student));
@@ -406,7 +371,6 @@
       updateGPS();
       await loadSubjectsForStudent();
     }
-
     async function loadSubjectsForStudent() {
       const res = await fetch('/api/subjects');
       const all = await res.json();
@@ -421,43 +385,20 @@
       });
       subjects = matched.length > 0 ? matched : all;
       subjectSelect.innerHTML = '<option value="">-- เลือกรายวิชา --</option>';
-      subjects.forEach((s) => {
-        const opt = document.createElement('option');
-        opt.value = s.id;
-        opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.class_name || 'ทุกระดับ'}) [${s.start_time}-${s.end_time}]`;
-        subjectSelect.appendChild(opt);
-      });
+      subjects.forEach((s) => { const opt = document.createElement('option'); opt.value = s.id; opt.textContent = `${s.subject_code} - ${s.subject_name} (${s.class_name || 'ทุกระดับ'}) [${s.start_time}-${s.end_time}]`; subjectSelect.appendChild(opt); });
       if (subjects.length > 0) subjectSelect.value = subjects[0].id;
       onSubjectChange();
     }
-
     function onSubjectChange() {
       const sub = subjects.find((s) => s.id === subjectSelect.value);
       if (!sub) { subjectBanner.classList.add('hidden'); return; }
       subjectBanner.classList.remove('hidden');
       subjectBanner.innerHTML = `<span><strong>วิชา:</strong> ${sub.subject_code} ${sub.subject_name}</span><span><strong>แผนก:</strong> ${sub.department || '-'}</span><span><strong>ห้อง:</strong> ${sub.class_name || '-'}</span><span><strong>เวลา:</strong> ${sub.start_time} - ${sub.end_time}</span>`;
     }
-
     loginSubmitBtn.addEventListener('click', async () => {
-      const payload = {
-        student_id: loginStudentId.value.trim(),
-        full_name: loginFullName.value.trim(),
-        department: loginDepartment.value.trim(),
-        class_name: loginClassName.value.trim(),
-        latitude: coords.latitude,
-        longitude: coords.longitude,
-        accuracy_m: coords.accuracy_m,
-        device_fingerprint: getDeviceFingerprint(),
-      };
-      if (!payload.student_id || !payload.full_name || !payload.class_name) {
-        alert('กรุณากรอก รหัสนักเรียน ชื่อ-นามสกุล และห้องเรียน');
-        return;
-      }
-      if (geoConfig?.enforce_login && (!Number.isFinite(Number(coords.latitude)) || !Number.isFinite(Number(coords.longitude)))) {
-        alert('กรุณาอนุญาต GPS และกด "รีเฟรชพิกัด" ก่อนล็อกอิน');
-        updateGPS();
-        return;
-      }
+      const payload = { student_id: loginStudentId.value.trim(), full_name: loginFullName.value.trim(), department: loginDepartment.value.trim(), class_name: loginClassName.value.trim(), latitude: coords.latitude, longitude: coords.longitude, accuracy_m: coords.accuracy_m, device_fingerprint: getDeviceFingerprint() };
+      if (!payload.student_id || !payload.full_name || !payload.class_name) return alert('กรุณากรอก รหัสนักเรียน ชื่อ-นามสกุล และห้องเรียน');
+      if (geoConfig?.enforce_login && (!Number.isFinite(Number(coords.latitude)) || !Number.isFinite(Number(coords.longitude)))) { alert('กรุณาอนุญาต GPS และกด "รีเฟรชพิกัด" ก่อนล็อกอิน'); updateGPS(); return; }
       loginSubmitBtn.disabled = true;
       loginSubmitBtn.textContent = 'กำลังตรวจสอบพิกัดและสร้างรายชื่อ...';
       try {
@@ -465,109 +406,50 @@
         const data = await res.json();
         if (!res.ok) { alert(data.error || 'ล็อกอินไม่สำเร็จ'); updateGPS(); return; }
         await enterPortal(data.student);
-      } catch (_) {
-        alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์');
-      } finally {
-        loginSubmitBtn.disabled = false;
-        loginSubmitBtn.textContent = 'ตรวจสอบพิกัด • ล็อกอินและสร้างรายชื่ออัตโนมัติ';
-      }
+      } catch (_) { alert('เกิดข้อผิดพลาดในการเชื่อมต่อเซิร์ฟเวอร์'); }
+      finally { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'ตรวจสอบพิกัด • ล็อกอินและสร้างรายชื่ออัตโนมัติ'; }
     });
-
     switchAccountBtn.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
-      if (currentStudent) {
-        loginStudentId.value = currentStudent.student_id || '';
-        loginFullName.value = currentStudent.full_name || '';
-        loginDepartment.value = currentStudent.department || '';
-        loginClassName.value = currentStudent.class_name || '';
-      }
+      if (currentStudent) { loginStudentId.value = currentStudent.student_id || ''; loginFullName.value = currentStudent.full_name || ''; loginDepartment.value = currentStudent.department || ''; loginClassName.value = currentStudent.class_name || ''; }
       checkInSection.classList.add('hidden');
       loginSection.classList.remove('hidden');
       updateGPS();
     });
-
     refreshGeoBtn.addEventListener('click', async () => { await fetchGeoConfig(); updateGPS(); });
     subjectSelect.addEventListener('change', onSubjectChange);
     gpsBtn.addEventListener('click', updateGPS);
-
     captureBtn.addEventListener('click', () => {
-      const w = video.videoWidth || 640;
-      const h = video.videoHeight || 480;
-      canvas.width = w;
-      canvas.height = h;
+      const w = video.videoWidth || 640, h = video.videoHeight || 480;
+      canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, w, h);
       const nowStr = new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' });
       const distText = coords.distance_m !== null && coords.distance_m !== undefined ? formatDist(coords.distance_m) : 'GPS?';
-      const stampText = `${currentStudent?.student_id || ''} • ${nowStr} • ${distText}`;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
-      ctx.fillRect(0, h - 38, w, 38);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '600 13px Prompt, sans-serif';
-      ctx.fillText(stampText, 14, h - 14);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; ctx.fillRect(0, h - 38, w, 38);
+      ctx.fillStyle = '#ffffff'; ctx.font = '600 13px Prompt, sans-serif';
+      ctx.fillText(`${currentStudent?.student_id || ''} • ${nowStr} • ${distText}`, 14, h - 14);
       photoData = canvas.toDataURL('image/jpeg', 0.78);
-      preview.src = photoData;
-      preview.classList.remove('hidden');
-      video.classList.add('hidden');
-      captureBtn.classList.add('hidden');
-      retakeBtn.classList.remove('hidden');
+      preview.src = photoData; preview.classList.remove('hidden'); video.classList.add('hidden'); captureBtn.classList.add('hidden'); retakeBtn.classList.remove('hidden');
     });
-
-    retakeBtn.addEventListener('click', () => {
-      photoData = '';
-      preview.classList.add('hidden');
-      video.classList.remove('hidden');
-      captureBtn.classList.remove('hidden');
-      retakeBtn.classList.add('hidden');
-    });
-
+    retakeBtn.addEventListener('click', () => { photoData = ''; preview.classList.add('hidden'); video.classList.remove('hidden'); captureBtn.classList.remove('hidden'); retakeBtn.classList.add('hidden'); });
     submitBtn.addEventListener('click', async () => {
       if (!currentStudent) return;
       const sub = subjects.find((s) => s.id === subjectSelect.value);
-      if (!photoData) { alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก'); return; }
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
+      if (!photoData) return alert('กรุณาถ่ายภาพยืนยันตัวตนก่อนบันทึก');
+      submitBtn.disabled = true; submitBtn.textContent = 'กำลังบันทึกข้อมูล...';
       try {
-        const res = await fetch('/api/attendance', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            subject_id: sub ? sub.id : null,
-            subject_name: sub ? `${sub.subject_code} ${sub.subject_name}` : '',
-            student_id: currentStudent.student_id,
-            full_name: currentStudent.full_name,
-            department: currentStudent.department,
-            class_name: currentStudent.class_name,
-            photo: photoData,
-            latitude: coords.latitude,
-            longitude: coords.longitude,
-            accuracy_m: coords.accuracy_m,
-          }),
-        });
+        const res = await fetch('/api/attendance', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject_id: sub ? sub.id : null, subject_name: sub ? `${sub.subject_code} ${sub.subject_name}` : '', student_id: currentStudent.student_id, full_name: currentStudent.full_name, department: currentStudent.department, class_name: currentStudent.class_name, photo: photoData, latitude: coords.latitude, longitude: coords.longitude, accuracy_m: coords.accuracy_m }) });
         const data = await res.json();
         if (!res.ok) { alert(data.error || 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ'); updateGPS(); }
         else { alert(`บันทึกการเช็คชื่อสำเร็จ (สถานะ: ${data.data.status} • ระยะ ${formatDist(data.data.distance_m)})`); retakeBtn.click(); }
-      } catch (_) {
-        alert('บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'ยืนยันและบันทึกการเช็คชื่อ';
-      }
+      } catch (_) { alert('บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ'); }
+      finally { submitBtn.disabled = false; submitBtn.textContent = 'ยืนยันและบันทึกการเช็คชื่อ'; }
     });
-
     const savedSession = localStorage.getItem(STORAGE_KEY);
     if (savedSession) {
-      try {
-        const parsed = JSON.parse(savedSession);
-        if (parsed?.student_id && parsed?.full_name) {
-          loginStudentId.value = parsed.student_id;
-          loginFullName.value = parsed.full_name;
-          loginDepartment.value = parsed.department || '';
-          loginClassName.value = parsed.class_name || '';
-        }
-      } catch (_) {}
+      try { const parsed = JSON.parse(savedSession); if (parsed?.student_id && parsed?.full_name) { loginStudentId.value = parsed.student_id; loginFullName.value = parsed.full_name; loginDepartment.value = parsed.department || ''; loginClassName.value = parsed.class_name || ''; } } catch (_) {}
     }
-
     (async () => { await fetchGeoConfig(); updateGPS(); })();
   </script>
 </body>

@@ -43,18 +43,29 @@
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
     }
+    .book-spread {
+      position: relative;
+      background: linear-gradient(90deg, #ece6d8 0%, #fffdf8 6%, #fffdf8 49%, #e8e1d1 50%, #fffdf8 51%, #fffdf8 94%, #e5decb 100%);
+      box-shadow:
+        0 26px 60px -16px rgba(2, 6, 23, 0.55),
+        0 6px 0 -3px #f8f5ec,
+        0 10px 0 -5px #e2dac8;
+    }
+    .book-spine {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.24) 48%, rgba(255, 255, 255, 0.55) 52%, rgba(15, 23, 42, 0.14));
+    }
     .book-page-turn {
-      animation: pageTurn 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pageTurn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
       transform-origin: left center;
     }
     @keyframes pageTurn {
       from {
         opacity: 0;
-        transform: perspective(1100px) rotateY(-18deg) translateX(10px);
+        transform: perspective(1200px) rotateY(-16deg) translateX(12px);
       }
       to {
         opacity: 1;
-        transform: perspective(1100px) rotateY(0deg) translateX(0);
+        transform: perspective(1200px) rotateY(0deg) translateX(0);
       }
     }
   </style>
@@ -202,8 +213,8 @@
         </a>
       </div>
 
-      <!-- Mini Flipbook Manual -->
-      <section class="rounded-[34px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-8 space-y-5 shadow-book border border-white/10">
+      <!-- Upgraded Pocket Flipbook Manual -->
+      <section id="pocketManualSection" class="rounded-[34px] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white p-5 sm:p-8 space-y-5 shadow-book border border-white/10">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
           <div class="flex items-center gap-3.5">
             <img
@@ -213,10 +224,13 @@
               class="w-11 h-11 rounded-full ring-2 ring-amber-400/70 bg-white object-cover shrink-0"
             />
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
-                Pocket Flipbook Manual
-              </span>
-              <h2 class="text-lg sm:text-xl font-extrabold mt-1">สมุดคู่มือใช้งาน WorkCheck</h2>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30">
+                  Pocket Flipbook Manual v2
+                </span>
+                <span class="text-[11px] text-slate-400 hidden sm:inline">ใช้ปุ่ม ← / → บนคีย์บอร์ดพลิกหน้าได้</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-extrabold mt-1">สมุดคู่มือใช้งาน WorkCheck แบบเปิดอ่าน</h2>
             </div>
           </div>
 
@@ -227,18 +241,20 @@
           </div>
         </div>
 
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
-          <button type="button" data-hub-tab="0" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition">หน้าแรก (Hub)</button>
-          <button type="button" data-hub-tab="1" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">นักศึกษา</button>
-          <button type="button" data-hub-tab="2" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">ผู้ปกครอง</button>
-          <button type="button" data-hub-tab="3" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">อาจารย์</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <button type="button" data-hub-tab="0" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition">01 หน้าแรก</button>
+            <button type="button" data-hub-tab="1" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">02 นักศึกษา</button>
+            <button type="button" data-hub-tab="2" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">03 ผู้ปกครอง</button>
+            <button type="button" data-hub-tab="3" class="hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition">04 อาจารย์</button>
+          </div>
+          <div id="hubProgressDots" class="flex items-center gap-1.5"></div>
         </div>
 
-        <div class="relative rounded-[28px] bg-gradient-to-r from-[#fefcf6] via-[#fffdf9] to-[#f6f3ea] text-slate-900 border border-amber-200/80 shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2">
-          <div class="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-5 bg-gradient-to-r from-black/10 via-black/20 to-black/10 z-10"></div>
-
-          <div id="hubBookLeft" class="p-6 sm:p-7 space-y-3 border-b md:border-b-0 md:border-r border-amber-900/10 book-page-turn"></div>
-          <div id="hubBookRight" class="p-6 sm:p-7 flex flex-col justify-between space-y-4 bg-amber-50/40 book-page-turn"></div>
+        <div class="book-spread relative rounded-[28px] text-slate-900 border border-amber-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+          <div class="book-spine hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-6 z-10"></div>
+          <div id="hubBookLeft" class="p-6 sm:p-8 space-y-4 border-b md:border-b-0 md:border-r border-amber-900/10 book-page-turn"></div>
+          <div id="hubBookRight" class="p-6 sm:p-8 flex flex-col justify-between space-y-4 book-page-turn"></div>
         </div>
       </section>
     </section>
@@ -263,96 +279,132 @@
 
     const HUB_BOOK_PAGES = [
       {
+        num: '01',
+        accent: 'bg-indigo-100 text-indigo-800',
         badge: 'บทที่ 1 • Portal Hub',
         title: 'หน้าแรก (ศูนย์กลางระบบ)',
-        desc: 'เลือกบทบาทผู้ใช้งาน (นักศึกษา / ผู้ปกครอง / อาจารย์ผู้สอน) ตรวจสอบสถานะ Geo-Fence และดูเวลาแบบเรียลไทม์',
+        subtitle: 'เลือกบทบาทผู้ใช้งานและตรวจความพร้อมของ Geo-Fence',
+        desc: 'จุดเริ่มต้นของระบบ WorkCheck ใช้สำหรับตรวจสอบสถานะพื้นที่ล็อก ดูเวลาปัจจุบัน และเข้าสู่พอร์ทัลแยกตามสิทธิ์',
         steps: [
-          'ดูป้ายสถานะ Geo-Fence Shield ด้านบนว่าพร้อมใช้งาน',
-          'คลิกการ์ดสีตามบทบาทที่ต้องการเข้าใช้งาน',
-          'เปิดสมุดคู่มือนี้เพื่อดูภาพรวมก่อนเริ่มงาน',
+          'ตรวจป้ายสถานะ Geo-Fence Shield ด้านบนว่าพร้อมใช้งาน',
+          'เลือกการ์ดสีตามบทบาท: นักศึกษา (ม่วง), ผู้ปกครอง (เขียว), อาจารย์ (กรม)',
+          'เปิดสมุดคู่มือนี้เพื่อดูจุดสำคัญก่อนเริ่มเช็คชื่อหรือตรวจรายงาน',
         ],
+        tip: 'หากเข้าใช้งานครั้งแรกแนะนำให้ดูบทที่ 2 (นักศึกษา) หรือบทที่ 4 (อาจารย์) ก่อน',
         ctaText: 'ไปหน้านักศึกษา →',
         ctaHref: '/student.html',
-        caption: 'รูปจำลอง: การ์ด 3 พอร์ทัลหลักบนหน้าแรก',
-        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-slate-200 bg-white">
-          <rect x="14" y="14" width="332" height="28" rx="10" fill="#0f172a"/>
-          <circle cx="34" cy="28" r="7" fill="#facc15"/>
-          <rect x="52" y="24" width="110" height="8" rx="4" fill="#e2e8f0"/>
-          <rect x="18" y="56" width="102" height="114" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-          <rect x="129" y="56" width="102" height="114" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-          <rect x="240" y="56" width="102" height="114" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
-          <text x="69" y="116" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="700">นักศึกษา</text>
-          <text x="180" y="116" text-anchor="middle" fill="#065f46" font-size="14" font-weight="700">ผู้ปกครอง</text>
-          <text x="291" y="116" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">อาจารย์</text>
+        caption: 'ภาพจำลอง: โครงสร้าง 3 พอร์ทัลหลักและแถบสถานะบนหน้าแรก',
+        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-slate-200 bg-white shadow-inner">
+          <rect x="14" y="14" width="352" height="30" rx="10" fill="#0f172a"/>
+          <circle cx="34" cy="29" r="7" fill="#facc15"/>
+          <rect x="52" y="25" width="120" height="8" rx="4" fill="#e2e8f0"/>
+          <rect x="276" y="21" width="76" height="16" rx="8" fill="#10b981" opacity="0.25"/>
+          <text x="314" y="32" text-anchor="middle" fill="#6ee7b7" font-size="8" font-weight="700">SHIELD ON</text>
+          <rect x="16" y="58" width="110" height="118" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
+          <rect x="135" y="58" width="110" height="118" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <rect x="254" y="58" width="110" height="118" rx="14" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+          <text x="71" y="114" text-anchor="middle" fill="#3730a3" font-size="14" font-weight="800">นักศึกษา</text>
+          <text x="71" y="133" text-anchor="middle" fill="#4f46e5" font-size="9">Geo-Lock + กล้อง</text>
+          <text x="190" y="114" text-anchor="middle" fill="#065f46" font-size="14" font-weight="800">ผู้ปกครอง</text>
+          <text x="190" y="133" text-anchor="middle" fill="#059669" font-size="9">ไทม์ไลน์ + กรอง</text>
+          <text x="309" y="114" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">อาจารย์</text>
+          <text x="309" y="133" text-anchor="middle" fill="#475569" font-size="9">4 ปุ่มแยกหน้า</text>
+          <rect x="115" y="183" width="150" height="15" rx="7" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="190" y="194" text-anchor="middle" fill="#92400e" font-size="8.5" font-weight="700">คลิกการ์ดเพื่อเข้าสู่ระบบ</text>
         </svg>`,
       },
       {
+        num: '02',
+        accent: 'bg-violet-100 text-violet-800',
         badge: 'บทที่ 2 • Geo-Lock Check-In',
         title: 'หน้านักศึกษา',
-        desc: 'ตรวจสอบระยะจากวิทยาลัยก่อนล็อกอิน จับคู่รายชื่อเข้าคาบอัตโนมัติ และถ่ายภาพประทับลายน้ำเวลา/ระยะ',
+        subtitle: 'ล็อกอินตามระยะ GPS จับคู่รายชื่อ และถ่ายภาพประทับลายน้ำ',
+        desc: 'ระบบจะบังคับตรวจระยะจากวิทยาลัยก่อนให้ล็อกอิน เมื่อสำเร็จจะจับคู่รายวิชาตามแผนก/ห้องและประทับลายน้ำเวลา/ระยะบนภาพถ่าย',
         steps: [
-          'อนุญาต GPS แล้วรอดูแถบระยะเป็นสีเขียว',
-          'กรอกรหัส ชื่อ แผนก ห้อง แล้วกดล็อกอิน',
-          'เลือกรายวิชา ถ่ายภาพประทับลายน้ำ แล้วกดบันทึก',
+          'อนุญาต Location บนเบราว์เซอร์ แล้วรอแถบระยะเปลี่ยนเป็นสีเขียว',
+          'กรอกรหัส ชื่อ-นามสกุล แผนก และห้องเรียน แล้วกดล็อกอิน',
+          'เลือกรายวิชา กดถ่ายภาพประทับลายน้ำ แล้วกดยืนยันบันทึก',
         ],
+        tip: 'หากอยู่นอกระยะหรือไม่ได้เปิด GPS ปุ่มล็อกอินจะถูกล็อกอัตโนมัติ',
         ctaText: 'เปิดหน้านักศึกษา →',
         ctaHref: '/student.html',
-        caption: 'รูปจำลอง: แถบ GPS + ฟอร์มล็อกอิน + กล้องประทับลายน้ำ',
-        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-indigo-100 bg-white">
-          <rect x="16" y="16" width="328" height="34" rx="12" fill="#ecfdf5" stroke="#10b981"/>
-          <circle cx="36" cy="33" r="6" fill="#10b981"/>
-          <rect x="52" y="29" width="180" height="8" rx="4" fill="#065f46" opacity="0.6"/>
-          <rect x="16" y="62" width="156" height="110" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-          <rect x="184" y="62" width="160" height="110" rx="14" fill="#0f172a"/>
-          <circle cx="264" cy="108" r="24" fill="#334155"/>
-          <rect x="196" y="144" width="136" height="18" rx="6" fill="#f59e0b"/>
-          <text x="264" y="157" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">ถ่ายภาพประทับลายน้ำ</text>
+        caption: 'ภาพจำลอง: แถบระยะสีเขียว + ช่องล็อกอิน + กล้องประทับลายน้ำ',
+        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-indigo-100 bg-white shadow-inner">
+          <rect x="16" y="16" width="348" height="36" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <circle cx="36" cy="34" r="6" fill="#10b981"/>
+          <text x="52" y="38" fill="#065f46" font-size="10.5" font-weight="700">1. อยู่ในระยะกำหนด (เช่น 1.2 กม. / 7.0 กม.)</text>
+          <rect x="16" y="64" width="164" height="122" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="28" y="78" width="140" height="22" rx="6" fill="#fff" stroke="#94a3b8"/>
+          <rect x="28" y="108" width="140" height="22" rx="6" fill="#fff" stroke="#94a3b8"/>
+          <rect x="28" y="142" width="140" height="30" rx="8" fill="#4f46e5"/>
+          <text x="98" y="161" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2. ล็อกอินอัตโนมัติ</text>
+          <rect x="192" y="64" width="172" height="122" rx="14" fill="#0f172a"/>
+          <circle cx="278" cy="112" r="24" fill="#334155"/>
+          <rect x="202" y="146" width="152" height="30" rx="8" fill="#f59e0b"/>
+          <text x="278" y="165" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3. ถ่ายภาพ + ลายน้ำ</text>
         </svg>`,
       },
       {
+        num: '03',
+        accent: 'bg-emerald-100 text-emerald-800',
         badge: 'บทที่ 3 • Guardian Sync',
         title: 'หน้าผู้ปกครอง',
-        desc: 'ค้นหาประวัติการเข้าเรียนแยกตามห้อง รายวิชา รหัสนักเรียน และวันที่ พร้อมปุ่มกรองสถานะและขยายรูป',
+        subtitle: 'ค้นหาประวัติรายบุคคล กรองสถานะ และขยายดูภาพยืนยันตัวตน',
+        desc: 'ดูสรุปอัตราการเข้าเรียน ระยะห่างเฉลี่ย และไทม์ไลน์ย้อนหลังแยกตามห้องเรียน รายวิชา รหัสนักเรียน และวันที่',
         steps: [
-          'เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่',
-          'กดปุ่มสถานะ (มาเรียน / มาสาย / ลา / ขาด) เพื่อคัดกรอง',
-          'คลิกที่รูปถ่ายในไทม์ไลน์เพื่อขยายดูรายละเอียด',
+          'เลือกห้องเรียน รายวิชา หรือกรอกรหัสนักเรียนและวันที่ แล้วกดค้นหา',
+          'กดปุ่มสถานะ (มาเรียน / มาสาย / ลาป่วย / ลากิจ / ขาดเรียน) เพื่อคัดกรอง',
+          'คลิกที่รูปถ่ายในไทม์ไลน์เพื่อขยายดูเวลาและระยะห่างแบบเต็มจอ',
         ],
+        tip: 'กดปุ่ม "วันนี้" เพื่อดูรายการเช็คชื่อของวันปัจจุบันได้ทันที',
         ctaText: 'เปิดหน้าผู้ปกครอง →',
         ctaHref: '/parent.html',
-        caption: 'รูปจำลอง: ตัวกรองค้นหา + ปุ่มสถานะ + ไทม์ไลน์รูปถ่าย',
-        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-emerald-100 bg-white">
-          <rect x="16" y="16" width="328" height="44" rx="12" fill="#f0fdf4" stroke="#86efac"/>
-          <rect x="28" y="28" width="95" height="20" rx="8" fill="#fff" stroke="#cbd5e1"/>
-          <rect x="133" y="28" width="95" height="20" rx="8" fill="#fff" stroke="#cbd5e1"/>
-          <rect x="238" y="28" width="94" height="20" rx="8" fill="#059669"/>
-          <rect x="16" y="74" width="328" height="44" rx="12" fill="#fff" stroke="#e2e8f0"/>
-          <rect x="28" y="82" width="28" height="28" rx="8" fill="#d1fae5"/>
-          <rect x="16" y="128" width="328" height="44" rx="12" fill="#fff" stroke="#e2e8f0"/>
-          <rect x="28" y="136" width="28" height="28" rx="8" fill="#fef3c7"/>
+        caption: 'ภาพจำลอง: ตัวกรองค้นหา + ชิปสถานะ + ไทม์ไลน์ขยายรูป',
+        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-emerald-100 bg-white shadow-inner">
+          <rect x="16" y="16" width="348" height="44" rx="12" fill="#f0fdf4" stroke="#86efac"/>
+          <rect x="28" y="28" width="106" height="20" rx="7" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="142" y="28" width="106" height="20" rx="7" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="256" y="28" width="96" height="20" rx="7" fill="#059669"/>
+          <text x="304" y="41" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">ค้นหาประวัติ</text>
+          <rect x="16" y="72" width="348" height="54" rx="12" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="28" y="82" width="34" height="34" rx="9" fill="#d1fae5"/>
+          <rect x="74" y="86" width="170" height="9" rx="4" fill="#0f172a" opacity="0.8"/>
+          <rect x="74" y="102" width="120" height="7" rx="3.5" fill="#64748b" opacity="0.6"/>
+          <rect x="292" y="88" width="58" height="22" rx="11" fill="#dcfce7"/>
+          <rect x="16" y="136" width="348" height="52" rx="12" fill="#fff" stroke="#e2e8f0"/>
+          <rect x="28" y="145" width="34" height="34" rx="9" fill="#fef3c7"/>
+          <rect x="292" y="151" width="58" height="22" rx="11" fill="#fef3c7"/>
         </svg>`,
       },
       {
+        num: '04',
+        accent: 'bg-slate-200 text-slate-900',
         badge: 'บทที่ 4 • Faculty Multi-View',
         title: 'หน้าอาจารย์ผู้สอน',
-        desc: 'กรอกรหัสผ่านแล้วกดปุ่มแยกหน้าเฉพาะชัดเจน: สร้างวิชา, กำหนดระยะวิทยาลัย, ตรวจสอบ และปริ้น',
+        subtitle: 'ยืนยันรหัสผ่าน แล้วสลับ 4 หน้างานแบบแยกเดี่ยว',
+        desc: 'หลังล็อกอินด้วยรหัสผ่านอาจารย์ สามารถกดเลือกแยกหน้าเฉพาะได้ 4 โหมด: สร้างวิชา, กำหนดระยะวิทยาลัย, ตรวจสอบ และปริ้น',
         steps: [
-          'เข้าสู่ระบบด้วยรหัสผ่านอาจารย์',
-          'เลือกปุ่มแยกหน้าเฉพาะ (ไม่รวมกันทั้ง 4 หน้า)',
-          'ตรวจสอบ AI Telemetry, ส่งออก CSV หรือปริ้นใบเช็คชื่อ',
+          'กรอกรหัสผ่านอาจารย์ที่ถูกต้อง (รหัสผิดระบบจะบล็อกและแจ้งเตือน)',
+          'เลือกแท็บแยกหน้า: สร้างวิชา / กำหนดระยะวิทยาลัย / ตรวจสอบ / ปริ้น',
+          'ตรวจ AI Telemetry ปรับสถานะรายบุคคล ดาวน์โหลด CSV หรือปริ้นใบเช็คชื่อ',
         ],
+        tip: 'หน้า "ปริ้น" จัดเลเอาต์สำหรับพิมพ์ลงกระดาษโดยซ่อนแถบเมนูอัตโนมัติ',
         ctaText: 'เปิดหน้าอาจารย์ →',
         ctaHref: '/teacher.html',
-        caption: 'รูปจำลอง: แถบ 4 ปุ่มแยกหน้า + ตารางรายงานและปุ่มปริ้น',
-        svg: `<svg viewBox="0 0 360 190" class="w-full h-44 rounded-2xl border border-slate-200 bg-white">
-          <rect x="16" y="16" width="76" height="28" rx="9" fill="#4f46e5"/>
-          <rect x="99" y="16" width="84" height="28" rx="9" fill="#f1f5f9"/>
-          <rect x="190" y="16" width="76" height="28" rx="9" fill="#f1f5f9"/>
-          <rect x="273" y="16" width="71" height="28" rx="9" fill="#f1f5f9"/>
-          <rect x="16" y="56" width="328" height="118" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
-          <line x1="16" y1="86" x2="344" y2="86" stroke="#cbd5e1"/>
-          <line x1="16" y1="116" x2="344" y2="116" stroke="#e2e8f0"/>
-          <line x1="16" y1="146" x2="344" y2="146" stroke="#e2e8f0"/>
+        caption: 'ภาพจำลอง: แถบ 4 ปุ่มแยกหน้า + ตารางรายงานและปุ่มปริ้น',
+        svg: `<svg viewBox="0 0 380 205" class="w-full h-48 rounded-2xl border border-slate-200 bg-white shadow-inner">
+          <rect x="16" y="16" width="82" height="30" rx="9" fill="#4f46e5"/>
+          <text x="57" y="35" text-anchor="middle" fill="#fff" font-size="9" font-weight="700">สร้างวิชา</text>
+          <rect x="105" y="16" width="94" height="30" rx="9" fill="#f1f5f9"/>
+          <text x="152" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ระยะวิทยาลัย</text>
+          <rect x="206" y="16" width="76" height="30" rx="9" fill="#f1f5f9"/>
+          <text x="244" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ตรวจสอบ</text>
+          <rect x="289" y="16" width="75" height="30" rx="9" fill="#f1f5f9"/>
+          <text x="326" y="35" text-anchor="middle" fill="#334155" font-size="9" font-weight="700">ปริ้น</text>
+          <rect x="16" y="58" width="348" height="130" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+          <line x1="16" y1="90" x2="364" y2="90" stroke="#cbd5e1"/>
+          <line x1="16" y1="122" x2="364" y2="122" stroke="#e2e8f0"/>
+          <line x1="16" y1="154" x2="364" y2="154" stroke="#e2e8f0"/>
         </svg>`,
       },
     ];
@@ -361,6 +413,7 @@
     const hubBookLeft = document.getElementById('hubBookLeft');
     const hubBookRight = document.getElementById('hubBookRight');
     const hubPageCounter = document.getElementById('hubPageCounter');
+    const hubProgressDots = document.getElementById('hubProgressDots');
 
     function renderHubBook() {
       const p = HUB_BOOK_PAGES[hubPageIdx];
@@ -369,27 +422,52 @@
       document.querySelectorAll('.hub-tab-btn').forEach((btn, i) => {
         btn.className =
           i === hubPageIdx
-            ? 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition'
+            ? 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 transition shadow-sm'
             : 'hub-tab-btn px-3.5 py-1.5 rounded-full bg-white/10 text-slate-200 hover:bg-white/20 transition';
       });
 
+      hubProgressDots.innerHTML = HUB_BOOK_PAGES.map((_, i) =>
+        `<button type="button" data-dot="${i}" class="h-2 rounded-full transition-all ${i === hubPageIdx ? 'w-6 bg-amber-400' : 'w-2 bg-white/25 hover:bg-white/50'}" aria-label="ไปหน้า ${i + 1}"></button>`
+      ).join('');
+
+      hubProgressDots.querySelectorAll('[data-dot]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          hubPageIdx = Number(dot.dataset.dot || 0);
+          renderHubBook();
+        });
+      });
+
       hubBookLeft.innerHTML = `
-        <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800">${p.badge}</span>
-        <h3 class="text-xl font-extrabold text-slate-950">${p.title}</h3>
+        <div class="flex items-center justify-between gap-2">
+          <span class="inline-block text-[11px] font-extrabold px-3 py-1 rounded-full ${p.accent}">${p.badge}</span>
+          <span class="font-mono text-xs font-bold text-amber-800/70">P.${p.num}</span>
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-950">${p.title}</h3>
+          <p class="text-xs font-semibold text-indigo-700 mt-0.5">${p.subtitle}</p>
+        </div>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.desc}</p>
-        <ol class="space-y-1.5 text-xs text-slate-700 list-decimal list-inside pt-1">
-          ${p.steps.map((s) => `<li>${s}</li>`).join('')}
+        <ol class="space-y-2 text-xs text-slate-700 pt-1">
+          ${p.steps.map((s, idx) => `
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-slate-900 text-amber-300 font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+              <span>${s}</span>
+            </li>
+          `).join('')}
         </ol>
+        <div class="rounded-2xl bg-amber-100/70 border border-amber-300/70 px-3.5 py-2.5 text-[11px] text-amber-950 font-medium">
+          <strong>ข้อควรรู้:</strong> ${p.tip}
+        </div>
       `;
 
       hubBookRight.innerHTML = `
-        <div class="space-y-2">
+        <div class="space-y-2.5">
           ${p.svg}
           <div class="text-[11px] text-slate-500 font-medium text-center">${p.caption}</div>
         </div>
-        <div class="flex items-center justify-between pt-2 border-t border-amber-900/10">
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-amber-900/10">
           <span class="text-[11px] font-mono text-slate-400">WorkCheck Pocket Guide</span>
-          <a href="${p.ctaHref}" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-indigo-700 text-white text-xs font-extrabold transition">${p.ctaText}</a>
+          <a href="${p.ctaHref}" class="px-4 py-2 rounded-xl bg-slate-950 hover:bg-indigo-700 text-white text-xs font-extrabold transition shadow-sm">${p.ctaText}</a>
         </div>
       `;
 
@@ -413,6 +491,17 @@
         hubPageIdx = Number(btn.dataset.hubTab || 0);
         renderHubBook();
       });
+    });
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.key === 'ArrowRight') {
+        hubPageIdx = (hubPageIdx + 1) % HUB_BOOK_PAGES.length;
+        renderHubBook();
+      } else if (e.key === 'ArrowLeft') {
+        hubPageIdx = (hubPageIdx - 1 + HUB_BOOK_PAGES.length) % HUB_BOOK_PAGES.length;
+        renderHubBook();
+      }
     });
 
     renderHubBook();
